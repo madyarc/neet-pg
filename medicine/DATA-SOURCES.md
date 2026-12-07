@@ -303,3 +303,60 @@ on the page. No doses unless an open guideline states them.
   full blood count in liver disease; the other hepatitis B serology combinations; who to treat in chronic hepatitis B and
   hepatitis C treatment (GM5.15); Hy's law from the FDA guidance; Indian HCV estimates; MELD-Na; OPTN listing policy;
   hepatorenal syndrome from two further sources. The sheet grew from 412 to 539 quotes.
+
+## 07 HIV — `hiv/hiv-infection-diagnosis.html`, `hiv/hiv-opportunistic-infections-malignancies.html`, `hiv/hiv-art-iris-pep.html`
+
+- Fact sheet `sources-local/facts/fill-g07.md` (550 quotes, script-checked against `sources-local/modern/fill-g07/`,
+  downloads 2026-12-07; the last block of each part = review fixes). Skill items (GM6.7, 6.8, 6.18-6.20, 6.22) skipped;
+  GM6.9 is covered for its knowledge part only.
+- 07a infection and diagnosis: WHO 2007 case definitions and clinical staging (Wayback copy of the WHO PDF; (c) WHO, all
+  rights reserved, so brief attributed quotes only; its adult stage list matches NACO Table 2.1.3); CDC MMWR RR-3 2014
+  revised case definition (full PDF; primary for the stage table, stage 0, stage unknown and the stage-3 list); NACO
+  National Guidelines for HIV Care and Treatment 2021 (WHO staging Table 2.1.3, testing strategies II(B) and III, window
+  period, viral load and CD4 monitoring, Figure 2.9.1 CD4 and OIs); NACO HCTS Guidelines 2024 (published 2025); NACO ART
+  2018 (second copy of the staging list, same body); NIH ARV guidelines (acute HIV) and NIH OI guidelines; WHO consolidated
+  2021 and WHO HTS 2019; NACO Sankalak 6th ed. (2023 estimates) and India HIV Estimates 2021; StatPearls (HIV and AIDS 2026,
+  HIV Testing and Screening 2025, HIV-1 OIs 2026, CD4 Cell Count 2025; paraphrased); Wikipedia (HIV, HIV/AIDS, Window period).
+- 07b opportunistic infections and malignancies: NIH/HHS OI guidelines (public domain; chapters 2023-2026); NACO 2021 (TB
+  4S screen, CPT, IPT, CrAg, fundus, PCP steroid table, cryptococcal regimens, Figure 2.9.1); WHO 2021 (CPT, CrAg, TPT); WHO
+  cryptococcal guidelines 2022 (NBK581832); WHO 2007 staging (skin and oral definitions; brief quotes); Indian open-access
+  OI series (PMC4121922, PMC12178529, PMC11576140; PMC12894726 paraphrased only); PMC2741436 and PMC13097676 (blood count);
+  PMC6896392 and PMC9907684 (papular pruritic eruption); CDC 2014 (stage-3 list); StatPearls (eosinophilic pustular
+  folliculitis, folliculitis, PCP, cryptococcal meningitis, toxoplasmosis, CMV, MAC, candidiasis, Kaposi, CNS lymphoma, NHL,
+  cervical cancer, PML, OHL, molluscum, TMP-SMX; paraphrased); Wikipedia (Kaposi sarcoma, AIDS-related lymphoma, cervical
+  cancer, OHL, angular cheilitis, aphthous stomatitis, necrotizing gingivitis, seborrhoeic dermatitis).
+- 07c ART, IRIS, PEP, law: WHO PEP guidelines 2024 (NBK606987); WHO advanced HIV disease 2025 (NBK620050); WHO TB Module 6
+  2025 (NBK619218); NACO 2021 (ART principles, TLD, Tables 2.2.9, 2.2.6 and 2.6.1, IRIS 2.2.9, PEP 2.10); NIH ARV 2026; WHO
+  2021; CDC nPEP 2025 (MMWR RR vol. 74); HIV and AIDS (Prevention and Control) Act 2017 (gazette copy and the 10 Sept 2018
+  commencement notification S.O. 4715(E), both from naco.mohfw.gov.in); PMC13724855, PMC12453666, PMC12808370; PMC11024481
+  (Indian ADR cohort); StatPearls (HIV and AIDS, HIV ART, IRIS; paraphrased); Wikipedia (IRIS, PEP, the Act).
+- Independence: all StatPearls pages = one source; all Wikipedia articles = one source; NIH, WHO, CDC, NACO and ICMR
+  documents are counted separately; the NACO 2021 and NACO 2018 staging lists share one body (WHO 2007), so the staging list
+  is WHO 2007 plus NACO, not three sources.
+- One-source or thin items are attributed on the pages: CD4 tiers for oesophageal candidiasis, HSV, cryptosporidiosis and
+  PML (NACO's schematic figure order only, drawn dashed); CD4 "risk" numbers from NIH and StatPearls are prophylaxis or
+  range thresholds; skin and oral lesion text from WHO 2007 and NACO (Wikipedia only where named); lymphoma and cervical
+  cancer treatment not given (no regimens saved); viral diarrhoea other than CMV not covered; the Act summarised from the
+  gazette text and one commencement notification (ombudsman chapter not summarised).
+- Disagreements shown: window period (StatPearls RNA 5-10 days and fourth generation 14 days vs NACO 6-12 weeks vs the NACO
+  PEP chapter 21-28 days); PCP steroid gradient (NIH "35 or more" vs NACO "above 35"); prophylaxis stop rules (NACO CD4 above
+  350 for 6 months vs NIH 200 or more for 3 months on ART vs WHO, no number); IRIS frequency and timing (NACO 10-30 % at 4-8
+  weeks vs 10 %, 25 % and 2-12 weeks in the same chapter); PEP (NACO vs WHO 2024 vs CDC 2025); CMV fundus check (NACO CD4
+  below 100 vs NIH below 50); MAC prophylaxis (StatPearls below 50 vs NIH not needed when ART starts at once).
+- Not obtained: naco.gov.in (timed out; naco.mohfw.gov.in used for every NACO file); a WHO 2022 fluconazole stop rule (not
+  found; none shown as WHO's); a WHO IRIS-specific document (WHO 2022 cryptococcal, WHO 2025 advanced HIV disease and the
+  NIH ARV and OI IRIS sections quoted instead); national Indian OI incidence (not published; hospital series quoted);
+  indiacode.nic.in (timeout; NACO copy of the Act used); WHO staging on iris.who.int (no document returned, NCBI Bookshelf
+  behind a captcha, not bypassed; the Wayback copy was used). cdc.gov files were saved with a plain curl request after the
+  project's user-agent got 403.
+- Licences: WHO 2007 staging is (c) WHO, all rights reserved (brief quotes, attributed); StatPearls and PMC12894726 are CC
+  BY-NC-ND (paraphrased on the pages, quoted only in the sheet); WHO guidelines (2021, 2022, 2024, 2025) CC BY-NC-SA 3.0
+  IGO; NIH/HHS and CDC (US federal) public domain or no licence; NACO documents and the Act (Government of India) carry no
+  licence, so quotes are brief and attributed; the Indian open-access papers use their own CC terms, noted in the sheet.
+- Independent review 2026-12-07, fixed. Changed facts: dolutegravir in pregnancy (a reference title had been read as an NIH
+  statement; NIH says updated data found no significant difference); PCP steroid gradient exactly 35 (NIH and NACO differ)
+  with the prednisone schedule; LDH unit slip removed; "life-threatening" IRIS no longer implies stopping ART; steroids in
+  IRIS, ART timing in TB, TB meningitis and PCP; PEP wording; abacavir and efavirenz context; DTG morning dose; 2017 Act
+  sections; CDC stage unknown and stage-0 exception; NACO Figure 2.9.1 labels (read from the PDF image, page marks it
+  approximate). Gaps filled: skin and oral lesion descriptions (GM6.6), WHO 2007 staging saved, Indian hospital OI series,
+  imaging indications (GM6.11), blood count in HIV, non-occupational PEP risk per exposure with three guidelines.

@@ -1,0 +1,383 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<script>try{if(localStorage.getItem("neetpg-theme")==="dark")document.documentElement.dataset.theme="dark"}catch(e){}</script>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>HIV Infection: Virology, Acute Seroconversion, CDC and WHO Staging, CD4 and Testing</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="../assets/med.css">
+<style>
+/* tokens from med.css with their site meanings: --accent (selection), --clin (warning), neutrals. No new tokens. */
+svg.sch .st{fill:var(--bg);stroke:var(--line);stroke-width:1.2}
+svg.sch .st.on{stroke:var(--accent);stroke-width:2.6}
+svg.sch .bar{fill:var(--line);stroke:var(--muted);stroke-width:1}
+svg.sch .bar.on{fill:var(--bg);stroke:var(--clin);stroke-width:2}
+svg.sch .cur{stroke:var(--mark);stroke-width:2;stroke-dasharray:4 3;fill:none}
+svg.sch .band{fill:var(--bg);stroke:var(--accent);stroke-width:2}
+svg.sch .cd4{stroke:var(--ink);stroke-width:2.4;fill:none}
+svg.sch .vl{stroke:var(--muted);stroke-width:2.2;stroke-dasharray:6 4;fill:none}
+table.t tr.hit td{background:var(--bg);font-weight:600;box-shadow:inset 3px 0 0 var(--accent)}
+.ans.warn{border-color:var(--clin)}
+.sums{display:flex;flex-wrap:wrap;gap:6px 16px;align-items:baseline}
+.crit{display:flex;flex-direction:column;gap:6px;font-size:13.5px}
+.crit label{display:flex;gap:8px;align-items:flex-start;cursor:pointer}
+.sw{columns:2;gap:18px}@media (max-width:700px){.sw{columns:1}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<nav class="back"><a href="../index.html">← General Medicine</a> <span class="muted">· Module 07: HIV · <span aria-current="page">Infection and diagnosis</span> · <a href="hiv-opportunistic-infections-malignancies.html">Opportunistic infections and malignancies</a> · <a href="hiv-art-iris-pep.html">ART, IRIS, PEP and the law</a></span></nav>
+
+<header class="stack">
+  <h1>HIV Infection: Virology, Acute Seroconversion, CDC and WHO Staging, CD4 and Testing</h1>
+  <p class="lede" id="lede"></p>
+  <nav class="jump" aria-label="On this page"><span class="muted">On this page:</span> <a href="#h-vir">Virus and CD4 loss</a> <a href="#h-hist">Natural history and acute illness</a> <a href="#h-cdc">CDC 2014 stage</a> <a href="#h-who">WHO clinical stage</a> <a href="#h-cd4">CD4 and infections</a> <a href="#h-test">Testing</a></nav>
+</header>
+
+<section class="block panel" aria-labelledby="h-vir">
+  <h2 id="h-vir">How the virus empties the CD4 pool (background to GM6.1 and 6.3)</h2>
+  <div class="step" id="vir-step"></div>
+  <div class="two">
+    <div class="schbox"><svg class="fig sch" id="vir-svg" viewBox="0 0 520 220" role="img" aria-label="Schematic of six steps: attachment and fusion, reverse transcription, integration, assembly and budding, acute phase CD4 loss, chronic phase slow decline"></svg></div>
+    <div class="prose find" id="vir-find" aria-live="polite"></div>
+  </div>
+  <p class="muted" id="vir-note"></p>
+</section>
+
+<section class="block panel" aria-labelledby="h-hist">
+  <h2 id="h-hist">Natural history and the acute seroconversion illness (GM6.1)</h2>
+  <div class="step" id="his-step"></div>
+  <div class="two">
+    <div class="schbox"><svg class="fig sch" id="his-svg" viewBox="0 0 520 250" role="img" aria-label="Schematic of CD4 count falling and viral load over three phases: acute infection, clinical latency, AIDS"></svg></div>
+    <div class="prose find" id="his-find" aria-live="polite"></div>
+  </div>
+  <p class="muted" id="his-note"></p>
+  <h3>Symptoms of acute HIV, in the order StatPearls lists them</h3>
+  <div class="scroll"><table id="ac-table"></table></div>
+  <p class="muted" id="ac-note"></p>
+</section>
+
+<section class="block panel" aria-labelledby="h-cdc">
+  <h2 id="h-cdc">CDC 2014 surveillance stage: classifier (GM6.2)</h2>
+  <div class="prose" id="cdc-intro"></div>
+  <div class="q"><div class="qt">Age on the date of the CD4 test</div><div class="chips" id="cd-age" aria-label="Age band"></div></div>
+  <div class="crit" id="cd-crit">
+    <label><input type="checkbox" id="cd-s0"> Stage 0 criteria met: a negative or indeterminate HIV test within 180 days before the first confirmed positive</label>
+    <label><input type="checkbox" id="cd-oi"> A stage-3-defining opportunistic illness has been diagnosed</label>
+    <label><input type="checkbox" id="cd-unk"> The CD4 count is missing (then the CD4 percentage is used)</label>
+  </div>
+  <div class="sliders" id="cd-sl"></div>
+  <div class="chips" id="cd-pre" aria-label="Boundary values"></div>
+  <div class="ans prose" id="cd-out" aria-live="polite"></div>
+  <div class="scroll"><table id="cd-table"></table></div>
+  <p class="muted" id="cd-note"></p>
+  <h3>Stage-3-defining illnesses (CDC 2014 appendix)</h3>
+  <div class="prose sw" id="cd-oilist"></div>
+</section>
+
+<section class="block panel" aria-labelledby="h-who">
+  <h2 id="h-who">WHO clinical stage (adults and adolescents): choose what the patient has (GM6.2)</h2>
+  <div class="prose" id="who-intro"></div>
+  <div class="chips" id="who-chips" aria-label="Clinical findings"></div>
+  <div class="ans prose" id="who-out" aria-live="polite"></div>
+  <p class="muted" id="who-note"></p>
+</section>
+
+<section class="block panel" aria-labelledby="h-cd4">
+  <h2 id="h-cd4">CD4 count and the infections that follow (GM6.3)</h2>
+  <div class="prose" id="cd4-intro"></div>
+  <div class="sliders" id="cd4-sl"></div>
+  <div class="schbox"><svg class="fig sch" id="cd4-svg" viewBox="0 0 520 250" role="img" aria-label="Chart of CD4 count from 0 to 800 with four tiers of opportunistic infections and a marker at the chosen count"></svg></div>
+  <div class="ans prose" id="cd4-out" aria-live="polite"></div>
+  <p class="muted" id="cd4-note"></p>
+</section>
+
+<section class="block panel" aria-labelledby="h-test">
+  <h2 id="h-test">Testing: the NACO strategies, the window period, viral load and CD4 (GM6.9, knowledge part)</h2>
+  <div class="prose" id="t-intro"></div>
+  <h3>Which strategy for which purpose</h3>
+  <div class="scroll"><table id="st-table"></table></div>
+  <h3>Walk a sample through the diagnostic strategies</h3>
+  <div class="q"><div class="qt">Strategy</div><div class="chips" id="ts-st" aria-label="Strategy"></div></div>
+  <div class="q"><div class="qt">Test 1 (A1)</div><div class="chips" id="ts-a1" aria-label="Assay 1"></div></div>
+  <div class="q"><div class="qt">Test 2 (A2)</div><div class="chips" id="ts-a2" aria-label="Assay 2"></div></div>
+  <div class="q"><div class="qt">Test 3 (A3)</div><div class="chips" id="ts-a3" aria-label="Assay 3"></div></div>
+  <div class="ans prose" id="ts-out" aria-live="polite"></div>
+  <p class="muted" id="ts-note"></p>
+  <h3>When each marker can first be seen after infection</h3>
+  <div class="schbox"><svg class="fig sch" id="win-svg" viewBox="0 0 520 220" role="img" aria-label="Schematic time scale of 0 to 14 weeks showing when HIV RNA, p24 antigen, antibody ELISA and NACO rapid antibody tests become positive"></svg></div>
+  <p class="muted" id="win-note"></p>
+  <h3>Viral load and CD4 count in follow-up</h3>
+  <div class="scroll"><table id="vl-table"></table></div>
+  <p class="muted" id="vl-note"></p>
+</section>
+
+<footer>
+  <p id="based"></p>
+  <p id="models"></p>
+</footer>
+<!-- feedback -->
+<p class="feedback" style="margin:18px 0 0;padding:12px 14px;border:1px solid var(--line,#ccd);border-radius:10px;font-size:14px;line-height:1.5;color:var(--muted,#556)">Spotted a mistake, or something unclear? <a href="https://github.com/madyarc/neet-pg/issues/new?template=feedback.yml&amp;title=%5BHIV%20Infection%3A%20Virology%2C%20Acute%20Seroconversion%2C%20CDC%20and%20WHO%20Staging%2C%20CD4%20and%20Testing%5D%20&amp;page=https%3A%2F%2Fmadyarc.github.io%2Fneet-pg%2Fmedicine%2Fhiv%2Fhiv-infection-diagnosis.html" target="_blank" rel="noopener"><b>Report it</b></a>: a short form on GitHub, with this page already filled in. No GitHub account? Sign up in a few seconds with your Google account. Signing in keeps out spam, and every report is checked against our sources, so your fix helps everyone. Reports are public: please don't include personal details.</p>
+<!-- /feedback -->
+</div>
+
+<script src="../assets/med.js"></script>
+<script>
+"use strict";
+/* ===================== DATA (sources-local/facts/fill-g07.md, Part A) ===================== */
+const LEDE = 'HIV is a retrovirus that kills CD4 T cells; what a clinician needs is the stage the patient is in and the test that proves it. This page follows the virus to the CD4 count, the symptoms of the first weeks, the two staging systems used in India and abroad (WHO clinical stage as NACO prints it, and the CDC 2014 surveillance stage), which infections to expect at which CD4 count, and how NACO confirms an HIV diagnosis. India: NACO’s Sankalak report estimates an adult HIV prevalence of 0.20% (0.17–0.25) and about 25.44 lakh people living with HIV in 2023; the India HIV Estimates 2021 report (NACO and ICMR-NIMS) gave 0.21% for 2021.';
+const VIR = [
+  ['Attach and fuse', ['gp120 binds CD4, then', 'a co-receptor (CCR5 or', 'CXCR4), then fusion'], 'ARV target: entry', '<p><b>1. Attachment and fusion.</b> HIV-1 enters macrophages and CD4 T cells through its envelope protein gp120 binding the CD4 molecule and then a chemokine co-receptor (Wikipedia, HIV). The CD4 binding domains of gp120 bind first; the structural change that follows exposes the co-receptor binding domains. This is why the cells that carry CD4 are the targets.</p><p>The entry step is a drug target: NACO 2021 Figure 2.2.1 draws fusion inhibitors (enfuvirtide) and the CCR5 antagonist maraviroc at this step.</p>'],
+  ['Reverse transcribe', ['viral RNA is copied', 'to DNA by reverse', 'transcriptase'], 'ARV target: RT', '<p><b>2. Reverse transcription.</b> After entry the single-stranded RNA genome is copied into double-stranded DNA by the virus’s own enzyme, reverse transcriptase (Wikipedia, HIV; StatPearls HIV and AIDS 2026). The enzyme makes many copying errors (StatPearls: 100 to 1000 times the error rate of cellular DNA polymerases), which is why resistance arises when drug levels are too low.</p><p>Nucleoside and non-nucleoside reverse transcriptase inhibitors act here (class names in the NIH and StatPearls drug lists; the regimens are on the ART page).</p>'],
+  ['Integrate', ['the DNA is spliced', 'into the host genome', 'by integrase'], 'ARV target: integrase', '<p><b>3. Integration.</b> The viral DNA is imported into the nucleus and joined to the cell’s DNA by the viral enzyme integrase (Wikipedia, HIV; StatPearls: the integration site is somewhat random). Once integrated the provirus stays for the life of the cell, which is why stopping ART lets the virus return.</p><p>Integrase strand transfer inhibitors, including dolutegravir, block this step (NACO 2021 Figure 2.2.1 for the class; dolutegravir is in the first-line regimen on the ART page).</p>'],
+  ['Assemble and bud', ['new particles bud out;', 'protease cuts the', 'polyproteins to mature'], 'ARV target: protease', '<p><b>4. Assembly, budding and maturation.</b> The Gag and Gag-Pol polyproteins gather at the cell membrane and the virion buds out (Wikipedia, HIV). The packaged viral protease then cleaves the polyproteins into working proteins; protease inhibitors block this last step and leave the new particles immature and non-infectious (Wikipedia, HIV; StatPearls HIV and AIDS 2026).</p>'],
+  ['Acute phase', ['viral load peaks,', 'gut CD4 cells are lost;', 'symptoms may follow'], 'CD4 dips, partly recovers', '<p><b>5. The acute phase.</b> HIV causes AIDS by depleting CD4 T cells (Wikipedia, HIV/AIDS). In the acute phase the loss is attributed to cell lysis by the virus and killing of infected cells by CD8 T cells, with apoptosis possibly contributing; the CD8 response is thought to be important in bringing the viral load down, and CD4 counts then recover somewhat. The CD4 cells of the gut mucosa are lost preferentially because most express CCR5, the co-receptor HIV uses (Wikipedia, HIV/AIDS, one source).</p>'],
+  ['Chronic phase', ['immune activation and', 'failing T-cell renewal:', 'slow CD4 decline'], 'AIDS when count is low', '<p><b>6. The chronic phase.</b> The slow fall in CD4 cells in the chronic phase is attributed to generalised immune activation together with the gradual loss of the immune system’s ability to make new T cells (Wikipedia, HIV/AIDS, one source). Most people in the chronic phase have no symptoms until AIDS develops, though tiredness and persistent generalised lymphadenopathy are common (StatPearls HIV and AIDS 2026). Lymph nodes, the nervous system and the genital tract can act as sanctuary sites where drugs penetrate poorly (StatPearls).</p>']
+];
+const VIR_NOTE = 'Schematic of the sequence, not to scale. The drug classes named under each step are the points where antiretrovirals act; the regimens are on the ART page. Mechanisms of CD4 loss are taken from Wikipedia alone and are attributed as such.';
+const HIS = [
+  ['Acute infection', 0, 120, '<p><b>Acute infection (about 2 to 4 weeks after infection).</b> StatPearls (2026): about 90% of patients with acute HIV have at least one symptom in the first 4 weeks; the symptoms are usually mild, non-specific and self-limited, and some patients have a more severe acute retroviral syndrome (seroconversion illness). Onset is about 2 to 4 weeks after infection (range 4 days to 8 weeks), just before the peak of viraemia, and the illness lasts about 18 days. NIH ARV guidelines: acute HIV is characterised by HIV RNA, with or without p24 antigen, and a non-reactive or indeterminate antibody test; symptoms typically begin within 2 to 4 weeks.</p><p><b>Think of it when</b> fever and a maculopapular rash appear a few weeks after a possible exposure (StatPearls). The antibody test can still be negative: test for HIV RNA if the exposure was less than 14 days ago (StatPearls testing chapter).</p>'],
+  ['Clinical latency', 120, 400, '<p><b>Chronic infection (clinical latency).</b> After the viral set point is reached, most patients are free of symptoms before they develop AIDS; tiredness and persistent generalised lymphadenopathy are usual (StatPearls 2026). The CD4 count is falling slowly all through this period (Wikipedia, HIV/AIDS). On the WHO clinical staging, an asymptomatic patient or one with persistent generalised lymphadenopathy is stage 1 (NACO 2021).</p>'],
+  ['AIDS', 400, 520, '<p><b>AIDS.</b> HIV progresses to advanced disease if untreated or inadequately treated. AIDS is diagnosed when specific AIDS-defining conditions appear, whatever the CD4 count (StatPearls 2026), and these tend to occur most often with CD4 counts below 200 cells/mm³. The CDC list of stage-3-defining illnesses is further down this page.</p>']
+];
+const HIS_NOTE = 'Schematic: the curves show the shape of untreated infection, not measured values or a time scale. The dotted lines mark the CDC 2014 CD4 cut-offs for adults (500 and 200 cells/µL). Phases follow StatPearls and Wikipedia (acute infection, clinical latency, AIDS).';
+const AC_ROWS = [
+  ['1', 'Fever'], ['2', 'Fatigue'], ['3', 'Muscle pain'], ['4', 'Skin rash'], ['5', 'Headache'], ['6', 'Sore throat'], ['7', 'Swollen lymph nodes'], ['8', 'Joint pain'], ['9', 'Night sweats'], ['10', 'Diarrhoea']
+];
+const AC_NOTE = 'StatPearls (HIV and AIDS, 2026) lists these from most to least frequent (one source for the order). The NIH ARV guidelines list the signs and laboratory findings that should raise suspicion of acute HIV: fever, lymphadenopathy, skin rash, myalgia, arthralgia, headache, diarrhoea, pharyngitis, oral ulcers, leucopenia, thrombocytopenia and raised transaminases. The illness is non-specific: NIH lists COVID-19, EBV and CMV mononucleosis syndromes, influenza, viral hepatitis, streptococcal infection and syphilis in the differential diagnosis.';
+const CDC_INTRO = '<p><b>CDC 2014 (MMWR RR-3, the revised surveillance case definition).</b> The stage is for <i>surveillance</i> and "might not be appropriate for patient care". A confirmed case is put in stage 0, 1, 2, 3 or unknown. <b>Stage 0</b> is early infection: a negative or indeterminate HIV test within 180 days (6 months) before the first confirmed positive; it overrides every other criterion. Exception: not stage 0 if that negative test was preceded by more than 60 days by evidence of HIV infection (an earlier positive test, a stage-3 CD4 result or a stage-3 illness). <b>Stages 1, 2 and 3</b> use the CD4 count; if the count is missing the CD4 percentage of lymphocytes is used. A stage-3-defining illness makes the stage 3 whatever the CD4 result, unless stage 0 applies. This tool assumes HIV infection is already confirmed.</p>';
+/* [stage1 min, stage2 min] by age band: count and percent. Stage 1 >= first, stage 2 >= second, else stage 3 (CDC 2014 Table) */
+const CD_AGE = [['<1', '<1 year', [1500, 750], [34, 26], 3000], ['1-5', '1–5 years', [1000, 500], [30, 22], 2500], ['6+', '6 years or older', [500, 200], [26, 14], 1500]];
+const CD_ROWS = [
+  ['Under 1 year', 'at least 1,500 · at least 34%', '750–1,499 · 26–33%', 'under 750 · under 26%'],
+  ['1 to 5 years', 'at least 1,000 · at least 30%', '500–999 · 22–29%', 'under 500 · under 22%'],
+  ['6 years and older', 'at least 500 · at least 26%', '200–499 · 14–25%', 'under 200 · under 14%']
+];
+const CD_NOTE = 'CDC 2014 Table. Counts are cells/µL; percentages are CD4 as a percentage of total lymphocytes. The count takes precedence over the percentage, which is used only if the count is missing. If more than 180 days have passed since a stage-0 diagnosis, the later stage is worked out from the CD4 result or from an opportunistic illness (the stage at diagnosis does not change). The CDC adult stage 3 cut-off (below 200) is the same as the CD4 threshold that StatPearls (2026) gives for AIDS-defining illnesses.';
+const OI3 = ['Bacterial infections, multiple or recurrent (only under 6 years)', 'Candidiasis of bronchi, trachea or lungs', 'Candidiasis of the oesophagus', 'Cervical cancer, invasive (6 years and older)', 'Coccidioidomycosis, disseminated or extrapulmonary', 'Cryptococcosis, extrapulmonary', 'Cryptosporidiosis, chronic intestinal (more than 1 month)', 'Cytomegalovirus disease (other than liver, spleen, nodes)', 'Cytomegalovirus retinitis (with loss of vision)', 'Encephalopathy attributed to HIV', 'Herpes simplex: chronic ulcers (more than 1 month), or bronchitis, pneumonitis, oesophagitis', 'Histoplasmosis, disseminated or extrapulmonary', 'Isosporiasis, chronic intestinal (more than 1 month)', 'Kaposi sarcoma', 'Lymphoma: Burkitt, immunoblastic, primary of the brain', 'Mycobacterium avium complex or M. kansasii, disseminated or extrapulmonary', 'Mycobacterium tuberculosis of any site (pulmonary: 6 years and older)', 'Other Mycobacterium species, disseminated or extrapulmonary', 'Pneumocystis jirovecii pneumonia', 'Pneumonia, recurrent (6 years and older)', 'Progressive multifocal leukoencephalopathy', 'Salmonella septicaemia, recurrent', 'Toxoplasmosis of the brain (onset after 1 month of age)', 'Wasting syndrome attributed to HIV'];
+/* WHO clinical staging, adults and adolescents (NACO 2021 Table 2.1.3, adapted from WHO 2007); [stage, label] */
+const WHO = [
+  [1, 'No symptoms'], [1, 'Persistent generalised lymphadenopathy'],
+  [2, 'Moderate unexplained weight loss (under 10%)'], [2, 'Recurrent respiratory tract infections (sinusitis, tonsillitis, otitis media, pharyngitis)'], [2, 'Herpes zoster'], [2, 'Angular cheilitis'], [2, 'Recurrent oral ulceration'], [2, 'Papular pruritic eruption'], [2, 'Fungal nail infections'], [2, 'Seborrhoeic dermatitis'],
+  [3, 'Unexplained severe weight loss (over 10%)'], [3, 'Unexplained chronic diarrhoea for over 1 month'], [3, 'Unexplained persistent fever for over 1 month'], [3, 'Persistent oral candidiasis'], [3, 'Oral hairy leucoplakia'], [3, 'Pulmonary tuberculosis'], [3, 'Severe bacterial infection (pneumonia, empyema, pyomyositis, bone or joint infection, meningitis, bacteraemia)'], [3, 'Acute necrotising ulcerative stomatitis, gingivitis or periodontitis'], [3, 'Unexplained anaemia (under 8 g/dL), neutropenia (under 0.5 × 10⁹/L) or chronic thrombocytopenia (under 50 × 10⁹/L)'],
+  [4, 'HIV wasting syndrome'], [4, 'Pneumocystis pneumonia'], [4, 'Recurrent severe bacterial pneumonia'], [4, 'Chronic herpes simplex (over 1 month) or visceral'], [4, 'Oesophageal candidiasis (or trachea, bronchi, lungs)'], [4, 'Extrapulmonary tuberculosis'], [4, 'Kaposi sarcoma'], [4, 'Cytomegalovirus (retinitis or other organs)'], [4, 'CNS toxoplasmosis'], [4, 'HIV encephalopathy'], [4, 'Extrapulmonary cryptococcosis, including meningitis'], [4, 'Disseminated non-tuberculous mycobacterial infection'], [4, 'Progressive multifocal leukoencephalopathy'], [4, 'Chronic cryptosporidiosis'], [4, 'Chronic isosporiasis'], [4, 'Disseminated endemic mycosis (histoplasmosis, coccidioidomycosis)'], [4, 'Lymphoma (cerebral or B-cell non-Hodgkin)'], [4, 'Symptomatic HIV-associated nephropathy or cardiomyopathy'], [4, 'Recurrent septicaemia (including non-typhoidal Salmonella)'], [4, 'Invasive cervical carcinoma'], [4, 'Atypical disseminated leishmaniasis'], [4, 'Disseminated penicilliosis (WHO 2007 regional addition for Asia)']
+];
+const WHO_INTRO = '<p>NACO 2021 (Table 2.1.3, adapted from the WHO 2007 case definitions) groups conditions into four clinical stages. The stage is the <b>highest</b> stage among the conditions present. Advanced HIV disease is defined (NACO 2021, WHO 2021) as a CD4 count below 200 cells/mm³ <i>or</i> WHO clinical stage 3 or 4, or any child under 5 years.</p>';
+const WHO_NOTE = 'NACO 2021 Table 2.1.3 (the same list is in NACO 2018). The children’s column differs in several rows and is not reproduced here. Stage 1 also covers an asymptomatic patient whose only finding is persistent generalised lymphadenopathy. A condition must be unexplained or persistent as the table words it (for example weight loss, diarrhoea and fever count only if unexplained). The adult stages match WHO 2007 itself (checked against the WHO document); NACO omits WHO’s fever threshold (above 37.6°C), "other solid HIV-associated tumours" beside lymphoma, and the note that penicilliosis can be added in Asia.';
+const CD4_INTRO = '<p>Drag the CD4 count. Opportunistic infections "mostly" follow the CD4 count (NACO 2021 Figure 2.9.1) and usually appear when the count is below 200 cells/mm³ or below 14% (StatPearls 2026). The numbers below are the CD4 limits printed by NIH and StatPearls for starting prophylaxis or for where most cases occur; they are not sharp cliffs. Tuberculosis, pneumococcal disease and dermatomal zoster occur at higher incidence in HIV whatever the CD4 count (NIH OI guidelines). Where a tier rests only on NACO’s schematic figure, it is marked "NACO figure, approximate": the figure places oesophageal candidiasis and mucocutaneous herpes below 200, and cryptosporidiosis and PML with toxoplasmosis, cryptococcosis, CMV and MAC between the 100 and 50 arrows (read from the figure; approximate).</p>';
+/* tiers: [limit (null = any), title, [names], basis] ; applies when CD4 < limit (strictly), as the sources print '<' */
+const TIERS = [
+  [null, 'Any CD4 count', 'Tuberculosis, bacterial pneumonia, zoster', 'NIH OI guidelines: higher incidence in HIV whatever the CD4 count'],
+  [200, 'Below 200', 'PCP, oesophageal candidiasis, mucocutaneous HSV', 'PCP prophylaxis limit: NIH, StatPearls (oesophageal candidiasis and HSV: NACO figure, approximate)'],
+  [100, 'Below 100', 'Toxoplasmosis, cryptococcosis, cryptosporidiosis, PML', 'Toxoplasma and cryptococcal limits: NIH, StatPearls; cryptosporidiosis, PML: NACO figure, approximate'],
+  [50, 'Below 50', 'CMV retinitis, disseminated MAC', 'CMV: NIH (range of most cases); MAC: StatPearls (prophylaxis limit when not on ART)']
+];
+const CD4_NOTE = 'Schematic of limits, not a risk curve. NACO’s schematic Figure 2.9.1 places these on a CD4 axis: herpes zoster, tuberculosis and oral candidiasis on the descending line from 400 to 250; PCP, oesophageal candidiasis and mucocutaneous herpes below 200; toxoplasmosis, cryptococcosis, cryptosporidiosis, PML, CMV and MAC between the 100 and 50 arrows (read from the figure; approximate). NACO’s CD4 limits for starting cotrimoxazole (below 350) differ from the NIH limit for PCP prophylaxis (below 200): both are shown on the opportunistic-infection page. The dotted verticals are the CDC adult stage cut-offs (200 and 500).';
+const ST_ROWS = [
+  ['Strategy I', 'Blood and organ donation safety', 'One highly sensitive test; reactive is treated as positive and the unit is discarded; a donor to be told is sent to an ICTC for confirmation (strategies II and III).', 'NACO 2024'],
+  ['Strategy II(A)', 'HIV sentinel surveillance', 'The same sample is tested twice with kits of different antigens or principles; both reactive is positive.', 'NACO 2024'],
+  ['Strategy II(B)', 'Diagnosis in a clinically symptomatic person', 'Two different kits on the same sample: first non-reactive is negative; both reactive is positive; if they disagree a third test decides.', 'NACO 2021, 2024'],
+  ['Strategy III', 'Diagnosis in an asymptomatic person (general population, low-prevalence settings, provider-initiated testing)', 'Three rapid tests of different antigens or principles, in sequence at an ICTC; all three reactive is positive.', 'NACO 2021, 2024']
+];
+const T_INTRO = '<p><b>Why three tests.</b> NACO 2021: in view of the low prevalence of HIV in India, three different principles or antigen-based rapid tests are needed to confirm the diagnosis; rapid tests must have a sensitivity of at least 99.5% and a specificity of at least 98%. NACO 2024 explains it: in a low-prevalence population the positive predictive value after two reactive tests is too low to give a diagnosis, so a third, distinct assay is used. In children under 18 months, maternal antibody persists, so diagnosis uses PCR for viral nucleic acid (NACO recommends TNA PCR on a dried blood spot). Every test follows the five Cs: consent, confidentiality, counselling, correct results and connection to care.</p>';
+const TS_NOTE = 'Strategy III figure and Strategy II(B) as in NACO 2021 (Figures 1.2.1, 1.2.2). For a discrepant result NACO 2021 says to repeat on a second sample after 14–28 days; NACO 2024 says in one place to return in 14 days and in another to offer retesting after 14–28 days. If the outcome of the first two tests is not known the tool tells you which test comes next.';
+const WIN_NOTE = 'Schematic, not to scale; the sources differ. StatPearls (testing chapter, 2025): HIV RNA may be detectable 5 to 10 days after transmission, the p24 antigen from about 14 days, a 4th-generation test (antibody plus p24) from about 14 days, and an antibody-only ELISA about 3 weeks after transmission. NACO 2021 and 2024 define the window period for its rapid antibody tests as 6–12 weeks and advise further testing after 12 weeks if it may have been within the window. Wikipedia: up to about three months. WHO 2019 warns against the misconception that retesting is needed every three months because of the window period.';
+const VL_ROWS = [
+  ['CD4 count', 'Done at baseline; then every 6 months (NACO 2021, with a footnote that where viral load is routinely available CD4 testing is less often needed).', 'Staging, advanced-disease check, prophylaxis decisions'],
+  ['Viral load (plasma HIV-1 RNA)', 'At 6 months, 12 months and then every 12 months of ART (NACO 2021).', 'Response to ART: suppression is a viral load below 1,000 copies/mL 6 months after starting; failure is two consecutive values of 1,000 copies/mL or more after 6 months of ART and three sessions of adherence support'],
+  ['Why viral load', 'StatPearls (2026): viral load is the most important indicator of initial and sustained response to ART; CD4 counts are the best indicators of immune function, disease progression and survival.', '']
+];
+const VL_NOTE = 'NACO 2021 thresholds are the programme definitions; the WHO and NIH definitions of virological failure differ in detail (StatPearls 2026 gives the WHO one as a viral load above 1,000 copies/mL on two consecutive measurements over 3 months after at least 6 months of ART). Viral load testing algorithm: NACO 2021 chapter 2.7 (ART page).';
+const BASED = '<b>Based on:</b> WHO, <i>Case definitions of HIV for surveillance and revised clinical staging and immunological classification of HIV-related disease in adults and children</i> (2007; © WHO, brief attributed quotes only); CDC, <i>Revised Surveillance Case Definition for HIV Infection, United States, 2014</i> (MMWR Recomm Rep 2014;63 RR-3); NACO, <i>National Guidelines for HIV Care and Treatment 2021</i> and <i>National HIV Counselling and Testing Guidelines 2024</i> (published 2025), NACO <i>Technical Guidelines on ART 2018</i>, NACO <i>Sankalak</i> (6th edition, 2023 estimates) and <i>India HIV Estimates 2021</i>; NIH/HHS <i>Guidelines for the Use of Antiretroviral Agents in Adults and Adolescents with HIV</i> and <i>Guidelines for the Prevention and Treatment of Opportunistic Infections in Adults and Adolescents with HIV</i> (clinicalinfo.hiv.gov); WHO <i>Consolidated guidelines on HIV prevention, testing, treatment, service delivery and monitoring 2021</i> and <i>Consolidated guidelines on HIV testing services 2019</i>; StatPearls (HIV and AIDS, HIV Testing and Screening, HIV-1 Associated Opportunistic Infections, CD4 Cell Count and HIV; paraphrased); Wikipedia (HIV, HIV/AIDS, Window period).';
+const MODELS = '<b>Models used:</b> the virus, natural-history and window-period drawings are schematic. The classifier implements the printed CDC 2014 table and the strategy tool the NACO 2021 figures; both are teaching tools, not clinical decision tools. No patient images. Facts are checked against saved sources listed in sources-local/facts/fill-g07.md.';
+
+/* ===================== CODE ===================== */
+const {$, T} = Med;
+$('lede').innerHTML = LEDE; $('based').innerHTML = BASED; $('models').innerHTML = MODELS;
+$('vir-note').textContent = VIR_NOTE; $('his-note').textContent = HIS_NOTE; $('ac-note').textContent = AC_NOTE;
+$('cdc-intro').innerHTML = CDC_INTRO; $('cd-note').textContent = CD_NOTE; $('who-intro').innerHTML = WHO_INTRO; $('who-note').textContent = WHO_NOTE;
+$('cd4-intro').innerHTML = CD4_INTRO; $('cd4-note').textContent = CD4_NOTE; $('t-intro').innerHTML = T_INTRO; $('ts-note').textContent = TS_NOTE;
+$('win-note').textContent = WIN_NOTE; $('vl-note').textContent = VL_NOTE;
+
+/* ---- virus stepper ---- */
+const VS = {s: 0};
+const VPOS = [[10, 20], [185, 20], [360, 20], [360, 124], [185, 124], [10, 124]];
+function drawVir() {
+  let s = Med.DEFS;
+  VPOS.forEach(([x, y], i) => {
+    const b = VIR[i];
+    s += `<rect x="${x}" y="${y}" width="150" height="90" rx="8" class="st${i === VS.s ? ' on' : ''}"/>` + T(x + 75, y + 20, (i + 1) + '. ' + b[0], 'b', 'middle') + T(x + 75, y + 40, b[2], 's', 'middle');
+    s += T(x + 75, y + 58, b[1][0], 's', 'middle') + T(x + 75, y + 70, b[1][1], 's', 'middle') + T(x + 75, y + 82, b[1][2], 's', 'middle');
+  });
+  s += '<path class="flow" d="M162 65 L183 65"/><path class="flow" d="M337 65 L358 65"/><path class="flow" d="M435 112 L435 122"/><path class="flow" d="M358 169 L337 169"/><path class="flow" d="M183 169 L162 169"/>';
+  s += T(10, 12, 'Schematic: steps in order', 'h', 'start');
+  $('vir-svg').innerHTML = s;
+  $('vir-find').innerHTML = VIR[VS.s][3];
+}
+Med.stepper('vir-step', VIR.map((b, i) => (i + 1) + ' ' + b[0]), drawVir, VS);
+
+/* ---- natural history ---- */
+const HS = {s: 0};
+const X0 = 40, X1 = 485, YT = 20, YB = 190;
+function xt(v) { return X0 + (X1 - X0) * v / 520; }
+function drawHis() {
+  const p = HIS[HS.s];
+  let s = '';
+  s += `<rect class="band" x="${xt(p[1]).toFixed(1)}" y="${YT}" width="${(xt(p[2]) - xt(p[1])).toFixed(1)}" height="${YB - YT}" rx="4"/>`;
+  s += `<path class="axis" d="M${X0} ${YT} L${X0} ${YB} L${X1} ${YB}"/>`;
+  const yc = v => YB - (YB - YT) * v / 1200;
+  [200, 500].forEach(v => { s += `<path class="grid dash" d="M${X0} ${yc(v).toFixed(1)} L${X1} ${yc(v).toFixed(1)}"/>` + T(X1 + 3, yc(v) + 4, v, 's', 'start'); });
+  /* CD4: fast dip, partial recovery, slow decline (schematic) */
+  const c = [[0, 1000], [60, 1000], [100, 760], [135, 800], [200, 700], [330, 450], [420, 250], [470, 90], [520, 30]].map(([a, b]) => [xt(a), yc(b)]);
+  s += `<path class="cd4" d="${Med.path(c)}"/>`;
+  const vl = [[0, 5], [40, 5], [90, 1150], [135, 330], [200, 250], [330, 280], [420, 420], [470, 800], [520, 1000]].map(([a, b]) => [xt(a), yc(b)]);
+  s += `<path class="vl" d="${Med.path(vl)}"/>`;
+  s += T(xt(290), yc(520) - 18, 'CD4 count', 'l b', 'start') + T(xt(150), yc(250) + 18, 'viral load (dotted)', 'l', 'start');
+  s += T(xt(60), YB + 16, 'acute', 'h', 'middle') + T(xt(260), YB + 16, 'clinical latency (years)', 'h', 'middle') + T(xt(465), YB + 16, 'AIDS', 'h', 'middle');
+  s += T(10, 12, 'cells/µL', 's', 'start') + T(X1 + 30, 242, 'time → (schematic)', 's', 'end');
+  $('his-svg').innerHTML = s;
+  $('his-find').innerHTML = p[3];
+}
+Med.stepper('his-step', HIS.map(h => h[0]), drawHis, HS);
+Med.table('ac-table', ['Rank', 'Symptom of acute HIV (StatPearls 2026)'], AC_ROWS);
+
+/* ---- CDC classifier ---- */
+const CS = {age: 2, cnt: 500, pct: 26, none: false};
+function syncNone() { const b = document.getElementById('cd-none'); if (b) b.setAttribute('aria-pressed', String(CS.none)); }
+function cdcStage() {
+  const a = CD_AGE[CS.age], s0 = $('cd-s0').checked, oi = $('cd-oi').checked, unk = $('cd-unk').checked;
+  if (s0) return {st: '0', why: 'Stage 0 criteria met: a negative or indeterminate test within 180 days before the first confirmed positive. Stage 0 overrides the CD4 count and any illness. Exception: not stage 0 if that negative test was preceded by more than 60 days by evidence of HIV infection (an earlier positive test, a stage-3 CD4 result or a stage-3 illness).'};
+  if (oi) return {st: '3', why: 'A stage-3-defining opportunistic illness has been diagnosed: stage 3 whatever the CD4 result.'};
+  if (CS.none) return {st: 'unknown', why: 'No CD4 count or percentage and no stage-3-defining illness: stage unknown (CDC 2014).'};
+  const bands = unk ? a[3] : a[2], v = unk ? CS.pct : CS.cnt, unit = unk ? '%' : ' cells/µL';
+  const st = v >= bands[0] ? '1' : v >= bands[1] ? '2' : '3';
+  const rng = {'1': 'at least ' + bands[0], '2': bands[1] + ' up to ' + (bands[0] - 1), '3': 'under ' + bands[1]}[st] + unit;
+  return {st, hit: st, why: (unk ? 'CD4 percentage ' : 'CD4 count ') + v + unit + ' in the ' + a[1] + ' band: stage ' + st + ' is ' + rng + (unk ? '. The count is missing, so the percentage is used.' : '. The count takes precedence over the percentage.')};
+}
+function drawCd() {
+  const r = cdcStage();
+  $('cd-out').className = 'ans prose' + (r.st === '3' ? ' warn' : '');
+  $('cd-out').innerHTML = `<span class="big">Stage ${r.st}</span><p>${r.why}</p><p class="muted">Surveillance stage for a confirmed case, not a treatment decision: NACO 2021 starts ART in everyone with HIV regardless of stage.</p>`;
+  $('cd-table').querySelectorAll('tr').forEach((tr, i) => { tr.classList.toggle('hit', i === CS.age + 1 && !!r.hit); });
+}
+Med.toggles('cd-age', CD_AGE.map((a, i) => [String(i), a[1]]), k => { CS.age = +k; syncCd(); }, '2');
+let slc, slp;
+function syncCd() {
+  const a = CD_AGE[CS.age];
+  slc.el.max = a[4]; if (CS.cnt > a[4]) slc.set(a[4]); else slc.set(CS.cnt);
+  $('sl-cn-o').textContent = CS.cnt + ' cells/µL';
+  document.getElementById('cd-pre').innerHTML = '';
+  const pre = [[a[2][1] - 1, 'count ' + (a[2][1] - 1)], [a[2][1], 'count ' + a[2][1]], [a[2][0] - 1, 'count ' + (a[2][0] - 1)], [a[2][0], 'count ' + a[2][0]]];
+  pre.forEach(([v, l]) => { const b = document.createElement('button'); b.className = 'chip'; b.type = 'button'; b.textContent = l; b.onclick = () => { $('cd-unk').checked = false; CS.none = false; slc.set(v); }; $('cd-pre').append(b); });
+  const pp = [[a[3][1] - 1], [a[3][1]], [a[3][0] - 1], [a[3][0]]];
+  pp.forEach(([v]) => { const b = document.createElement('button'); b.className = 'chip'; b.type = 'button'; b.textContent = v + '%'; b.onclick = () => { $('cd-unk').checked = true; CS.none = false; slp.set(v); }; $('cd-pre').append(b); });
+  const nb = document.createElement('button'); nb.className = 'chip'; nb.type = 'button'; nb.id = 'cd-none'; nb.textContent = 'Neither count nor percentage known'; nb.setAttribute('aria-pressed', String(CS.none)); nb.onclick = () => { CS.none = !CS.none; syncNone(); drawCd(); nb.focus(); }; $('cd-pre').append(nb);
+  drawCd();
+}
+slc = Med.slider('cd-sl', {id: 'cn', label: 'CD4 count', min: 0, max: 1500, step: 1, value: 500, fmt: v => v + ' cells/µL'}, v => { CS.cnt = v; CS.none = false; syncNone(); drawCd(); });
+slp = Med.slider('cd-sl', {id: 'pc', label: 'CD4 percentage of lymphocytes', min: 0, max: 60, step: 1, value: 26, fmt: v => v + '%'}, v => { CS.pct = v; CS.none = false; syncNone(); drawCd(); });
+slc.init(); slp.init();
+['cd-s0', 'cd-oi', 'cd-unk'].forEach(id => $(id).addEventListener('change', drawCd));
+Med.table('cd-table', ['Age on test date', 'Stage 1', 'Stage 2', 'Stage 3'], CD_ROWS);
+$('cd-oilist').innerHTML = '<ul>' + OI3.map(x => '<li>' + x + '</li>').join('') + '</ul>';
+syncCd();
+
+/* ---- WHO staging ---- */
+const WSEL = new Set();
+function drawWho() {
+  let hi = 0; WSEL.forEach(i => { hi = Math.max(hi, WHO[i][0]); });
+  const names = [...WSEL].map(i => WHO[i][1]);
+  let txt;
+  if (!WSEL.size) txt = '<span class="big">No finding chosen</span><p>Choose the findings the patient has. With none chosen there is no stage to give; an asymptomatic patient is stage 1 (NACO 2021).</p>';
+  else {
+    const adv = hi >= 3;
+    txt = `<span class="big">WHO clinical stage ${hi}</span><p>Highest stage among: ${names.join('; ')}.</p>` + (adv ? '<p><b>Advanced HIV disease</b> (stage 3 or 4, NACO 2021 and WHO 2021).</p>' : '<p>Stage 1 or 2 alone does not make advanced disease; the CD4 count (below 200) can still do so.</p>');
+  }
+  $('who-out').className = 'ans prose' + (hi >= 3 ? ' warn' : '');
+  $('who-out').innerHTML = txt;
+}
+const wbox = $('who-chips'); wbox.classList.add('chips');
+WHO.forEach(([st, lab], i) => { const b = document.createElement('button'); b.className = 'chip'; b.type = 'button'; b.setAttribute('aria-pressed', 'false'); b.textContent = 'S' + st + ' · ' + lab; b.onclick = () => { if (WSEL.has(i)) WSEL.delete(i); else WSEL.add(i); b.setAttribute('aria-pressed', String(WSEL.has(i))); drawWho(); }; wbox.append(b); });
+drawWho();
+
+/* ---- CD4 and OI ---- */
+const OS = {v: 350};
+function drawCd4() {
+  const v = OS.v, XA = 130, XB = 505, xs = Med.scale(0, 800, XA, XB);
+  let s = '';
+  [0, 200, 400, 600, 800].forEach(t => { s += `<path class="grid" d="M${xs(t).toFixed(1)} 24 L${xs(t).toFixed(1)} 214"/>` + T(xs(t), 230, t, 's', 'middle'); });
+  s += T(XA - 4, 244, 'CD4 cells/mm³', 's', 'start');
+  [200, 500].forEach(t => { s += `<path class="grid dash" d="M${xs(t).toFixed(1)} 24 L${xs(t).toFixed(1)} 214" style="stroke:var(--muted)"/>`; });
+  TIERS.forEach((t, i) => {
+    const y = 30 + i * 46, lim = t[0] === null ? 800 : t[0], on = t[0] === null || v < t[0];
+    s += T(10, y + 12, t[1], 'b', 'start') + T(XA, y + 12, t[2], 's', 'start');
+    s += `<rect class="bar${on ? ' on' : ''}" x="${XA}" y="${y + 20}" width="${(xs(lim) - XA).toFixed(1)}" height="12" rx="3"/>`;
+  });
+  s += `<path class="cur" d="M${xs(v).toFixed(1)} 22 L${xs(v).toFixed(1)} 216"/>` + T(Math.min(Math.max(xs(v), XA + 20), XB - 20), 16, v, 'l b m', 'middle');
+  $('cd4-svg').innerHTML = s;
+  const on = TIERS.filter(t => t[0] !== null && v < t[0]);
+  let h = `<span class="big">CD4 ${v} cells/mm³</span>`;
+  const stg = v >= 500 ? 'CDC 2014 stage 1 range (adults: 500 or more)' : v >= 200 ? 'CDC 2014 stage 2 range (adults: 200 to 499)' : 'CDC 2014 stage 3 range (adults: below 200)';
+  h += `<p>${stg}.</p>`;
+  if (!on.length) h += '<p>None of the CD4-limited infections in the tiers applies at this count. Tuberculosis, bacterial pneumonia and zoster still occur at any count.' + (v === 200 ? '' : '') + '</p>';
+  else h += '<p>Below this count the tiers that now apply: ' + on.map(t => '<b>' + t[1].toLowerCase() + '</b> (' + t[2] + ')').join('; ') + '.</p>';
+  const edge = TIERS.find(t => t[0] === v);
+  if (edge) h += `<p class="muted">Exactly ${v}: the sources print "below ${v}" (“<${v}”), so the "${edge[1].toLowerCase()}" tier does not apply yet.</p>`;
+  h += '<p class="muted">Any CD4 count: ' + TIERS[0][2].toLowerCase() + ' (' + TIERS[0][3] + '). Basis of the tiers: ' + TIERS.slice(1).map(t => t[1].toLowerCase() + ': ' + t[3]).join('; ') + '.</p>';
+  $('cd4-out').innerHTML = h;
+}
+Med.slider('cd4-sl', {id: 'cd4', label: 'CD4 count', min: 0, max: 800, step: 1, value: 350, fmt: v => v + ' cells/mm³'}, v => { OS.v = v; drawCd4(); }).init();
+drawCd4();
+
+/* ---- testing ---- */
+Med.table('st-table', ['Strategy', 'Used for', 'What is done', 'Source'], ST_ROWS);
+const TS = {st: 'III', a1: null, a2: null, a3: null};
+function drawTs() {
+  const {st, a1, a2, a3} = TS; let r, cls = '';
+  const R = 'reactive', N = 'non-reactive';
+  if (a1 === null) r = ['Choose test 1', 'Start with the first rapid test (A1).'];
+  else if (a1 === 'N') r = ['Report HIV negative', 'A first non-reactive test is reported negative. If exposure was recent the person may still be in the window period: counsel about it and advise testing again after 12 weeks if needed (NACO 2021, 2024).'];
+  else if (a2 === null) r = ['Next: test 2 (A2)', 'A1 is reactive; test the same sample with a second kit of a different principle or antigen.'];
+  else if (st === 'II') {
+    if (a2 === 'R') r = ['Report HIV positive', 'Strategy II(B): A1 and A2 both reactive. Positive with post-test counselling.']; 
+    else if (a3 === null) r = ['Next: test 3 (A3)', 'Strategy II(B): the first two tests disagree (A1 reactive, A2 non-reactive); a third test decides.'];
+    else if (a3 === 'N') r = ['Report HIV negative', 'Strategy II(B): the third test is also non-reactive.'];
+    else { r = ['Indeterminate', 'Strategy II(B): A1 and A3 reactive, A2 non-reactive. Repeat testing on a second sample after 14–28 days (NACO 2021).']; cls = ' warn'; }
+  } else {
+    if (a3 === null) r = ['Next: test 3 (A3)', a2 === 'R' ? 'Strategy III: A1 and A2 reactive; a separate third assay confirms before a positive report.' : 'Strategy III: A1 reactive, A2 non-reactive; the third test is still done.'];
+    else if (a2 === 'R' && a3 === 'R') r = ['Report HIV positive', 'Strategy III: all three tests reactive. Positive with post-test counselling.'];
+    else if (a2 === 'R') { r = ['Indeterminate', 'A1 and A2 reactive, A3 non-reactive: discrepant. Repeat on a second sample after 14–28 days (NACO 2021; NACO 2024 also says return in 14 days).']; cls = ' warn'; }
+    else if (a3 === 'R') { r = ['Indeterminate', 'A1 and A3 reactive, A2 non-reactive. Repeat on a second sample after 14–28 days (NACO 2021).']; cls = ' warn'; }
+    else { r = ['High risk: consider indeterminate; low risk: consider negative', 'A1 reactive, A2 and A3 non-reactive (NACO 2021 Figure 1.2.2). The risk history decides how the result is reported.']; cls = ' warn'; }
+  }
+  $('ts-out').className = 'ans prose' + cls;
+  $('ts-out').innerHTML = `<span class="big">${r[0]}</span><p>${r[1]}</p>`;
+}
+function tsChips(id, key) {
+  Med.toggles(id, [['none', 'not done yet'], ['R', 'reactive'], ['N', 'non-reactive']], k => { TS[key] = k === 'none' ? null : k; if (key === 'a1') { /* later tests depend on earlier ones */ } drawTs(); }, 'none');
+}
+Med.toggles('ts-st', [['II', 'II(B): symptomatic'], ['III', 'III: asymptomatic']], k => { TS.st = k; drawTs(); }, 'III');
+tsChips('ts-a1', 'a1'); tsChips('ts-a2', 'a2'); tsChips('ts-a3', 'a3');
+drawTs();
+function drawWin() {
+  const XA = 150, XB = 500, xs = Med.scale(0, 14, XA, XB);
+  let s = '';
+  for (let w = 0; w <= 14; w += 2) s += `<path class="grid" d="M${xs(w).toFixed(1)} 24 L${xs(w).toFixed(1)} 176"/>` + T(xs(w), 192, w, 's', 'middle');
+  s += T(XB, 210, 'weeks after infection (schematic)', 's', 'end');
+  const rows = [['HIV RNA', '5 to 10 days', 5 / 7, 'StatPearls'], ['p24 antigen / 4th-gen test', 'from about 14 days', 2, 'StatPearls'], ['Antibody ELISA', 'about 3 weeks', 3, 'StatPearls'], ['NACO rapid antibody', 'window 6–12 weeks', 6, 'NACO 2021, 2024']];
+  rows.forEach((r, i) => {
+    const y = 28 + i * 38;
+    s += T(10, y + 10, r[0], 'b', 'start') + T(10, y + 24, r[1], 's', 'start');
+    if (i === 3) s += `<rect class="bar" x="${xs(6).toFixed(1)}" y="${y + 4}" width="${(xs(12) - xs(6)).toFixed(1)}" height="16" rx="3" style="fill:var(--bg);stroke-dasharray:4 3"/><rect class="bar" style="fill:var(--muted)" x="${xs(12).toFixed(1)}" y="${y + 4}" width="${(xs(14) - xs(12)).toFixed(1)}" height="16" rx="3"/>`;
+    else s += `<rect class="bar" style="fill:var(--muted)" x="${xs(r[2]).toFixed(1)}" y="${y + 4}" width="${(XB - xs(r[2])).toFixed(1)}" height="16" rx="3"/>`;
+  });
+  $('win-svg').innerHTML = s;
+}
+drawWin();
+Med.table('vl-table', ['Test', 'When (named guideline)', 'Use'], VL_ROWS);
+Med.swipeHints();
+</script>
+</body>
+</html>
