@@ -57,6 +57,16 @@ svg.sch .band{fill:var(--accent);fill-opacity:.13}
       <div class="sliders" id="kid-sl"></div>
       <div class="ans prose" id="kid-out" aria-live="polite"></div>
     </div>
+    <div class="stack">
+      <h3>BUN and creatinine: which pattern?</h3>
+      <div class="chips" id="bun-pre" aria-label="Example results"></div>
+      <div class="sliders" id="bun-sl"></div>
+      <div class="ans prose" id="bun-out" aria-live="polite"></div>
+    </div>
+    <div class="stack">
+      <h3>Does the guideline list urea?</h3>
+      <table id="bun-tbl"></table>
+    </div>
   </div>
   <p class="muted" id="wk-note"></p>
 </section>
@@ -151,12 +161,28 @@ const LEDE = 'Pick a test and see what it finds in hypertension, check a tracing
 const WK = {
   cbc: ['Haemoglobin / CBC', '<h3>Haemoglobin and haematocrit</h3><p>Part of the standard laboratory work-up (ESH 2023 Table 8). Anaemia is a clue to kidney disease (China 2024 table of renal parenchymal disease). In a suspected emergency, <b>haemoglobin, platelet count, LDH, haptoglobin, fibrinogen and a peripheral smear</b> look for microangiopathic haemolysis (ISH 2020; ESH 2023 Table 23).</p>'],
   urine: ['Urine routine', '<h3>Urine: dipstick, UACR, microscopy</h3><p>First-voided morning urine: <b>dipstick in all patients</b>, urinary albumin/creatinine ratio, microscopy in selected patients (ESH 2023 Table 8; ISH 2020: dipstick is essential). <b>UACR detects and classifies CKD</b> (ESH 2023). Haematuria and proteinuria point to kidney disease as the cause (China 2024). In an emergency: UACR and microscopy for red cells, leucocytes and casts (ESH 2023 Table 23).</p>'],
-  cr: ['Creatinine, eGFR (BUN)', '<h3>Creatinine and eGFR</h3><p>Kidney damage can be both a cause and a consequence of hypertension, and is assessed with serum creatinine and eGFR plus albuminuria (ISH 2020). <b>Serum creatinine alone is an insensitive marker</b> of impairment (ESH 2023), so eGFR is calculated. HMOD thresholds: eGFR &lt;60 mL/min/1.73 m² or UACR &gt;30 mg/g (ESH 2023). <b>BUN (blood urea):</b> none of the open guidelines used here (ESH 2023, ISH 2020, WHO 2021, China 2024, Hypertension Canada 2025) lists it; they use creatinine with eGFR.</p>'],
+  cr: ['Creatinine, eGFR', '<h3>Creatinine and eGFR</h3><p>Kidney damage can be both a cause and a consequence of hypertension, and is assessed with serum creatinine and eGFR plus albuminuria (ISH 2020). <b>Serum creatinine alone is an insensitive marker</b> of impairment (ESH 2023), so eGFR is calculated. HMOD thresholds: eGFR &lt;60 mL/min/1.73 m² or UACR &gt;30 mg/g (ESH 2023). Blood urea (BUN) is a separate chip.</p>'],
+  bun: ['BUN (blood urea)', '<h3>BUN (blood urea nitrogen)</h3><p><b>Is it in the work-up?</b> In one guideline saved here, yes: the National Heart Foundation of Australia 2016 lists <b>serum urea, electrolytes and creatinine (with estimation of GFR)</b> among the initial laboratory investigations for all patients. The others checked do <b>not</b> list it: ESH 2023, ISH 2020, WHO 2021 and the two Indian documents (the MoHFW standard treatment guidelines 2016 (which asks for unspecified "renal function tests" at CHC level) and the ICMR–DHR workflow 2026) list serum creatinine instead, ESH and ISH with eGFR; the saved texts of China 2024 and Hypertension Canada 2025 do not mention urea (table below). Brazil 2016 leaves urea out of its routine tests but lists <b>high creatinine and urea</b> as a clue to parenchymal kidney disease as the secondary cause.</p><p><b>What it shows:</b> BUN is the urea nitrogen in the blood; the liver makes urea from protein digestion (Wikipedia) and the kidneys excrete it (StatPearls). It rises when the glomerular filtration rate falls, but also with a high-protein diet, low blood volume and heart failure (Wikipedia); Wikipedia calls it less reliable than creatinine or the BUN-to-creatinine ratio. Hypertension and diabetes are the commonest causes of chronic kidney disease worldwide (StatPearls). Azotemia (a build-up of BUN and creatinine) is split into prerenal, intrinsic and post-renal (StatPearls), and the <b>ratio</b> helps (calculator below). A 2026 meta-analysis found the ratio only of limited accuracy for the cause of acute kidney injury.</p>'],
   lytes: ['Sodium, potassium', '<h3>Electrolytes</h3><p>Sodium and potassium are essential tests (ISH 2020; ESH 2023 Table 8). <b>Spontaneous or diuretic-provoked hypokalaemia</b> with muscle weakness or tetany suggests primary aldosteronism (ESH 2023; ISH 2020). Potassium above 5.5 mmol/L is a contraindication to ACE inhibitors, ARBs and MRAs (ESH 2023 Table 15), so the result also guides the drug choice. In an emergency, electrolytes are part of the first tests (ISH 2020).</p>'],
   uric: ['Uric acid', '<h3>Serum uric acid</h3><p>Listed in the standard laboratory tests (ESH 2023 Table 8). Raised in about 25% of hypertensive patients, to be treated with diet and urate-influencing or urate-lowering drugs if symptomatic (ISH 2020). <b>Thiazide and loop diuretics raise it</b>; ACE inhibitors, ARBs, CCBs and β-blockers do not; ESH 2023 advises diuretics with caution in gout but not avoiding them if needed.</p>'],
   ecg: ['ECG', '<h3>12-lead ECG</h3><p>Part of the routine evaluation of <b>every</b> hypertensive patient (ESH 2023): it measures heart rate and AV conduction, detects arrhythmias, ischaemia and infarction, and screens for <b>LVH</b>. ISH 2020: detects atrial fibrillation, LVH and ischaemic heart disease. In an emergency the ECG is done with fundoscopy (ISH 2020).</p>']
 };
-const WK_NOTE = 'The basic set for every patient (ISH 2020, "essential"): sodium, potassium, creatinine and eGFR, urine dipstick and a 12-lead ECG, with lipids and fasting glucose if available. ESH 2023 adds haemoglobin, glucose and HbA1c, lipids, uric acid, calcium and UACR. Echocardiography, carotid ultrasound, pulse-wave velocity and fundoscopy are extended tests. WHO 2021 suggests tests for comorbidity and secondary hypertension only when they do not delay starting treatment.';
+const WK_NOTE = 'The basic set for every patient (ISH 2020, "essential"): sodium, potassium, creatinine and eGFR, urine dipstick and a 12-lead ECG, with lipids and fasting glucose if available. ESH 2023 adds haemoglobin, glucose and HbA1c, lipids, uric acid, calcium and UACR. Echocardiography, carotid ultrasound, pulse-wave velocity and fundoscopy are extended tests. WHO 2021 suggests tests for comorbidity and secondary hypertension only when they do not delay starting treatment. Of the guidelines checked, only the National Heart Foundation of Australia 2016 lists blood urea among the initial tests (see the BUN chip).';
+
+
+/* ---- BUN (GM8.12) ---- */
+const BUN_SRC = [
+  ['National Heart Foundation of Australia 2016', '<b>Yes</b>', 'serum urea, electrolytes and creatinine (with estimation of GFR), initial tests for all patients'],
+  ['ESH 2023', 'No', 'blood creatinine (and/or cystatin C) for eGFR'],
+  ['ISH 2020', 'No', 'sodium, potassium, serum creatinine and eGFR'],
+  ['India: MoHFW standard treatment guidelines 2016', 'Not by name', 'blood glucose, lipids, serum creatinine, urinalysis, ECG; "renal function tests" (contents not listed) at CHC level'],
+  ['India: ICMR–DHR treatment workflow 2026', 'No', 'annual serum creatinine, urine albumin, sugar and creatinine, lipids, fundoscopy'],
+  ['Brazil 2016 (7th guideline)', 'No (routine)', 'eGFR, serum creatinine; urea appears only as a clue to kidney disease as a cause'],
+  ['WHO 2021', 'No', 'serum creatinine (the word urea does not occur in the saved text)'],
+  ['China 2024, Hypertension Canada 2025', 'Not mentioned', 'the word urea does not occur in the saved texts']
+];
+const BUN = {bun: 15, cr: 1};
+const BUN_PRE = {norm: ['Normal values', 15, 1], hi15: ['Ratio 15, raised BUN', 30, 2], pre: ['Prerenal pattern', 48, 2], intr: ['Intrinsic pattern', 30, 3], mid: ['Between 15 and 20', 34, 2]};
 
 /* ---- ECG calculator ---- */
 const ECG = {sv1: 14, rv5: 18, sv3: 12, ravl: 6, sex: 'M'};
@@ -284,7 +310,7 @@ const RF = {
 const RF_NONE = 'None of the referral triggers ticked: manage in primary care, with monthly follow-up after starting or changing drugs until at target, then every 3–6 months once controlled (WHO 2021).';
 const RF_NOTE = 'ESH 2023 notes that most hypertensive patients are managed in primary care, and that where care happens also depends on the health system of each country.';
 
-const BASED = '<b>Based on:</b> 2023 ESH Guidelines (J Hypertens 2023, open access); 2020 ISH Global Hypertension Practice Guidelines (J Hypertens 2020); WHO Guideline for the pharmacological treatment of hypertension in adults (2021); Hypertension Canada guideline 2025 (CMAJ); China hypertension guideline 2024 (Chin Med J); the 2025 AHA/ACC and 2024 ESC guidelines through open papers about them; India Hypertension Control Initiative analyses (Glob Heart 2024; BMC Public Health 2025; BMJ Open 2025; J Hum Hypertens 2025); StatPearls (abstracts); Wikipedia (current wikitext checked for OpenStax/Lumen/Boundless citations).';
+const BASED = '<b>Based on:</b> 2023 ESH Guidelines (J Hypertens 2023, open access); 2020 ISH Global Hypertension Practice Guidelines (J Hypertens 2020); WHO Guideline for the pharmacological treatment of hypertension in adults (2021); Hypertension Canada guideline 2025 (CMAJ); China hypertension guideline 2024 (Chin Med J); the 2025 AHA/ACC and 2024 ESC guidelines through open papers about them; India Hypertension Control Initiative analyses (Glob Heart 2024; BMC Public Health 2025; BMJ Open 2025; J Hum Hypertens 2025); Guideline for the diagnosis and management of hypertension in adults 2016 (National Heart Foundation of Australia); India: MoHFW standard treatment guidelines for hypertension (2016) and ICMR–DHR standard treatment workflow (2026); 7th Brazilian Guideline of Arterial Hypertension (2016); a 2026 meta-analysis of the blood urea-to-creatinine ratio (Clinics); StatPearls (abstracts); Wikipedia (current wikitext checked for OpenStax/Lumen/Boundless citations).';
 const MODELS = '<b>Models used:</b> the IHCI ladder and the pressure-time chart are schematic. The chart draws only the China 2024 principle (25% / 160/100 / 24–48 h) for the starting pressure you set; it is not a prescription. The triage tool and the drug and referral lists apply the quoted statements; they are learning aids, not prescribing tools. Doses are shown only where a named guideline gives them (IHCI protocols as reported in 2024).';
 
 /* ===================== CODE ===================== */
@@ -320,6 +346,26 @@ const kUa = Med.slider('kid-sl', {id: 'uacr', label: 'UACR', min: 0, max: 400, s
 kEg.init(); kUa.init();
 Med.toggles('kid-pre', Object.entries(KID_PRE).map(([k, v]) => [k, v[0]]), k => { const p = KID_PRE[k]; kEg.set(p[1]); kUa.set(p[2]); }, 'ok');
 drawKid();
+
+
+/* ---- BUN calculator ---- */
+function drawBun() {
+  const cr = Math.round(BUN.cr * 10) / 10, r = Math.round(BUN.bun / cr * 10) / 10;
+  let v, t;
+  if (BUN.bun <= 21) { v = 'BUN not raised: no pattern to read'; t = 'Wikipedia uses the BUN:Cr ratio to tell the type of azotemia (raised urea and creatinine); with BUN inside the quoted reference ranges the ratio is not interpreted.'; }
+  else if (r > 20) { v = 'Above 20: prerenal pattern'; t = 'Wikipedia and a 2026 meta-analysis: prerenal azotemia typically gives a ratio above 20. Post-renal causes also give a ratio above 15 at first (Wikipedia).'; }
+  else if (r > 15) { v = 'Between 15 and 20'; t = 'Not above the prerenal cut-off of 20 and not below 15. Wikipedia: in post-renal azotemia the ratio is initially above 15.'; }
+  else if (r === 15) { v = 'Exactly 15: the normal value'; t = 'Wikipedia: a normal BUN:Cr is equal to 15; here both values are raised, so the kidney cause is not settled by the ratio.'; }
+  else { v = 'Below 15: renal (intrinsic) pattern'; t = 'Wikipedia: the BUN:Cr ratio in renal azotemia is less than 15.'; }
+  const rng = BUN.bun > 21 ? 'above all three quoted reference ranges' : BUN.bun < 6 ? 'below all three quoted reference ranges' : 'inside at least one quoted reference range';
+  $('bun-out').innerHTML = `<span class="verdict${r !== 15 && BUN.bun > 21 ? ' warn' : ''}">${v}</span><p>BUN:Cr = ${BUN.bun} / ${cr.toFixed(1)} = <b>${r}</b>. ${t}</p><p>BUN ${BUN.bun} mg/dL is ${rng} (7–18 and 6–20 mg/dL, Wikipedia; 7–21 mg/dL, StatPearls); in SI units urea is ${(BUN.bun * 0.3571).toFixed(1)} mmol/L (Wikipedia: mmol/L = mg/dL × 0.3571).</p><p class="note">Use with the clinical picture: a 2026 meta-analysis found the ratio of limited accuracy for the cause of acute kidney injury. A high BUN alone also follows a high-protein diet, low blood volume or heart failure (Wikipedia).</p>`;
+}
+const bUn = Med.slider('bun-sl', {id: 'bun', label: 'BUN', min: 5, max: 100, step: 1, value: BUN.bun, fmt: v => v + ' mg/dL'}, v => { BUN.bun = v; drawBun(); });
+const bCr = Med.slider('bun-sl', {id: 'bcr', label: 'Creatinine', min: 0.4, max: 8, step: 0.1, value: BUN.cr, fmt: v => v.toFixed(1) + ' mg/dL'}, v => { BUN.cr = v; drawBun(); });
+bUn.init(); bCr.init();
+Med.toggles('bun-pre', Object.entries(BUN_PRE).map(([k, v]) => [k, v[0]]), k => { const p = BUN_PRE[k]; bUn.set(p[1]); bCr.set(p[2]); }, 'norm');
+Med.table('bun-tbl', ['Source', 'Lists urea / BUN?', 'What it lists'], BUN_SRC);
+drawBun();
 
 /* ---- lifestyle ---- */
 Med.toggles('life-tg', Object.entries(LIFE).map(([k, v]) => [k, v[0]]), k => { $('life-out').innerHTML = LIFE[k][1]; }, 'wt'); $('life-out').innerHTML = LIFE.wt[1];

@@ -22,7 +22,7 @@ svg.sch .cellon{fill:var(--surface);stroke:var(--accent);stroke-width:3}
 svg.sch .org{fill:var(--bg);stroke:var(--muted);stroke-width:1.4}
 svg.sch .orgon{fill:var(--bg);stroke:var(--accent);stroke-width:3.2}
 svg.sch .bar{fill:var(--muted);fill-opacity:.4}
-svg.sch .baron{fill:var(--accent);fill-opacity:.55}
+svg.sch .baron{fill:var(--ink);fill-opacity:.35}
 svg.sch .fund{fill:var(--bg);stroke:var(--muted);stroke-width:1.6}
 svg.sch .disc{fill:var(--surface);stroke:var(--muted);stroke-width:1.4}
 svg.sch .art{stroke:var(--artery);fill:none;stroke-linecap:round}
@@ -46,7 +46,7 @@ tr.sel td{background:var(--bg)}
 <header class="stack">
   <h1>Hypertension: Classification, Causes and Organ Damage</h1>
   <p class="lede" id="lede"></p>
-  <nav class="jump" aria-label="On this page"><span class="muted">On this page:</span> <a href="#h-cls">Classify a reading</a> <a href="#h-meas">Measurement</a> <a href="#h-epi">How common</a> <a href="#h-path">Mechanisms</a> <a href="#h-sec">Secondary causes</a> <a href="#h-tod">Organ damage</a> <a href="#h-ret">Retinopathy</a></nav>
+  <nav class="jump" aria-label="On this page"><span class="muted">On this page:</span> <a href="#h-cls">Classify a reading</a> <a href="#h-meas">Measurement</a> <a href="#h-epi">How common</a> <a href="#h-path">Mechanisms</a> <a href="#h-sec">Secondary causes</a> <a href="#h-gen">Genetics</a> <a href="#h-tod">Organ damage</a> <a href="#h-ret">Retinopathy</a></nav>
 </header>
 
 <section class="block panel" aria-labelledby="h-cls">
@@ -102,6 +102,33 @@ tr.sel td{background:var(--bg)}
   <div class="chips" id="sec-tg" aria-label="Clinical clue"></div>
   <div class="ans prose" id="sec-out" aria-live="polite"></div>
   <p class="muted" id="sec-note"></p>
+</section>
+
+<section class="block panel" aria-labelledby="h-gen">
+  <h2 id="h-gen">The genetic basis: many small effects, and a few single-gene forms (GM8.1)</h2>
+  <div class="cols">
+    <div class="stack">
+      <h3>How much of blood pressure is inherited?</h3>
+      <div class="schbox"><svg class="fig sch fit" id="her-svg" viewBox="0 0 340 150" role="img" aria-label="Two range bars on a 0 to 100 percent scale: heritability estimates of 35 to 50 percent (ESH 2023) and at least 30 to 50 percent (a 2026 review)"></svg></div>
+      <div class="prose" id="her-txt"></div>
+    </div>
+    <div class="stack">
+      <h3>Common hypertension is polygenic</h3>
+      <div class="prose" id="poly-txt"></div>
+    </div>
+  </div>
+  <p class="qt">Single-gene (monogenic) forms: filter by laboratory pattern, then pick one.</p>
+  <div class="cols">
+    <div class="stack"><span class="tag">Potassium</span><div class="chips" id="gk-tg" aria-label="Potassium filter"></div></div>
+    <div class="stack"><span class="tag">Aldosterone (PAC)</span><div class="chips" id="gp-tg" aria-label="Aldosterone filter"></div></div>
+  </div>
+  <p class="note" id="gen-count" aria-live="polite"></p>
+  <div class="scroll"><table id="gen-tbl"></table></div>
+  <div class="two">
+    <div class="schbox"><svg class="fig sch" id="gen-svg" viewBox="0 0 600 300" role="img" aria-label="Schematic of where each single-gene cause of hypertension acts: distal convoluted tubule, collecting duct principal cell, adrenal zona glomerulosa and fasciculata, and vascular smooth muscle; the chosen condition is outlined"></svg></div>
+    <div class="ans prose" id="gen-out" aria-live="polite"></div>
+  </div>
+  <p class="muted" id="gen-note"></p>
 </section>
 
 <section class="block panel" aria-labelledby="h-tod">
@@ -225,8 +252,41 @@ const RET_TABLE = [
 ];
 const RET_NOTE = '<span class="note">As tabulated in a 2020 open review; the two schemes are separate and their groups are not matched grade for grade. The review also calls raised BP with moderate retinopathy <i>accelerated</i> and with severe retinopathy including disc swelling <i>malignant</i> hypertension. In 1939 Keith and colleagues found that 70% with grade 1 were alive after 3 years against 6% with grade 4 (Wikipedia).</span>';
 
-const BASED = '<b>Based on:</b> 2023 ESH Guidelines for the management of arterial hypertension (J Hypertens 2023, open access); 2020 ISH Global Hypertension Practice Guidelines (J Hypertens 2020, open access); WHO Guideline for the pharmacological treatment of hypertension in adults (2021); the 2025 AHA/ACC and 2024 ESC guidelines through open papers about them (Hypertension 2025; Curr Hypertens Rep 2026; Curr Cardiol Rep 2026; Eur Heart J 2024; Eur Heart J Cardiovasc Pharmacother 2025); Hypertension Canada guideline 2025 (CMAJ); Clinical practice guideline for the management of hypertension in China 2024 (Chin Med J); a 2020 review of hypertensive retinopathy (Clin Optom); a 2025 meta-analysis of hypertension in India (BMC Public Health) and IHCI baseline survey (J Hum Hypertens 2025); StatPearls (abstracts); Wikipedia (current wikitext checked for OpenStax/Lumen/Boundless citations).';
+const BASED = '<b>Based on:</b> 2023 ESH Guidelines for the management of arterial hypertension (J Hypertens 2023, open access); 2020 ISH Global Hypertension Practice Guidelines (J Hypertens 2020, open access); WHO Guideline for the pharmacological treatment of hypertension in adults (2021); the 2025 AHA/ACC and 2024 ESC guidelines through open papers about them (Hypertension 2025; Curr Hypertens Rep 2026; Curr Cardiol Rep 2026; Eur Heart J 2024; Eur Heart J Cardiovasc Pharmacother 2025); Hypertension Canada guideline 2025 (CMAJ); Clinical practice guideline for the management of hypertension in China 2024 (Chin Med J); a 2020 review of hypertensive retinopathy (Clin Optom); a 2025 meta-analysis of hypertension in India (BMC Public Health) and IHCI baseline survey (J Hum Hypertens 2025); a 2026 systematic review of hypertension genetics in India (BMC Med Genomics, quoted only); StatPearls (abstracts); Wikipedia (current wikitext checked for OpenStax/Lumen/Boundless citations).';
 const MODELS = '<b>Models used:</b> the category map shades the bands each guideline defines (exact thresholds, drawn from the tables quoted); the mechanism boxes, the body outline and the fundus are <b>schematic</b>, not to scale. The retinal lesions of each grade follow the sources\' lists; real fundi vary.';
+
+
+/* ---- genetics (GM8.1) ---- */
+const HER = [['ESH 2023', 35, 50], ['2026 review (at least)', 30, 50]];
+const HER_TXT = '<p>A positive family history is frequent; hypertension <b>heritability</b> estimates vary between <b>35 and 50%</b> in most studies (ESH 2023). A 2026 review of Indian genetics says twin and family research puts the inherited share of blood-pressure differences between people at <b>at least 30–50%</b>.</p>';
+const POLY_TXT = '<ul><li><b>Primary hypertension</b> arises from a complex interaction of a genetic background, many environmental factors and ageing (ESH 2023).</li><li>The 2026 review: most cases are due to multiple genetic factors and are <b>polygenic</b>; many genes, each of small effect, add up. Monogenic forms exist but are rare.</li><li>ESH 2023: more than <b>1000 genetic factors</b> identified. The review cites the largest genome-wide association study (<b>GWAS</b>), with over 1,000 blood-pressure signals in more than a million Europeans; each variant (SNP) typically changes blood pressure only a little, and all known variants explain only a minor part of the inherited share.</li><li>Polygenic risk scores are emerging, but ESH 2023 says their role in hypertension and clinical use should await further clarification.</li><li>Wikipedia: hypertension is highly heritable and polygenic (caused by more than one gene).</li></ul>';
+/* monogenic forms: key: [chip, name, K, PRA, PAC, site, mechanism, treatment, inheritance, clue, K filter, PAC filter]; labels follow ESH 2023 Table 14 */
+const GEN = {
+  liddle: ['Liddle', 'Liddle syndrome', 'Low K⁺ (hypokalaemia), metabolic alkalosis', 'Low', 'Low', 'enac', 'Increased renal tubular <b>ENaC</b> activity (gain of function, so too much Na⁺ is reabsorbed and K⁺ is lost)', '<b>Amiloride</b> (ENaC blocker). It does not respond to aldosterone antagonism such as spironolactone (StatPearls).', 'Autosomal dominant (StatPearls; Wikipedia)', 'Looks like aldosterone excess but aldosterone is low. China 2024: the most common type of monogenic hypertension.', 'low', 'low'],
+  ame: ['AME', 'Apparent mineralocorticoid excess', 'Low K⁺ (hypokalaemia), metabolic alkalosis', 'Low', 'Low', 'hsd2', 'Decreased <b>11β-hydroxysteroid dehydrogenase 2</b> (HSD11B2): cortisol is not turned into the less active cortisone, so it activates the mineralocorticoid receptor. Liquorice can inhibit the same enzyme (Wikipedia; Front Pediatr 2020 review).', '<b>Spironolactone</b> (MRA).', 'Autosomal recessive (Wikipedia; Front Pediatr 2020 and Yonsei Med J 2023 reviews)', 'Wikipedia and the Front Pediatr 2020 review: a raised ratio of urinary free cortisol to cortisone supports it; unlike Liddle syndrome, which responds only to an ENaC blocker, AME responds to an ENaC blocker or a mineralocorticoid-receptor blocker.', 'low', 'low'],
+  gordon: ['Gordon', 'Gordon syndrome (pseudohypoaldosteronism type 2)', '<b>High K⁺</b> (hyperkalaemia), metabolic acidosis', 'Low', 'Low or normal', 'ncc', 'Overactivity of the <b>Na⁺–Cl⁻ cotransporter (NCC)</b> in the distal convoluted tubule. Genes: WNK1, WNK4, KLHL3, CUL3 (Wikipedia; Yonsei Med J 2023 review).', '<b>Thiazides</b>; also salt restriction (Wikipedia).', 'Autosomal dominant (Yonsei Med J 2023 review); Wikipedia also describes recessive KLHL3 mutations', 'The one form here with <b>high</b> potassium. Normal kidney function; hyperchloraemic acidosis (Wikipedia).', 'high', 'low'],
+  geller: ['Geller', 'Geller syndrome', 'Not listed', 'Low', 'Low', 'mr', 'Progesterone acts as an agonist on the (constitutively active) <b>mineralocorticoid receptor</b>; hypertension is exacerbated in pregnancy.', '<b>Amiloride</b>. Spironolactone activates this receptor instead of blocking it.', 'Autosomal dominant (Front Pediatr 2020 and Yonsei Med J 2023 reviews)', '', 'na', 'low'],
+  gra: ['GRA (FH-I)', 'Glucocorticoid-remediable aldosteronism (familial hyperaldosteronism type 1)', 'Low K⁺ (hypokalaemia), metabolic alkalosis', 'Low', '<b>Increased</b>', 'syn', 'Chimeric <b>CYP11B1/CYP11B2</b> gene: aldosterone synthase comes under ACTH control (Wikipedia: ACTH increases the activity of the existing aldosterone synthase). The hybrid enzyme works in the zona fasciculata under ACTH (Wikipedia; Yonsei Med J 2023 review).', '<b>Glucocorticoids</b> (dexamethasone); spironolactone and eplerenone have also been used (Wikipedia).', 'Autosomal dominant (Wikipedia; Yonsei Med J 2023 and Front Pediatr 2020 reviews)', 'Primary aldosteronism picture (high aldosterone, low renin) that glucocorticoids suppress. ESH 2023: genetic testing in early-onset primary aldosteronism (<20 years) and with a family history.', 'low', 'high'],
+  fh2: ['FH-II', 'Familial hyperaldosteronism type 2', 'Low K⁺ (hypokalaemia), metabolic alkalosis', 'Low', '<b>Increased</b>', 'ch', 'Increased activity of the <b>CLCN2</b> chloride channel', '<b>Steroidal MRA</b>.', 'Autosomal dominant (Front Pediatr 2020 review)', 'Same laboratory pattern as GRA; ESH 2023 lists a steroidal MRA as its treatment, not glucocorticoids.', 'low', 'high'],
+  fh3: ['FH-III', 'Familial hyperaldosteronism type 3', 'Low K⁺ (hypokalaemia), metabolic alkalosis', 'Low', '<b>Increased</b>', 'ch', 'Loss of selectivity of the <b>KCNJ5</b> potassium channel', '<b>Steroidal MRA</b>; patients who do not respond need bilateral adrenalectomy.', 'Autosomal dominant (Front Pediatr 2020 review)', '', 'low', 'high'],
+  fh4: ['FH-IV', 'Familial hyperaldosteronism type 4', 'Low K⁺ (hypokalaemia), metabolic alkalosis', 'Low', '<b>Increased</b>', 'ch', 'Increased activity of the <b>CACNA1H</b> calcium channel', '<b>Steroidal MRA</b>.', 'Autosomal dominant (Front Pediatr 2020 review)', '', 'low', 'high'],
+  pasna: ['PASNA', 'PASNA syndrome (primary aldosteronism, seizures and neurological abnormalities)', 'Low K⁺ (hypokalaemia), metabolic alkalosis', 'Low', '<b>Increased</b>', 'ch', 'Increased activity of the <b>CACNA1D</b> calcium channel', '<b>Steroidal MRA and calcium-channel blocker</b>.', 'Not given in the saved sources', 'Neurological defects coexist.', 'low', 'high'],
+  b11: ['11β-OH def.', '11β-hydroxylase deficiency (a form of congenital adrenal hyperplasia)', 'Low K⁺ (hypokalaemia), metabolic alkalosis; virilisation of females', 'Low', 'Low', 'fas', 'Reduced <b>11β-hydroxylase</b> activity with a rise in <b>DOC</b> (11-deoxycorticosterone, a weak mineralocorticoid) and androgens.', '<b>Glucocorticoids</b>.', 'Autosomal recessive (CAH in general: StatPearls, Wikipedia)', 'Hypertension with virilisation of a genetic female (ESH 2023; Wikipedia).', 'low', 'low'],
+  a17: ['17α-OH def.', '17α-hydroxylase deficiency (a form of congenital adrenal hyperplasia)', 'Low K⁺ (hypokalaemia), metabolic alkalosis; pseudohermaphroditism in males', 'Low', 'Low', 'fas', 'Reduced <b>17α-hydroxylase</b> (CYP17A1) activity with a rise in <b>DOC</b> and a fall in androgens.', '<b>Glucocorticoids</b>.', 'Autosomal recessive (StatPearls; Wikipedia)', 'StatPearls: hypertension and hypokalaemia, sexual infantilism in both 46,XX and 46,XY, and ambiguous genitalia in 46,XY with partial deficiency.', 'low', 'low'],
+  bd: ['Brachydactyly', 'Autosomal dominant hypertension with brachydactyly', 'Not listed', 'Not listed', 'Not listed', 'vsm', '<b>PDE3A</b> mutations upregulate cAMP breakdown, so cAMP is lower; unlike the others (tubular sodium handling or steroid metabolism), the mechanism lies inside vascular smooth muscle cells (ESH 2023).', 'Not given in ESH 2023 Table 14.', 'Autosomal dominant (its name)', 'Brachydactyly type E, short stature, severe salt-independent hypertension, high risk of death from stroke before age 50 (ESH 2023).', 'na', 'na']
+};
+/* schematic sites: key: [x, y, w, h, panel, lines] */
+const GSITES = {
+  ncc: [20, 30, 250, 56, ['Distal convoluted tubule:', 'Na⁺–Cl⁻ cotransporter (NCC)']],
+  enac: [20, 96, 250, 56, ['Collecting duct principal cell:', 'epithelial Na⁺ channel (ENaC)']],
+  mr: [20, 162, 250, 56, ['Principal cell:', 'mineralocorticoid receptor (MR)']],
+  hsd2: [20, 228, 250, 56, ['Distal nephron: 11β-HSD2', '(cortisol to cortisone)']],
+  syn: [330, 30, 250, 56, ['Zona fasciculata (GRA): hybrid', 'CYP11B1/CYP11B2, driven by ACTH']],
+  ch: [330, 96, 250, 56, ['Zona glomerulosa ion channels:', 'CLCN2, KCNJ5, CACNA1H, CACNA1D']],
+  fas: [330, 162, 250, 56, ['Zona fasciculata (cortisol path):', '11β-hydroxylase, 17α-hydroxylase']],
+  vsm: [330, 228, 250, 56, ['Vascular smooth muscle:', 'PDE3A (cAMP breakdown)']]
+};
+const GEN_NOTE = 'Laboratory columns and mechanisms are ESH 2023 Table 14 (PRA/PRC = plasma renin activity or concentration, PAC = plasma aldosterone concentration; every form with a renin value in the table has low renin). Inheritance is added only where a source states it. Which is the commonest? China 2024 calls Liddle syndrome the most common type of monogenic hypertension; Wikipedia says glucocorticoid-remediable aldosteronism "appears to be" the most common monogenic form. Features that should prompt genetic testing (China 2024): onset at 35 years or younger, abnormal potassium and low renin once common secondary causes are excluded; genetic testing is the gold standard. ESH 2023: hypertension is usually present in childhood or early adulthood, and the treatment follows the molecular defect (amiloride in Liddle syndrome, dexamethasone in GRA). The drawing is a <b>schematic</b>, not to scale.';
 
 /* ===================== CODE ===================== */
 const {$, T} = Med;
@@ -345,6 +405,58 @@ function drawSec() {
   $('sec-out').innerHTML = `<span class="readout" style="display:block;margin-bottom:4px">${cause}</span><p><b>Clinical clues:</b> ${clue}</p><p><b>Next test:</b> ${test}</p>`;
 }
 Med.toggles('sec-tg', Object.entries(SEC).map(([k, v]) => [k, v[0]]), k => { SS.k = k; drawSec(); }, 'k'); drawSec();
+
+
+/* ---- genetics ---- */
+$('her-txt').innerHTML = HER_TXT; $('poly-txt').innerHTML = POLY_TXT; $('gen-note').innerHTML = GEN_NOTE;
+(function () {
+  let h = '';
+  h += T(10, 16, 'Inherited share of BP variation', 'h', 'start');
+  const x = v => 20 + v * 3.0;
+  [0, 25, 50, 75, 100].forEach(v => { h += `<path class="grid" d="M${x(v)} 28 L${x(v)} 112"/>` + T(x(v), 128, v + '%', 's', 'middle'); });
+  HER.forEach((r, i) => {
+    const y = 34 + i * 42;
+    h += `<rect class="baron" x="${x(r[1])}" y="${y + 14}" width="${x(r[2]) - x(r[1])}" height="14" rx="3"/>` + T(x(r[1]), y + 10, r[0], 's', 'start') + T(x(r[2]) + 6, y + 26, r[1] + '–' + r[2] + '%', 'm', 'start');
+  });
+  h += T(320, 146, 'range of estimates', 's', 'end');
+  $('her-svg').innerHTML = h;
+})();
+const GS = {k: 'liddle', fk: 'all', fp: 'all'};
+const gMatch = g => (GS.fk === 'all' || g[10] === GS.fk) && (GS.fp === 'all' || g[11] === GS.fp);
+function drawGenSvg() {
+  const sel = GEN[GS.k][5];
+  let s = '';
+  s += T(20, 20, 'KIDNEY: DISTAL NEPHRON', 'h', 'start') + T(340, 20, 'ADRENAL CORTEX AND VESSEL WALL', 'h', 'start');
+  for (const [k, [x, y, w, hh, ln]] of Object.entries(GSITES)) {
+    const on = k === sel;
+    s += `<rect class="${on ? 'cellon' : 'cell'}" x="${x + (x > 300 ? 10 : 0)}" y="${y}" width="${w - (x > 300 ? 10 : 0)}" height="${hh}" rx="8"/>`;
+    ln.forEach((t, i) => s += T(x + (x > 300 ? 10 : 0) + 12, y + 24 + i * 18, t, (i === 0 ? '' : 'b'), 'start'));
+  }
+  s += `<path class="lead" d="M338 58 L274 124"/><polygon points="270,128 276,119 281,125" style="fill:var(--ink)"/>` + T(304, 48, 'aldosterone', 's', 'middle');
+  s += T(588, 296, 'schematic, not to scale', 's', 'end');
+  $('gen-svg').innerHTML = s;
+}
+function drawGenOut() {
+  const g = GEN[GS.k];
+  $('gen-out').innerHTML = `<span class="readout" style="display:block;margin-bottom:4px">${g[1]}</span><p><b>Laboratory:</b> ${g[2]}; renin ${g[3].toLowerCase()}; aldosterone ${g[4].replace(/<[^>]+>/g, '').toLowerCase()} (ESH 2023 Table 14).</p><p><b>Defect:</b> ${g[6].replace(/\.\s*$/, '')}.</p><p><b>Treatment:</b> ${g[7]}</p><p><b>Inheritance:</b> ${g[8]}.</p>${g[9] ? `<p><b>Clue:</b> ${g[9]}</p>` : ''}`;
+}
+function drawGenTbl() {
+  const rows = Object.entries(GEN).filter(([, g]) => gMatch(g));
+  $('gen-count').textContent = rows.length + ' of ' + Object.keys(GEN).length + ' conditions match';
+  if (rows.length && !rows.some(([k]) => k === GS.k)) GS.k = rows[0][0];
+  const head = ['Condition', 'K⁺', 'Renin', 'Aldosterone', 'Treatment'];
+  const t = $('gen-tbl'); t.classList.add('t', 'stack');
+  t.innerHTML = '<tr>' + head.map(x => `<th>${x}</th>`).join('') + '</tr>' + (rows.length ? rows.map(([k, g]) => `<tr${k === GS.k ? ' class="sel"' : ''} data-k="${k}"><td data-h="Condition"><button class="chip" type="button" data-k="${k}" aria-pressed="${k === GS.k}">${g[0]}</button></td><td data-h="K⁺">${g[2].split(',')[0]}</td><td data-h="Renin">${g[3]}</td><td data-h="Aldosterone">${g[4]}</td><td data-h="Treatment">${g[7].split(/[.;(]/)[0]}</td></tr>`).join('') : '<tr><td colspan="5" class="muted">No condition in ESH 2023 Table 14 has this pattern.</td></tr>');
+  t.querySelectorAll('button[data-k]').forEach(b => b.onclick = () => {
+    GS.k = b.dataset.k;
+    t.querySelectorAll('tr[data-k]').forEach(r => { const on = r.dataset.k === GS.k; r.classList.toggle('sel', on); r.querySelector('button').setAttribute('aria-pressed', String(on)); });
+    drawGenSvg(); drawGenOut();
+  });
+  drawGenSvg(); drawGenOut();
+}
+Med.toggles('gk-tg', [['all', 'Any'], ['low', 'Low'], ['high', 'High']], k => { GS.fk = k; drawGenTbl(); }, 'all');
+Med.toggles('gp-tg', [['all', 'Any'], ['low', 'Low (or low/normal)'], ['high', 'Increased']], k => { GS.fp = k; drawGenTbl(); }, 'all');
+drawGenTbl();
 
 /* ---- target organs ---- */
 const TS = {k: 'heart'};

@@ -65,17 +65,16 @@ on the page. No doses unless an open guideline states them.
   with it. All StatPearls abstracts = one source; all Wikipedia = one source. Masked hypertension redirects to White
   coat hypertension (counted once). Salt to sodium uses ESH's equivalence (2.0 g sodium = 5.0 g salt).
   No OpenStax, Lumen or Boundless text in any download (grepped).
-- Excluded: ISH 2020 tables (images, so no ISH grade table); ESH recommendation boxes; BUN (no open guideline lists
-  it); NFHS-5 official fact sheet (404, not seen); ICMR-INDIAB hypertension figures; ARR cut-offs (differ by assay);
+- Excluded: ISH 2020 tables (images, so no ISH grade table); ESH recommendation boxes; BUN (first build; added in the gap fill below); NFHS-5 official fact sheet (404, not seen); ICMR-INDIAB hypertension figures; ARR cut-offs (differ by assay);
   OSA and thyroid screening tests; AHA/ACC 2017 emergency table and stroke thresholds (only via China 2024's citation);
-  Liddle and other monogenic forms (ESH Table 14, one source).
+  Liddle and other monogenic forms (first build; added in the gap fill below).
 - One-source items are attributed on the pages (ESH 2023, China 2024, Wikipedia, a 2020 review).
 - Disagreements shown: threshold 140/90 (ESH, ESC, ISH, WHO) vs 130/80 (ACC/AHA, Hypertension Canada); category
   tables; start and target by guideline; "urgency" (kept by ESH and ISH, renamed severe hypertension by 2025 AHA/ACC,
   dropped by ESC 2024); emergency BP fall (ESH per scenario, MAP -20 to 25 %, vs China 2024/ACC 2017 SBP -25 % in the
   first hour vs Wikipedia MAP -25 % in 8 h); eclampsia target; dissection target; early-onset age (<40 vs <30);
   Keith–Wagener–Barker grades 3–4 wording; primary aldosteronism screening (selected vs all patients).
-- Not covered: genetic basis of hypertension; BUN; paediatric hypertension; IV drug doses.
+- Not covered: paediatric hypertension; IV drug doses. (Genetic basis and BUN were added in the gap fill below.)
 - Existing med.css tokens only. Pages browser-tested (desktop, phone, light, dark).
 - Independent review 2026-12-07, fixed: pressure-time chart (no dip; 25 % floor dashed; own chip, not under malignant or
   encephalopathy); DHP-CCB has no contraindications in ESH Table 15 (cautious use only) and non-DHP-CCB P-gp/CYP3A4
@@ -86,3 +85,98 @@ on the page. No doses unless an open guideline states them.
   Hypertension Canada 2025 drug start (≥140/90, or SBP 130–139 at high risk); primary aldosteronism screening (2025
   AHA/ACC via review; China 2024); ACE inhibitor and ARB side-effect wording; beta-blocker role; coarctation
   attribution; mechanism box order; epidemiology axis labels; duplicate SVG ids; IHCI schematic legible on a phone.
+
+### Gap fill 2026-12-07 (GM8.1 genetic basis, GM8.12 BUN)
+
+- Fact sheet `sources-local/facts/fill-g03.md`, blocks "GAP FILL (2026-12-07)" and "GAP FILL REVIEW FIX (2026-12-07)"
+  (492 quotes in all, script-checked against `sources-local/modern/fill-g03/`). Page 03a gets "The genetic basis"; page
+  03b gets the BUN chip, the BUN:creatinine calculator and a "Does the guideline list urea?" table.
+- New sources, genetics: Wikipedia (Essential hypertension, Secondary hypertension, Liddle's syndrome, Apparent
+  mineralocorticoid excess, Glucocorticoid remediable aldosteronism, Pseudohypoaldosteronism, CAH and its 11β- and
+  17α-hydroxylase forms, Hyperaldosteronism; current wikitext); StatPearls abstracts (Liddle, CAH, 17-hydroxylase
+  deficiency, primary hyperaldosteronism); PMC13692846 (2026 review, genetic polymorphisms in Indian populations, CC BY-NC-ND:
+  used only for facts, sentences reworded, nothing copied); PMC11706600 (China 2024 monogenic definition and testing);
+  PMC9892546 (Yonsei Med J 2023, monogenic hypertension in children, CC BY-NC); PMC7868374 (Front Pediatr 2020,
+  monogenic forms with hypokalaemia, CC BY); ESH 2023 Table 14 (12 forms, checked cell by cell in review).
+- New sources, BUN: Wikipedia (Blood urea nitrogen, Azotemia, Assessment of kidney function); StatPearls abstracts
+  (Azotemia, marked "(Archived)" in its title, and Renal function tests); PMC13573689 (2026 meta-analysis of the blood
+  urea-to-creatinine ratio, CC BY); 7th Brazilian Guideline of Arterial Hypertension 2016 (PMC5319463, PMC5319460, CC BY);
+  National Heart Foundation of Australia 2016; MoHFW Standard Treatment Guidelines, Hypertension, 2016 (full and quick
+  reference); ICMR-DHR Standard Treatment Workflow, Hypertension in adults, May 2026.
+- Independence, genetics: heritability and polygenic nature = ESH 2023 + a 2026 review (+ Wikipedia). Monogenic list =
+  ESH 2023 Table 14 + China 2024 + Wikipedia per condition + StatPearls abstracts; inheritance has second sources
+  (Yonsei 2023, Front Pediatr 2020). Wikipedia counts as one source. Only PASNA inheritance is not in the saved sources;
+  the page says so. CACNA1D has no saved location quote, so its box on the drawing is schematic.
+- Which guidelines list urea: only the National Heart Foundation of Australia 2016 ("Serum urea, electrolytes and
+  creatinine (with estimation of GFR)", initial tests for all patients). MoHFW 2016 asks for unspecified "renal function
+  tests" at CHC level; ICMR-DHR 2026 lists serum creatinine; ESH 2023, ISH 2020, WHO 2021 and Brazil 2016 list creatinine
+  or eGFR (Brazil mentions urea only as a clue to parenchymal kidney disease). The saved texts of China 2024 and
+  Hypertension Canada 2025 do not mention urea (the page says only that).
+- Not reachable: NICE NG136 (HTTP 403), Indian Guidelines on Hypertension IV 2019 (no open full text), JNC 7 and Handler
+  2008 (not open in PMC), StatPearls full text (reCAPTCHA or 500; abstracts only). StatPearls has no abstracts for Gordon
+  syndrome, apparent mineralocorticoid excess or GRA, so those rest on ESH Table 14, the two reviews and Wikipedia.
+- Disagreements shown: most common monogenic form = Liddle (China 2024) vs GRA "appears to be" (Wikipedia, citing a 2004
+  paper); Gordon syndrome dominant (Yonsei 2023) vs recessive KLHL3 forms also described (Wikipedia). BUN:Cr cut-offs:
+  prerenal >20 = Wikipedia + the 2026 meta-analysis; renal <15, normal 15 and post-renal >15 = Wikipedia only (named as such);
+  Wikipedia's own "BUN>12*creatinine" for prerenal azotemia disagrees with its >20 and is not on the page. The meta-analysis
+  calls the ratio of limited accuracy (protein intake, catabolism, GI bleeding).
+- Independent review 2026-12-07 (19 findings), fixed: GRA drawn in the zona fasciculata (ACTH-driven hybrid gene), not the
+  glomerulosa; the BUN calculator reads a pattern only when BUN is above 21 mg/dL (otherwise "BUN not raised"); China 2024
+  and Canada 2025 no longer said to use creatinine with eGFR; MoHFW row "Not by name"; inheritance second sources for
+  Gordon, FH-II/III/IV, Geller, GRA and AME; "every form with a renin value has low renin"; heritability caveat sentence
+  with no source removed; PMC13692846 sentences reworded (CC BY-NC-ND); double full stop and label overlap in the drawing.
+
+## 04 Pneumonia — `respiratory/pneumonia-types-causes.html`, `respiratory/pneumonia-tests.html`, `respiratory/pneumonia-management.html`
+
+- Fact sheet `sources-local/facts/fill-g04.md` (440 quotes, script-checked against `sources-local/modern/fill-g04/`,
+  downloads 2026-12-07; the last block = review fixes). Skill items (GM3.4, 3.5, 3.8, 3.10, 3.12, 3.20, 3.22) skipped.
+- 04a types and causes: ICMR *Treatment Guidelines for Antimicrobial Use in Common Syndromes* 2019 (CAP case definition,
+  aetiology, HAP/VAP, empyema); IDSA/ATS HAP/VAP 2016; ATS/IDSA CAP 2019 (HCAP abandoned, MRSA and Pseudomonas risk
+  factors, no routine anaerobic cover for aspiration unless abscess or empyema); BTS CAP 2009; open reviews (pleural
+  infection 2023, lung abscess 2015, aspiration pneumonia 2022, pneumonia radiology 2010, CAP in Asia 2014, physiology of
+  pneumonia 2018); PMC8409273 (2022, lobar stages, second source); PMC13707430 (2026, PCP and CD4, CC BY); PMC12552285
+  (CMV); StatPearls abstracts; Wikipedia (current wikitext).
+- 04b tests: ATS/IDSA 2019, BTS 2009, ICMR 2019, IDSA/ATS 2016; Light's criteria from a 2018 Clin Biochem Rev review
+  and Wikipedia; pleural thresholds from the 2023 review and ICMR 2019; ABG ranges and rules from Wikipedia plus
+  PMC2936733 (Indian J Anaesth 2010, CC BY: Winter's formula, A-a gradient) and the University of Washington MED610 ABG
+  primer; a 2025 ABG teaching study; BHIVA/BASHH/BIA adult HIV testing guideline 2020 (pneumonia as an indicator
+  condition); StatPearls abstracts; Wikipedia.
+- 04c management: BTS 2009 (CURB-65 and CRB-65, antibiotics by severity, critical-care indications); ATS/IDSA 2019 (PSI
+  preferred, 2007 major and minor criteria, regimen tables read from HTML, duration); PSI points and classes from a 2008
+  emergency-department review (PMC7135093, second source) and Wikipedia; Saudi Thoracic Society CAP guideline 2025 (PSI
+  urea in mmol/L); BTS oxygen guideline 2017; ICMR 2019 (tables 4.2 and 10.8 read from the layout PDF); IDSA/ATS 2016;
+  CDC Isolation Precautions (2007, Appendix A web table); ACIP PCV21 2024 (MMWR), ACIP influenza 2024-25 (MMWR), CDC
+  pneumococcal pages (25 Feb and 8 May 2026); MoHFW National Operational Guidelines for PCV Introduction 2017 (UIP:
+  6 weeks, 14 weeks, 9 months); PMC12609742 (second source).
+- Independence: BTS 2009 and the BTS 2017 oxygen guideline are one body; ATS and IDSA co-publish the 2016 and 2019
+  guidelines but each is counted as one source; Wikipedia counts as one source for all its articles, and Wikipedia
+  sentences that copy IDSA wording are not independent of IDSA. All StatPearls abstracts = one source. The 2007
+  CDC guideline and its web table are one source.
+- Excluded: Wikipedia "Acid–base homeostasis" (cites Boundless and OpenStax; none of its quotes used). All other
+  downloads and wikitext grepped for openstax, cnx, lumen, boundless: no hit (the only "lumen" hit is the anatomical word
+  in PMC8409273).
+- One-source items are attributed on the pages: blood-culture contaminant rule (Wikipedia); pleural phases (one 2023
+  review); normal A-a gradient (age + 10)/4 (Wikipedia, shown only breathing air); Mantoux cut-offs (Wikipedia); the
+  lobar-stage sentences on the first 24 h, grey hepatization and resolution (Wikipedia). Isolation is CDC (US) guidance;
+  no Indian isolation table was found. No Indian national adult pneumococcal or influenza schedule was found in MoHFW,
+  NCDC, ICMR or open journals, so only the UIP PCV schedule for infants is shown.
+- Disagreements shown: sputum and blood cultures and urinary antigens (ATS/IDSA 2019 vs BTS 2009 vs ICMR 2019 vs
+  IDSA/ATS 2016); parapneumonic pH below 7.20 (most sources) vs below 7.0 (ICMR 2019); PSI vs CURB-65 as the preferred
+  score (ATS/IDSA 2019 prefers PSI); empirical regimens by guideline; PSI respiratory rate "30 or more" (2008 review text)
+  vs ">30" (its table and Wikipedia).
+- Not covered: skill items.
+- Independent review 2026-12-07 (30 findings, item 29 left alone), fixed. Changed facts: PSI class II is 70 or below,
+  III 71-90, IV 91-130, V above 130 (Wikipedia's "<70" is a typo; class I and no-score bar fixed); PCP and HIV: CD4 below
+  200 (not 400); hospital-acquired pneumonia cards now say every empiric HAP regimen covers S. aureus and
+  P. aeruginosa/other gram-negative bacilli (IDSA/ATS 2016 strong recommendation), and the ICMR alternative is a
+  carbapenem plus amikacin or colistin/polymyxin B where carbapenem resistance exceeds 20 %; BTS 2009 positions on
+  sputum culture and urinary antigens corrected; TB isolation stops only when infectious TB is negligible and either
+  another diagnosis explains the illness or three AFB smears are negative; ABG normal-pH branches (compensated
+  metabolic alkalosis, respiratory alkalosis, no false "compensated") and Winter's formula at PaCO2 40 fixed; the
+  classifier no longer changes the intubation time (onset before intubation is not VAP); ventilation indications added
+  (BTS 2009 critical-care list); BTS CURB-65 bands and derivation mortality; leukopenia label; durations (ATS 5 days
+  minimum with clinical stability, IDSA/ATS 2016 7 days); A-a age-based normal only breathing air; HIV test wording;
+  MoHFW wording on S. pneumoniae in children; CMV wording. New second sources: PMC7135093, PMC12609742, PMC2936733,
+  Washington ABG primer, PMC8409273, BHIVA 2020, PMC12552285, PMC13707430. Drawings and layout: phone SVG text size,
+  fibrin legend and X-ray schematic, results grid on phones, nested paragraph. Not changed: at FiO2 1.0 the Washington
+  primer takes R as 1 while the A-a calculator keeps PaCO2/0.8; the site-wide --mark and --clin colours.

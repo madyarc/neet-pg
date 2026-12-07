@@ -1,0 +1,273 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<script>try{if(localStorage.getItem("neetpg-theme")==="dark")document.documentElement.dataset.theme="dark"}catch(e){}</script>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Pneumonia: Tests, Pleural Fluid and ABG</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="../assets/med.css">
+<style>
+/* tokens from med.css with their site meanings: --accent (UI selection / the chosen value), --clin (a result outside its range), --muted (neutral shapes, the reference-range bands). No new tokens. */
+svg.sch .bt{fill:var(--surface);stroke:var(--muted);stroke-width:1.4}
+svg.sch .bton{fill:var(--accent);fill-opacity:.3;stroke:var(--accent);stroke-width:2}
+svg.sch .arm{fill:var(--bg);stroke:var(--line)}
+svg.sch .band{fill:var(--muted);fill-opacity:.25}
+svg.sch .pt{fill:var(--accent)}
+svg.sch .ptx{fill:var(--clin)}
+.cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px}
+@media (max-width:640px){.cols{grid-template-columns:minmax(0,1fr)}}
+.cols ul,.prose ul{margin:4px 0 0;padding-left:20px}
+.res{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:4px 10px;font-size:13.5px;align-items:baseline}
+.res span:nth-child(3n+2){white-space:nowrap}
+.res b{font-family:var(--f-mono);font-size:13px}
+.res .bad{color:var(--clin);font-weight:600}
+</style>
+</head>
+<body>
+<div class="wrap">
+<nav class="back"><a href="../index.html">← General Medicine</a> <span class="muted">· Module 04: Pneumonia · <a href="pneumonia-types-causes.html">Types and causes</a> · <span aria-current="page">Tests</span> · <a href="pneumonia-management.html">Management</a></span></nav>
+
+<header class="stack">
+  <h1>Pneumonia Tests: What Each One Shows, Pleural Fluid and the ABG</h1>
+  <p class="lede" id="lede"></p>
+  <nav class="jump" aria-label="On this page"><span class="muted">On this page:</span> <a href="#h-tests">Each test</a> <a href="#h-bc">Blood culture</a> <a href="#h-pl">Pleural fluid</a> <a href="#h-abg">ABG</a> <a href="#h-more">Further tests</a></nav>
+</header>
+
+<section class="block panel" aria-labelledby="h-tests">
+  <h2 id="h-tests">What each test is for (GM3.7)</h2>
+  <div class="chips" id="t-tg" aria-label="Test"></div>
+  <div class="prose find" id="t-find" aria-live="polite"></div>
+  <p class="muted" id="t-note"></p>
+</section>
+
+<section class="block panel" aria-labelledby="h-bc">
+  <h2 id="h-bc">Blood culture: collection and reading the result (GM3.13)</h2>
+  <p class="muted">Two draws from different sites, each into an aerobic and an anaerobic bottle. Pick which sets grew an organism.</p>
+  <div class="chips" id="bc-tg" aria-label="Which sets grew"></div>
+  <div class="schbox"><svg class="fig sch" id="bc-svg" viewBox="0 0 520 170" role="img" aria-label="Schematic of two blood draws from two arm sites, each into an aerobic and an anaerobic bottle; bottles that grew an organism are highlighted"></svg></div>
+  <div class="prose find" id="bc-find" aria-live="polite"></div>
+</section>
+
+<section class="block panel" aria-labelledby="h-pl">
+  <h2 id="h-pl">Pleural fluid: Light's criteria and the parapneumonic thresholds (GM3.11)</h2>
+  <div class="chips" id="pl-pre" aria-label="Presets"></div>
+  <div class="sliders" id="pl-sl"></div>
+  <div class="schbox"><svg class="fig sch" id="pl-svg" viewBox="0 0 520 130" role="img" aria-label="Schematic number lines for the pleural-to-serum protein ratio and LDH ratio with their cut-offs and the chosen values"></svg></div>
+  <div class="ans prose" id="pl-out" aria-live="polite"></div>
+  <h3>Is the effusion complicated? Pleural fluid pH, glucose, LDH, Gram stain</h3>
+  <div class="sliders" id="pc-sl"></div>
+  <div class="chips" id="pc-gs" aria-label="Gram stain or culture"></div>
+  <div class="ans prose" id="pc-out" aria-live="polite"></div>
+  <div class="muted" id="pl-note"></div>
+</section>
+
+<section class="block panel" aria-labelledby="h-abg">
+  <h2 id="h-abg">Arterial blood gas interpreter (GM3.9)</h2>
+  <div class="chips" id="abg-pre" aria-label="Presets"></div>
+  <div class="sliders" id="abg-sl"></div>
+  <div class="schbox"><svg class="fig sch" id="abg-svg" viewBox="0 0 520 158" role="img" aria-label="Schematic number lines for pH, PaCO2 and bicarbonate with the reference range shaded and the chosen value marked"></svg></div>
+  <div class="ans prose" id="abg-out" aria-live="polite"></div>
+  <h3>Oxygenation: the A–a gradient</h3>
+  <div class="sliders" id="aa-sl"></div>
+  <div class="ans prose" id="aa-out" aria-live="polite"></div>
+  <p class="muted" id="abg-note"></p>
+</section>
+
+<section class="block panel" aria-labelledby="h-more">
+  <h2 id="h-more">When to go further: HRCT, PCR, viral and special tests (GM3.14)</h2>
+  <div class="prose" id="more-body"></div>
+</section>
+
+<footer>
+  <p id="based"></p>
+  <p id="models"></p>
+</footer>
+<!-- feedback -->
+<p class="feedback" style="margin:18px 0 0;padding:12px 14px;border:1px solid var(--line,#ccd);border-radius:10px;font-size:14px;line-height:1.5;color:var(--muted,#556)">Spotted a mistake, or something unclear? <a href="https://github.com/madyarc/neet-pg/issues/new?template=feedback.yml&amp;title=%5BPneumonia%20Tests%3A%20What%20Each%20One%20Shows%2C%20Pleural%20Fluid%20and%20the%20ABG%5D%20&amp;page=https%3A%2F%2Fmadyarc.github.io%2Fneet-pg%2Fmedicine%2Frespiratory%2Fpneumonia-tests.html" target="_blank" rel="noopener"><b>Report it</b></a>: a short form on GitHub, with this page already filled in. No GitHub account? Sign up in a few seconds with your Google account. Signing in keeps out spam, and every report is checked against our sources, so your fix helps everyone. Reports are public: please don't include personal details.</p>
+<!-- /feedback -->
+</div>
+
+<script src="../assets/med.js"></script>
+<script>
+"use strict";
+/* ===================== DATA (two sources unless attributed: sources-local/facts/fill-g04.md, Part B) ===================== */
+const LEDE = 'What each test shows in pneumonia, with the guidelines that disagree set side by side; how to read a blood culture; Light\'s criteria and the parapneumonic thresholds as calculators; and an arterial blood gas interpreter. Guidelines: ATS/IDSA 2019 (CAP), BTS 2009 (CAP), ICMR 2019, IDSA/ATS 2016 (hospital pneumonia). The organisms are on the <a href="pneumonia-types-causes.html">types page</a>, treatment on the <a href="pneumonia-management.html">management page</a>.';
+
+const TESTS = {
+  cxr: ['Chest X-ray (PA)', '<h3>Chest X-ray, PA view</h3><p><b>Shows:</b> the shadow that makes the diagnosis and its pattern: lobar consolidation (peripheral homogeneous opacity, with or without air bronchograms), patchy bronchopneumonia or interstitial (2010 radiology review), and complications such as pleural effusion (Wikipedia). ATS 2019 notes that clinical signs and symptoms are inaccurate, so studies defined CAP radiographically. <b>When:</b> BTS 2009: in the community a film is <i>not</i> necessary unless the diagnosis is in doubt (or progress is poor); for admitted patients a chest radiograph allows an accurate diagnosis, and BTS says repeat it with CRP in patients not progressing after 3 days. ATS 2019 suggests not routinely repeating chest imaging when symptoms resolve within 5–7 days (conditional).</p>'],
+  cbc: ['CBC, urea, CRP, oximetry', '<h3>Blood tests</h3><p>In people needing hospitalisation, pulse oximetry, chest radiography and blood tests (a complete blood count, serum electrolytes, C-reactive protein, possibly liver function tests) are recommended (Wikipedia). BTS 2009: <b>urea and electrolytes inform severity assessment</b> (urea is the U in CURB-65, see the <a href="pneumonia-management.html">management page</a>); <b>CRP aids diagnosis and gives a baseline</b>; a full blood count. <b>Procalcitonin:</b> ATS 2019 does not recommend it to decide whether to start antibiotics; antibiotics are started in clinically suspected, radiographically confirmed CAP regardless.</p>'],
+  spu: ['Sputum Gram stain and culture', '<h3>Sputum Gram stain and culture</h3><p>The Gram stain sorts bacteria into gram-positive (a thick peptidoglycan layer that keeps the crystal violet) and gram-negative (Wikipedia); a sputum culture detects and identifies bacteria or fungi that infect the lungs (Wikipedia). <b>Guidelines differ:</b> ATS/IDSA 2019 recommends <i>not</i> obtaining Gram stain and culture routinely in outpatients (strong recommendation), and now recommends it in severe disease and in all inpatients treated empirically for MRSA or <i>Pseudomonas</i>; BTS 2009: not routine in the community, but consider in non-responders; in hospital, culture sputum in moderate severity (purulent sample, no prior antibiotics) and in all high-severity CAP or those who fail to improve. For TB, BTS says to examine sputum for <i>M. tuberculosis</i> in a persistent productive cough, especially with malaise, weight loss or night sweats. Hospital pneumonia: IDSA/ATS 2016 suggests non-invasive sampling with semiquantitative cultures for VAP; ICMR 2019 says a blind endotracheal aspirate is the easiest.</p>'],
+  bc: ['Blood cultures', '<h3>Blood cultures</h3><p><b>Guidelines differ.</b> ATS 2019: <b>not</b> in outpatients (strong recommendation); in hospital, <b>not routinely</b> (conditional), but yes in severe disease and in all inpatients treated for MRSA or <i>Pseudomonas</i>. BTS 2009: blood cultures <b>for all patients with moderate and high severity CAP</b>, preferably before antibiotics. ICMR 2019 (general principles): two sets before empiric antibiotics; for HAP/VAP, blood and respiratory cultures before treatment. IDSA/ATS 2016 (VAP): evidence is limited, and at least 25% of positive blood cultures in suspected VAP come from a non-pulmonary source. Reading the result: see below.</p>'],
+  tb: ['Mantoux and TB tests', '<h3>Tuberculin (Mantoux) test and TB work-up</h3><p>TB may present as CAP in India (ICMR 2019), so TB stays on the list when the illness drags on. The Mantoux (TST) measures the <b>diameter of induration</b> across the forearm (Wikipedia); both TST and the PPD test measure a <b>delayed-type (type IV) hypersensitivity</b> reaction by T-lymphocytes (StatPearls), so it shows <b>exposure to mycobacteria, not active pneumonia</b> (Wikipedia: "a positive result indicates TB exposure"). It is read 48–72 hours after placement (CDC). <b>Induration of 5 mm or more is positive</b> in people with HIV, recent contacts of infectious TB, chest X-ray findings of old TB, organ transplant recipients and other immunosuppressed people; <b>10 mm or more</b> in people from countries where TB is common, people who misuse drugs or alcohol, high-risk congregate settings, children under 5 and similar groups; <b>15 mm or more</b> in people with no known risk factors (CDC; Wikipedia gives the same 5 mm group). A positive skin or blood test is followed by a chest radiograph to tell latent infection from pulmonary TB disease (CDC). For active disease, BTS 2009 advises <b>sputum for <i>M. tuberculosis</i></b> in a persistent productive cough with malaise, weight loss, night sweats or risk factors.</p>'],
+  hiv: ['HIV test', '<h3>HIV test</h3><p>A 2010 radiology review: HIV raises rates of disease even when CD4 counts are normal, so <b>lobar pneumonia in an otherwise well adult should prompt consideration of an HIV test</b> (one source). <b>BHIVA 2020 recommends an HIV test for anyone with community-acquired pneumonia</b> (an indicator condition). Pneumocystis pneumonia is the classic HIV-associated pneumonia (<a href="pneumonia-types-causes.html">types page</a>). ATS 2019 and BTS 2009 exclude people with HIV and suppressed CD4 counts or other immunosuppression from their CAP guidance, so their antibiotic tables do not apply to them.</p>'],
+  ag: ['Urinary antigens, PCR, viral tests', '<h3>Urinary antigens, PCR and viral tests</h3><p><b>Urinary antigens:</b> ATS 2019 suggests <i>not</i> routinely testing for pneumococcal antigen (with exceptions), but testing for <b>Legionella urinary antigen</b> (plus culture on selective media or nucleic acid testing) in severe CAP. BTS 2009: the rapid Legionella urinary antigen has revolutionised early diagnosis of <i>L. pneumophila</i> serogroup 1, responsible for over 90% of community cases in the UK and Europe. BTS 2009, in contrast, tests pneumococcal urinary antigen in all moderate or high severity CAP, and Legionella antigen in all high severity CAP. <b>Viral:</b> viruses are confirmed by detecting the virus or its antigens by culture or PCR (Wikipedia); ATS 2019: test for influenza during periods of high influenza activity, because antiviral therapy benefits; BTS 2009 prefers PCR to serology where available. <i>Mycoplasma</i>, <i>Legionella</i>, <i>Streptococcus</i> and <i>Chlamydia</i> can be detected by PCR on bronchoalveolar lavage or nasopharyngeal swab (Wikipedia).</p>'],
+  ct: ['HRCT / CT', '<h3>CT and HRCT</h3><p>Most pneumonia needs only chest radiographs, but <b>CT can detect pneumonia not visible on the film</b> and may help particularly in hospital, and can characterise the extent of pleural disease (2010 radiology review). IDSA/ATS 2016: portable chest radiographs are less sensitive and specific for pneumonia than CT. BTS 2009: a small study reported that <b>high-resolution CT</b> may improve diagnostic accuracy for CAP compared with the film alone, and CT improved sensitivity in mycoplasma pneumonia; and further investigations, which may include <b>bronchoscopy</b>, should be considered if signs, symptoms and radiological abnormalities persist about 6 weeks after treatment. Wikipedia adds that CT helps in indeterminate cases (for example occult pneumonia in COPD) but costs more, gives a higher dose and cannot be done at the bedside. In pleural infection, CT shows pleural thickening (the split pleura sign) and a 2023 review notes ultrasound is more sensitive than decubitus films for effusion; diagnostic thoracentesis is usually advised for a parapneumonic effusion over 1 cm on lateral decubitus film or 2–2.5 cm on CT. See also the <a href="#h-more">further-tests section</a>.</p>'],
+};
+const T_NOTE = 'The two big CAP guidelines disagree on cultures: ATS/IDSA 2019 is selective (severe disease, MRSA/Pseudomonas treatment) while BTS 2009 asks for blood cultures in every moderate or high severity case. Both are shown; neither is "the" answer.';
+
+/* ---- blood culture ---- */
+const BC = {one: ['One set of two grew', '<h3>Organism in only one of two sets</h3><p>If an organism appears in only one of the two sets, it is <b>more likely to represent contamination with skin flora than a true bloodstream infection</b> (Wikipedia). <b>Coagulase-negative staphylococci</b> are part of the normal skin flora and are commonly encountered; it is often unclear whether they are true pathogens or contaminants (Wikipedia).</p>', [1, 0, 0, 0]],
+  both: ['Both sets grew', '<h3>Organism in both sets</h3><p>Growth in both sets favours a true bloodstream infection: contaminants are less likely than true pathogens to appear in more than one set; S. aureus and S. pneumoniae are usually taken as pathogens; for skin organisms such as coagulase-negative staphylococci, judge by the clinical picture and whether several cultures grow the same organism (Wikipedia).</p>', [1, 1, 0, 1]],
+  none: ['No growth', '<h3>No growth</h3><p>Two containers are usually collected in one draw: one for aerobic organisms that need oxygen and one for anaerobic organisms (Wikipedia). Two sets are sometimes collected from two different draw sites (Wikipedia). ICMR 2019: at least two sets, before antibiotics. False negatives occur if taken after antibiotics or if bottles are under-filled (Wikipedia).</p>', [0, 0, 0, 0]]};
+const BC_COLL = '<p class="muted">Collection: do not take the culture from an intravenous line, which carries higher contamination rates (cultures may be taken from both venepuncture and a line only to diagnose catheter-associated infection) (Wikipedia, one source).</p>';
+
+/* ---- pleural fluid ---- */
+const PRE_PL = [['hf', 'Transudate (heart failure)', {pp: 2, sp: 6.5, pl: 100, sl: 200, ul: 250}], ['pn', 'Parapneumonic exudate', {pp: 4.5, sp: 6.8, pl: 600, sl: 220, ul: 250}], ['edge', 'Only the LDH ratio is positive', {pp: 3, sp: 7, pl: 150, sl: 200, ul: 400}]];
+const PL = {pp: 2, sp: 6.5, pl: 100, sl: 200, ul: 250};
+function lights(v) {
+  const r1 = v.pp / v.sp, r2 = v.pl / v.sl, lim = v.ul * 2 / 3;
+  const c = [r1 > 0.5, r2 > 0.6, v.pl > lim];
+  return {r1, r2, lim, c, ex: c.some(x => x)};
+}
+const PC_PRE = {};
+const PC = {ph: 7.3, gl: 80, ld: 300, gs: 'neg'};
+const PLNOTE = '<b>Disagreements.</b> Light\'s third criterion: the original rule used fluid LDH &gt;200 U/L; later work revised it to 2/3 of the upper reference limit of plasma LDH (used here); a patient-level meta-analysis found 0.45 × the plasma upper limit optimal (a 2018 review, one source; Wikipedia gives "2/3 of the normal upper limit"). Complicated-effusion thresholds: a 2023 review gives pH &lt;7.20, glucose &lt;40 mg/dL, LDH &gt;1000 IU/L or a positive Gram stain/culture as indicators for tube drainage; <b>ICMR 2019 gives pH &lt;7.0</b>, sugar &lt;40 mg/dL, LDH &gt;1000 IU/L and lactate &gt;45 mg/dL. The same review warns only positive Gram stain or culture is specific for infection. Pleural fluid is also sent for protein, LDH, albumin, amylase, pH, glucose, Gram stain and culture, cell counts and cytology (Wikipedia). Heart failure and cirrhosis are the commonest US causes of transudates; pulmonary embolism, once thought transudative, is exudative (Wikipedia).';
+const PL_PHASES = '<p class="muted">The 2023 review describes an <b>exudative</b> phase (fluid culture and Gram-stain negative, glucose above 60 mg/dL, LDH below 3 times serum upper limit) followed by a <b>fibrinopurulent</b> phase (bacterial invasion; glucose lower, pH below 7.20, LDH above 3 times the upper limit): one source.</p>';
+
+/* ---- ABG ---- */
+const PRE_ABG = [['nl', 'Normal', 7.40, 40, 24], ['ra', 'Respiratory alkalosis (hyperventilation)', 7.50, 28, 22], ['ac', 'Acute respiratory acidosis', 7.20, 70, 26], ['ch', 'Chronic respiratory acidosis', 7.37, 70, 38], ['ma', 'Metabolic acidosis, partly compensated', 7.25, 25, 10], ['mx', 'Mixed acidosis', 7.10, 60, 12], ['mal', 'Metabolic alkalosis, partly compensated', 7.52, 48, 36]];
+const AB = {ph: 7.40, co: 40, hc: 24, po: 90, fi: 21, ag: 40};
+const R = {ph: [7.35, 7.45], co: [35, 45], hc: [22, 26]};   /* Wikipedia ABG article */
+function abg(a) {
+  const lo = (v, r) => v < r[0], hi = (v, r) => v > r[1];
+  const acid = a.ph < 7.35, alk = a.ph > 7.45;
+  const hiC = hi(a.co, R.co), loC = lo(a.co, R.co), hiH = hi(a.hc, R.hc), loH = lo(a.hc, R.hc);
+  if (!acid && !alk && !hiC && !loC && !hiH && !loH) return {t: 'Normal', d: 'pH, PaCO2 and HCO3 all within the reference ranges.', kind: 'nl'};
+  /* primary disorder: Wikipedia rule of direction of pH and PaCO2 against 7.4 / 40 */
+  let prim = null;
+  if (a.co === 40) prim = 'met'; else if (a.ph !== 7.4) prim = ((a.co > 40) === (a.ph < 7.4)) ? 'resp' : 'met';
+  if (!acid && !alk) {
+    /* pH within range but PaCO2 or HCO3 outside: compensated if both moved the same way; direction of pH against 7.40 gives the primary disorder */
+    const lowSide = a.ph < 7.4 - 1e-9, highSide = a.ph > 7.4 + 1e-9;
+    let comp, d;
+    if (hiC && hiH) { comp = lowSide ? 'compensated respiratory acidosis' : highSide ? 'compensated metabolic alkalosis' : 'both PaCO2 and HCO3 raised, so compensated, but at pH 7.40 it cannot be told which is primary'; d = 'PaCO2 and HCO3 are both raised with a normal pH: one disorder is being compensated by the other (Wikipedia: chronic respiratory acidosis = raised PaCO2, normal or near-normal pH, HCO3 above 30). Overcompensation to the opposite pH does not occur (Wikipedia states this for metabolic acidosis).'; }
+    else if (loC && loH) { comp = lowSide ? 'compensated metabolic acidosis' : highSide ? 'compensated respiratory alkalosis' : 'both PaCO2 and HCO3 lowered, so compensated, but at pH 7.40 it cannot be told which is primary'; d = 'PaCO2 and HCO3 are both lowered with a normal pH: one disorder is being compensated by the other. Overcompensation to the opposite pH does not occur (Wikipedia states this for metabolic acidosis).'; }
+    else if ((hiC && loH) || (loC && hiH)) { comp = 'mixed disorder (both push the pH the same way; values inconsistent with a normal pH)'; d = 'PaCO2 and HCO3 are outside their ranges in opposite directions, so each pushes the pH the same way; a normal pH does not fit, so recheck the values. A mixed disorder is more than one process at the same time (Wikipedia, Acid–base disorder).'; }
+    else { comp = (hiC || loC ? 'PaCO2' : 'HCO3') + ' abnormal with normal pH and no compensating change'; d = 'One value is outside its range while the other has not moved to compensate.'; }
+    return {t: 'pH normal but PaCO2 or HCO3 abnormal: ' + comp, d, kind: 'comp'};
+  }
+  const name = acid ? (prim === 'resp' ? 'Respiratory acidosis' : 'Metabolic acidosis') : (prim === 'resp' ? 'Respiratory alkalosis' : 'Metabolic alkalosis');
+  let comp, d = '';
+  if (prim === 'resp') {
+    /* compensating variable = HCO3 */
+    const right = acid ? hiH : loH, wrong = acid ? loH : hiH;
+    if (wrong) comp = 'mixed disorder: HCO3 also pushes the pH the same way as PaCO2';
+    else if (right) comp = 'partly compensated (HCO3 moved to compensate)';
+    else comp = 'uncompensated (HCO3 still in range)';
+    d = acid ? 'Acute respiratory acidosis: PaCO2 above the reference range with acidaemia (pH below 7.35); the kidney compensates over 3–5 days (Wikipedia). ' : 'Respiratory alkalosis: increased respiration lowers PaCO2 and raises the pH (Wikipedia). ';
+  } else {
+    const right = acid ? loC : hiC, wrong = acid ? hiC : loC;
+    if (wrong) comp = 'mixed disorder: PaCO2 also pushes the pH the same way as HCO3';
+    else if (right) comp = 'partly compensated (PaCO2 moved to compensate)';
+    else comp = 'uncompensated (PaCO2 still in range)';
+    d = acid ? 'Metabolic acidosis is compensated by rapid deep breaths that lower PaCO2; overcompensation does not occur (Wikipedia). ' + (a.hc < 22 ? 'Winters\' formula for the expected PaCO2 in metabolic acidosis: 1.5 × HCO3 + 8 ± 2 = ' + (1.5 * a.hc + 8 - 2).toFixed(1) + ' to ' + (1.5 * a.hc + 8 + 2).toFixed(1) + ' mmHg (Wikipedia; a 2010 review, Indian J Anaesth, gives the same formula; the measured PaCO2 is ' + a.co + '). A measured PaCO2 above the range suggests an added respiratory acidosis; below it, an added respiratory alkalosis (Indian J Anaesth 2010). ' : '') + '' : 'Metabolic alkalosis is compensated mainly by the lungs retaining CO2 through hypoventilation (Wikipedia). ';
+  }
+  return {t: name + ': ' + comp, d, kind: 'pri'};
+}
+const ABG_NOTE = '<b>Reference ranges used</b> (Wikipedia, ABG article; laboratories differ): pH 7.35–7.45, PaCO2 35–45 mmHg, HCO3 22–26 mEq/L (another Wikipedia article gives 22–29 mEq/L for serum bicarbonate). The University of Washington MED610 primer gives narrower ranges: pH 7.38–7.42, PaCO2 36–44 mmHg and bicarbonate 22–26 mmol/L. <b>Method:</b> first pH (acidosis below 7.35, alkalosis above 7.45); then the direction of PaCO2 against pH: opposite directions mean a primary respiratory disorder, the same direction a primary metabolic one (Wikipedia); then whether the other value moves to compensate. The respiratory pathway compensates within about 2–4 hours; the metabolic (kidney) pathway takes a few hours to 3 days (Wikipedia). Most analysers measure pH and PaCO2 directly and calculate bicarbonate with the Henderson–Hasselbalch equation (StatPearls; Wikipedia). A PaO2 below 60 mmHg: supplemental oxygen should be given (Wikipedia). A mixed disorder is more than one process at the same time: they may partly cancel, or push the pH the same way; "mixed acidosis" is metabolic plus respiratory acidosis (Wikipedia, Acid–base disorder). The anion gap is calculated from several lab tests, and a gap above normal means high anion gap metabolic acidosis (Wikipedia); a 2025 study of ABG teaching lists anion gap and delta ratio among the skills for mixed disorders; they are not computed here. Respiratory compensation takes minutes to hours, renal compensation several days (Wikipedia). Not a diagnostic tool.';
+const AA_NOTE = '<b>A–a gradient</b> (Wikipedia, with StatPearls for the concept): the gradient between alveolar and arterial oxygen helps narrow the differential diagnosis of hypoxaemia. PAO2 = FiO2 × (Patm − PH2O) − PaCO2/0.8, with Patm 760 mmHg and PH2O 47 mmHg at sea level (a 2010 review, Indian J Anaesth, gives the same with a respiratory quotient of 0.8). Normal for a young adult non-smoker breathing air: 5–10 mmHg; a conservative estimate of normal is (age + 10)/4 (Wikipedia). The University of Washington primer gives another upper limit of normal, 2.5 + (0.21 × age), and says the normal difference varies with FiO2: on an FiO2 of 1.0 it is 100 mmHg. An abnormally high gradient suggests a diffusion defect, V/Q mismatch or right-to-left shunt (Wikipedia).';
+
+const MORE = '<p><b>HRCT / CT:</b> when the chest X-ray is unclear or the case indeterminate, or pneumonia is suspected but the film is normal (2010 review; Wikipedia; BTS 2009); for pleural disease (2010 and 2023 reviews); bronchoscopy with the persisting-abnormality work-up at about 6 weeks (BTS 2009); weigh cost, radiation and that it cannot be done at the bedside (Wikipedia). <b>PCR and viral tests:</b> to confirm a viral cause by virus or antigen detection (Wikipedia), for influenza during periods of high activity (ATS 2019), and for respiratory viruses and atypical pathogens where PCR is available, preferred to serology (BTS 2009). <b>Legionella:</b> urinary antigen in severe CAP (ATS 2019); BTS 2009: respiratory samples or serology may be considered during outbreaks (for example Legionnaires\' disease) or epidemic mycoplasma years, or for a particular clinical or epidemiological reason. <b>Special cases:</b> sputum for TB in a protracted productive cough (BTS 2009); an HIV test should be considered in an otherwise well adult with lobar pneumonia (2010 review), and BHIVA 2020 recommends one for anyone with CAP; in non-response, sputum examination (BTS 2009) and repeat chest film with CRP after 3 days without progress (BTS 2009). <b>Hospital pneumonia:</b> lower respiratory samples, cultures, local antibiograms (IDSA/ATS 2016; <a href="pneumonia-management.html">management page</a>).</p>';
+
+const BASED = '<b>Based on:</b> ATS/IDSA <i>Diagnosis and treatment of adults with community-acquired pneumonia</i> 2019; BTS CAP guideline 2009; ICMR <i>Treatment Guidelines for Antimicrobial Use in Common Syndromes</i> 2019; IDSA/ATS HAP/VAP guideline 2016; a 2018 review of pleural fluid and ascites biochemistry; a 2023 review of pleural space infections; a 2010 review of pneumonia imaging; a 2025 study of ABG interpretation teaching; a 2010 review of arterial blood gas interpretation (Indian J Anaesth); the University of Washington MED610 ABG primer; the BHIVA/BASHH/BIA adult HIV testing guideline 2020; StatPearls (abstracts); Wikipedia (current wikitext checked for OpenStax/Lumen/Boundless citations).';
+const MODELS = '<b>Models used:</b> the blood-draw, number-line and gauge drawings are schematic. The calculators apply the cut-offs of the sources named; they are learning aids, not diagnostic tools.';
+
+/* ===================== CODE ===================== */
+const {$, T} = Med;
+$('lede').innerHTML = LEDE; $('based').innerHTML = BASED; $('models').innerHTML = MODELS; $('t-note').innerHTML = T_NOTE;
+$('pl-note').innerHTML = '<p class="muted">' + PLNOTE + '</p>' + PL_PHASES; $('abg-note').innerHTML = ABG_NOTE + '<br><br>' + AA_NOTE; $('more-body').innerHTML = MORE;
+Med.toggles('t-tg', Object.entries(TESTS).map(([k, v]) => [k, v[0]]), k => { $('t-find').innerHTML = TESTS[k][1]; }, 'cxr'); $('t-find').innerHTML = TESTS.cxr[1];
+
+/* ---- blood culture ---- */
+const BS = {k: 'one'};
+function drawBc() {
+  const g = BC[BS.k][2]; let s = '';
+  [[40, 'Draw 1 (e.g. right arm)'], [290, 'Draw 2 (other site)']].forEach(([x, l], i) => {
+    s += `<rect x="${x}" y="30" width="190" height="24" rx="12" class="arm"/>` + T(x + 95, 46, l, 's', 'middle');
+    s += `<path class="lead" d="M${x + 95} 54 L${x + 95} 70"/>`;
+    [['Aerobic', 0], ['Anaerobic', 1]].forEach(([n, j]) => {
+      const bx = x + 14 + j * 94, on = g[i * 2 + j];
+      s += `<rect x="${bx}" y="74" width="66" height="62" rx="8" class="${on ? 'bton' : 'bt'}"/>` + T(bx + 33, 108, n, on ? 'b' : '', 'middle') + (on ? T(bx + 33, 124, 'grew', 's', 'middle') : '');
+    });
+  });
+  s += T(510, 164, 'schematic', 's', 'end');
+  $('bc-svg').innerHTML = s; $('bc-find').innerHTML = BC[BS.k][1] + BC_COLL;
+}
+Med.toggles('bc-tg', Object.entries(BC).map(([k, v]) => [k, v[0]]), k => { BS.k = k; drawBc(); }, 'one'); drawBc();
+
+/* ---- Light's criteria ---- */
+const sl = {};
+function gauge(y, label, val, cut, max, fmt) {
+  const x = Med.scale(0, max, 40, 500), v = Math.min(val, max);
+  let s = `<path class="axis" d="M40 ${y} L500 ${y}"/>` + T(40, y - 14, label, 's', 'start');
+  s += `<path class="dash" d="M${x(cut)} ${y - 8} L${x(cut)} ${y + 8}" style="stroke:var(--clin);stroke-width:1.6"/>` + T(x(cut), y + 24, 'cut-off ' + fmt(cut), 's', 'middle');
+  s += `<circle cx="${x(v)}" cy="${y}" r="6" class="${val > cut ? 'ptx' : 'pt'}"/>`;
+  return s;
+}
+function drawPl() {
+  const L = lights(PL);
+  let s = gauge(36, 'Pleural : serum protein ratio ' + L.r1.toFixed(2), L.r1, 0.5, 1.2, v => v.toFixed(2));
+  s += gauge(98, 'Pleural : serum LDH ratio ' + L.r2.toFixed(2), L.r2, 0.6, 4, v => v.toFixed(2));
+  s += T(510, 126, 'schematic', 's', 'end');
+  $('pl-svg').innerHTML = s;
+  const yn = b => b ? '<span class="bad">met</span>' : 'not met';
+  $('pl-out').innerHTML = `<span class="big">${L.ex ? 'Exudate' : 'Transudate'}</span><div class="res"><span>Protein ratio &gt;0.5</span><span>${L.r1.toFixed(2)}</span><b>${yn(L.c[0])}</b><span>LDH ratio &gt;0.6</span><span>${L.r2.toFixed(2)}</span><b>${yn(L.c[1])}</b><span>Pleural LDH &gt;2/3 × upper limit (${Math.round(L.lim)} U/L)</span><span>${PL.pl} U/L</span><b>${yn(L.c[2])}</b></div><p class="muted">An exudate if <b>any</b> criterion is met (PMC 2018 review: "if any of these criteria were met the fluid was classified as an exudate").</p>`;
+}
+const S1 = Med.slider('pl-sl', {id: 'pp', label: 'Pleural fluid protein', min: 0.5, max: 8, step: 0.1, value: 2, fmt: v => v.toFixed(1) + ' g/dL'}, v => { PL.pp = v; drawPl(); });
+const S2 = Med.slider('pl-sl', {id: 'sp', label: 'Serum protein', min: 4, max: 9, step: 0.1, value: 6.5, fmt: v => v.toFixed(1) + ' g/dL'}, v => { PL.sp = v; drawPl(); });
+const S3 = Med.slider('pl-sl', {id: 'plf', label: 'Pleural fluid LDH', min: 20, max: 1500, step: 10, value: 100, fmt: v => v + ' U/L'}, v => { PL.pl = v; drawPl(); });
+const S4 = Med.slider('pl-sl', {id: 'sl', label: 'Serum LDH', min: 100, max: 600, step: 10, value: 200, fmt: v => v + ' U/L'}, v => { PL.sl = v; drawPl(); });
+const S5 = Med.slider('pl-sl', {id: 'ul', label: 'Laboratory upper limit of serum LDH', min: 150, max: 450, step: 10, value: 250, fmt: v => v + ' U/L'}, v => { PL.ul = v; drawPl(); });
+[S1, S2, S3, S4, S5].forEach(s => s.init());
+Med.toggles('pl-pre', PRE_PL.map(p => [p[0], p[1]]), k => { const v = PRE_PL.find(p => p[0] === k)[2]; S1.set(v.pp); S2.set(v.sp); S3.set(v.pl); S4.set(v.sl); S5.set(v.ul); }, 'hf');
+drawPl();
+
+/* ---- complicated effusion ---- */
+function drawPc() {
+  const a = [PC.ph < 7.20, PC.gl < 40, PC.ld > 1000, PC.gs === 'pos'], b = [PC.ph < 7.0, PC.gl < 40, PC.ld > 1000];
+  const yn = x => x ? '<span class="bad">met</span>' : 'not met';
+  $('pc-out').innerHTML = `<div class="res"><span>2023 review: pH &lt;7.20</span><span>${PC.ph.toFixed(2)}</span><b>${yn(a[0])}</b><span>glucose &lt;40 mg/dL</span><span>${PC.gl}</span><b>${yn(a[1])}</b><span>LDH &gt;1000 IU/L</span><span>${PC.ld}</span><b>${yn(a[2])}</b><span>positive Gram stain or culture</span><span>${PC.gs === 'pos' ? 'yes' : 'no'}</span><b>${yn(a[3])}</b></div>`
+    + `<p>${a.some(x => x) ? '<b>At least one indicator of a low likelihood of resolution without drainage (2023 review): consider tube drainage.</b>' : 'No indicator met (2023 review).'}</p>`
+    + `<div class="res"><span>ICMR 2019: pH &lt;7.0</span><span>${PC.ph.toFixed(2)}</span><b>${yn(b[0])}</b><span>sugar &lt;40 mg/dL</span><span>${PC.gl}</span><b>${yn(b[1])}</b><span>LDH &gt;1000 IU/L</span><span>${PC.ld}</span><b>${yn(b[2])}</b></div>`
+    + `<p class="muted">ICMR 2019 calls an effusion with these values a complicated parapneumonic effusion and says empyema is confirmed if the fluid is purulent or the Gram stain or culture shows organisms; the lactate &gt;45 mg/dL criterion is not entered here. At pH 7.1 the two sources differ.</p>`;
+}
+const P1 = Med.slider('pc-sl', {id: 'pph', label: 'Pleural fluid pH', min: 6.8, max: 7.6, step: 0.01, value: 7.3, fmt: v => v.toFixed(2)}, v => { PC.ph = v; drawPc(); });
+const P2 = Med.slider('pc-sl', {id: 'pgl', label: 'Pleural fluid glucose', min: 0, max: 150, step: 5, value: 80, fmt: v => v + ' mg/dL'}, v => { PC.gl = v; drawPc(); });
+const P3 = Med.slider('pc-sl', {id: 'pld', label: 'Pleural fluid LDH', min: 100, max: 3000, step: 50, value: 300, fmt: v => v + ' IU/L'}, v => { PC.ld = v; drawPc(); });
+[P1, P2, P3].forEach(s => s.init());
+Med.toggles('pc-gs', [['neg', 'Gram stain and culture negative'], ['pos', 'Gram stain or culture positive']], k => { PC.gs = k; drawPc(); }, 'neg'); drawPc();
+
+/* ---- ABG ---- */
+function band(y, label, r, lo, hi, val, fmt) {
+  const x = Med.scale(lo, hi, 40, 500); let s = T(40, y - 14, label, 's', 'start');
+  s += `<rect x="${x(r[0])}" y="${y - 6}" width="${x(r[1]) - x(r[0])}" height="12" class="band"/><path class="axis" d="M40 ${y} L500 ${y}"/>`;
+  s += T(x(r[0]), y + 22, fmt(r[0]), 's', 'middle') + T(x(r[1]), y + 22, fmt(r[1]), 's', 'middle');
+  s += `<circle cx="${x(val)}" cy="${y}" r="6" class="${val < r[0] || val > r[1] ? 'ptx' : 'pt'}"/>`;
+  return s;
+}
+function drawAbg() {
+  let s = band(30, 'pH ' + AB.ph.toFixed(2), R.ph, 6.9, 7.7, AB.ph, v => v.toFixed(2)) + band(78, 'PaCO2 ' + AB.co + ' mmHg', R.co, 10, 100, AB.co, v => String(v)) + band(126, 'HCO3 ' + AB.hc + ' mEq/L', R.hc, 5, 45, AB.hc, v => String(v));
+  s += T(510, 148, 'schematic', 's', 'end');
+  $('abg-svg').innerHTML = s;
+  const r = abg(AB);
+  $('abg-out').innerHTML = `<span class="big">${r.t}</span><p>${r.d}</p>`;
+  const rq = AB.fi === 100 ? 1 : 0.8, pa = AB.fi / 100 * (760 - 47) - AB.co / rq, ag = pa - AB.po, exp = (AB.ag + 10) / 4;
+  const air = AB.fi === 21, exp2 = 2.5 + 0.21 * AB.ag;
+  const cmp = air ? `Conservative normal for age ${AB.ag}: (age + 10)/4 = ${exp.toFixed(1)} mmHg (Wikipedia); the University of Washington primer's upper limit of normal, 2.5 + 0.21 × age, is ${exp2.toFixed(1)} mmHg. ${ag > exp ? '<b>Above that estimate:</b> a diffusion defect, V/Q mismatch or right-to-left shunt is suggested (Wikipedia).' : 'At or below that estimate.'}` : 'The age-based normal applies breathing air (Wikipedia).' + (AB.fi === 100 ? ' On an FiO2 of 1.0, the normal AaO2 difference is 100 mmHg (University of Washington primer).' : '');
+  $('aa-out').innerHTML = `<span class="big">A–a gradient ${(Math.round(ag) || 0)} mmHg</span><p>PAO2 = ${(AB.fi / 100).toFixed(2)} × (760 − 47) − ${AB.co}/${rq} = ${pa.toFixed(0)} mmHg${rq === 1 ? " (R taken as 1 on FiO2 1.0: Washington primer)" : ""}; PaO2 ${AB.po}. ${cmp}${AB.po < 60 ? ' PaO2 &lt;60 mmHg: supplemental oxygen should be given (Wikipedia).' : ''}</p>`;
+}
+const A1 = Med.slider('abg-sl', {id: 'ph', label: 'pH', min: 6.9, max: 7.7, step: 0.01, value: 7.4, fmt: v => v.toFixed(2)}, v => { AB.ph = Math.round(v * 100) / 100; drawAbg(); });
+const A2 = Med.slider('abg-sl', {id: 'co', label: 'PaCO2', min: 10, max: 100, step: 1, value: 40, fmt: v => v + ' mmHg'}, v => { AB.co = v; drawAbg(); });
+const A3 = Med.slider('abg-sl', {id: 'hc', label: 'HCO3', min: 5, max: 45, step: 1, value: 24, fmt: v => v + ' mEq/L'}, v => { AB.hc = v; drawAbg(); });
+const A4 = Med.slider('aa-sl', {id: 'po', label: 'PaO2', min: 30, max: 150, step: 1, value: 90, fmt: v => v + ' mmHg'}, v => { AB.po = v; drawAbg(); });
+const A5 = Med.slider('aa-sl', {id: 'fi', label: 'FiO2', min: 21, max: 100, step: 1, value: 21, fmt: v => v + ' %'}, v => { AB.fi = v; drawAbg(); });
+const A6 = Med.slider('aa-sl', {id: 'ag', label: 'Age', min: 20, max: 90, step: 1, value: 40, fmt: v => v + ' y'}, v => { AB.ag = v; drawAbg(); });
+[A1, A2, A3, A4, A5, A6].forEach(s => s.init());
+Med.toggles('abg-pre', PRE_ABG.map(p => [p[0], p[1]]), k => { const p = PRE_ABG.find(x => x[0] === k); A1.set(p[2]); A2.set(p[3]); A3.set(p[4]); }, 'nl');
+drawAbg();
+Med.swipeHints();
+</script>
+</body>
+</html>

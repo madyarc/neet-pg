@@ -1,0 +1,304 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<script>try{if(localStorage.getItem("neetpg-theme")==="dark")document.documentElement.dataset.theme="dark"}catch(e){}</script>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Pneumonia: Severity, Admission, Isolation, Oxygen, Antibiotics, Vaccines</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="../assets/med.css">
+<style>
+/* tokens from med.css with their site meanings: --accent (UI selection: ticked item, chosen value), --mark (the selected point on a scale), --clin (a warning or a result outside its range),
+   --ink / --muted neutral shapes (needed precaution layers, doses, highlighted band). No new tokens. */
+svg.sch .pb{fill:var(--surface);stroke:var(--line);stroke-width:1.4}
+svg.sch .pbon{fill:var(--ink);fill-opacity:.1;stroke:var(--ink);stroke-width:2.4}
+svg.sch .tl{fill:var(--bg);stroke:var(--line)}
+svg.sch .mk{fill:var(--mark)}
+svg.sch .dose{fill:var(--ink)}
+svg.sch .band{fill:var(--muted);fill-opacity:.3}
+svg.sch .pt{fill:var(--accent)}
+svg.sch .ptx{fill:var(--clin)}
+.cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px}
+@media (max-width:640px){.cols{grid-template-columns:minmax(0,1fr)}}
+.cols ul,.prose ul{margin:4px 0 0;padding-left:20px}
+.chips.multi .chip[aria-pressed="true"]{background:var(--accent);color:var(--surface)}
+.res{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 10px;font-size:13.5px;align-items:baseline}
+.res b{font-family:var(--f-mono);font-size:13px}
+.res .bad{color:var(--clin);font-weight:600}
+.gl{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+@media (max-width:900px){.gl{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+@media (max-width:560px){.gl{grid-template-columns:minmax(0,1fr)}}
+.gl .ans{font-size:13.5px}
+.gl .ans h3{font-size:13px;color:var(--muted);margin:0 0 4px}
+@media (max-width:600px){#sev-svg,#iso-svg,#vac-svg{min-width:560px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<nav class="back"><a href="../index.html">← General Medicine</a> <span class="muted">· Module 04: Pneumonia · <a href="pneumonia-types-causes.html">Types and causes</a> · <a href="pneumonia-tests.html">Tests</a> · <span aria-current="page">Management</span></span></nav>
+
+<header class="stack">
+  <h1>Pneumonia Management: Severity, Admission, Isolation, Oxygen, Antibiotics and Vaccines</h1>
+  <p class="lede" id="lede"></p>
+  <nav class="jump" aria-label="On this page"><span class="muted">On this page:</span> <a href="#h-sev">Severity scores</a> <a href="#h-adm">Admission</a> <a href="#h-iso">Isolation</a> <a href="#h-o2">Oxygen</a> <a href="#h-abx">Antibiotics</a> <a href="#h-vac">Vaccines</a></nav>
+</header>
+
+<section class="block panel" aria-labelledby="h-sev">
+  <h2 id="h-sev">Severity scores (GM3.17, GM3.19)</h2>
+  <div class="chips" id="sev-tg" aria-label="Score"></div>
+  <div class="chips" id="sev-pre" aria-label="Presets"></div>
+  <div class="chips multi" id="sev-items" aria-label="Items"></div>
+  <div class="sliders" id="sev-sl"></div>
+  <div class="schbox"><svg class="fig sch" id="sev-svg" viewBox="0 0 560 86" role="img" aria-label="Schematic bar showing the chosen score on its scale with the score bands"></svg></div>
+  <div class="ans prose" id="sev-out" aria-live="polite"></div>
+  <p class="muted" id="sev-note"></p>
+</section>
+
+<section class="block panel" aria-labelledby="h-adm">
+  <h2 id="h-adm">Indications for hospitalisation (GM3.17)</h2>
+  <div class="prose" id="adm-body"></div>
+</section>
+
+<section class="block panel" aria-labelledby="h-iso">
+  <h2 id="h-iso">Isolation and barrier nursing (GM3.18)</h2>
+  <div class="chips" id="iso-tg" aria-label="Pneumonia type"></div>
+  <div class="schbox"><svg class="fig sch" id="iso-svg" viewBox="0 0 560 120" role="img" aria-label="Schematic of the four precaution layers, Standard, Droplet, Contact and Airborne, with those needed for the chosen pneumonia outlined"></svg></div>
+  <div class="prose find" id="iso-find" aria-live="polite"></div>
+  <p class="muted" id="iso-note"></p>
+</section>
+
+<section class="block panel" aria-labelledby="h-o2">
+  <h2 id="h-o2">Oxygen and indications for ventilation (GM3.19)</h2>
+  <div class="chips" id="o2-risk" aria-label="Risk of hypercapnic respiratory failure"></div>
+  <div class="sliders" id="o2-sl"></div>
+  <div class="schbox"><svg class="fig sch" id="o2-svg" viewBox="0 0 520 90" role="img" aria-label="Schematic scale of oxygen saturation with the target range shaded and the chosen saturation marked"></svg></div>
+  <div class="ans prose" id="o2-out" aria-live="polite"></div>
+  <div class="prose" id="o2-vent"></div>
+</section>
+
+<section class="block panel" aria-labelledby="h-abx">
+  <h2 id="h-abx">Empirical antibiotics by setting: four guidelines side by side (GM3.15, GM3.16 principles)</h2>
+  <p class="muted" id="abx-intro"></p>
+  <div class="chips" id="abx-tg" aria-label="Setting"></div>
+  <div class="gl" id="abx-cards" aria-live="polite"></div>
+  <div class="cols" id="abx-more"></div>
+</section>
+
+<section class="block panel" aria-labelledby="h-vac">
+  <h2 id="h-vac">Pneumococcal and influenza vaccines (GM3.21)</h2>
+  <div class="chips" id="vac-tg" aria-label="Who"></div>
+  <div class="schbox"><svg class="fig sch" id="vac-svg" viewBox="0 0 560 110" role="img" aria-label="Schematic timeline of the India infant PCV schedule at 6 weeks, 14 weeks and 9 months"></svg></div>
+  <div class="prose find" id="vac-find" aria-live="polite"></div>
+</section>
+
+<footer>
+  <p id="based"></p>
+  <p id="models"></p>
+</footer>
+<!-- feedback -->
+<p class="feedback" style="margin:18px 0 0;padding:12px 14px;border:1px solid var(--line,#ccd);border-radius:10px;font-size:14px;line-height:1.5;color:var(--muted,#556)">Spotted a mistake, or something unclear? <a href="https://github.com/madyarc/neet-pg/issues/new?template=feedback.yml&amp;title=%5BPneumonia%20Management%3A%20Severity%2C%20Admission%2C%20Isolation%2C%20Oxygen%2C%20Antibiotics%20and%20Vaccines%5D%20&amp;page=https%3A%2F%2Fmadyarc.github.io%2Fneet-pg%2Fmedicine%2Frespiratory%2Fpneumonia-management.html" target="_blank" rel="noopener"><b>Report it</b></a>: a short form on GitHub, with this page already filled in. No GitHub account? Sign up in a few seconds with your Google account. Signing in keeps out spam, and every report is checked against our sources, so your fix helps everyone. Reports are public: please don't include personal details.</p>
+<!-- /feedback -->
+</div>
+
+<script src="../assets/med.js"></script>
+<script>
+"use strict";
+/* ===================== DATA (two sources unless attributed: sources-local/facts/fill-g04.md, Part C) ===================== */
+const LEDE = 'Severity scores as calculators (CURB-65 and CRB-65, the Pneumonia Severity Index, the ATS/IDSA criteria for severe CAP), who needs a hospital bed, which precautions each pneumonia needs, oxygen targets, and the empirical antibiotics that four guidelines give for each setting, with their disagreements. Doses are not shown: use the guideline. Organisms: <a href="pneumonia-types-causes.html">types page</a>; tests: <a href="pneumonia-tests.html">tests page</a>.';
+
+/* ---- severity ---- */
+const CURB = [['c', 'Confusion (new onset)'], ['u', 'Urea above 7 mmol/L'], ['r', 'Respiratory rate 30/min or more'], ['b', 'Systolic BP below 90 or diastolic 60 or less'], ['a', 'Age 65 or more']];
+const CURB_RISK = ['0.7%', '3.2%', '13.0%', '17.0%', '41.5%', '57.0%'];
+const PSI_ITEMS = [['nh', 'Nursing home resident', 10], ['ne', 'Neoplastic disease', 30], ['li', 'Liver disease', 20], ['hf', 'Congestive heart failure', 10], ['cv', 'Cerebrovascular disease', 10], ['re', 'Renal disease', 10],
+  ['am', 'Altered mental status', 20], ['pu', 'Pulse 125/min or more', 10], ['rr', 'Respiratory rate 30/min or more', 20], ['sb', 'Systolic BP below 90 mmHg', 20], ['te', 'Temperature below 35 or 40 °C and above', 15],
+  ['ph', 'Arterial pH below 7.35', 30], ['bu', 'BUN 30 mg/dL (about 11 mmol/L) or more', 20], ['na', 'Sodium below 130 mmol/L', 20], ['gl', 'Glucose 250 mg/dL (14 mmol/L) or more', 10], ['hc', 'Haematocrit below 30%', 10], ['po', 'PaO2 below 60 mmHg', 10], ['pe', 'Pleural effusion', 10]];
+const STEP1 = ['ne', 'hf', 'cv', 're', 'li', 'am', 'pu', 'rr', 'sb', 'te'];   /* step-1 history and examination items (age over 50 is the other item) */
+const ATS = [['rr', 'Respiratory rate 30/min or more', 'min'], ['pf', 'PaO2/FiO2 ratio 250 or less', 'min'], ['ml', 'Multilobar infiltrates', 'min'], ['cf', 'Confusion or disorientation', 'min'], ['ur', 'Uraemia (BUN 20 mg/dL or more)', 'min'], ['lk', 'Leukopenia (WBC below 4000/µl, due to infection alone, not chemotherapy)', 'min'], ['th', 'Thrombocytopenia (platelets below 100,000/µl)', 'min'], ['hy', 'Hypothermia (core temperature below 36 °C)', 'min'], ['ht', 'Hypotension needing aggressive fluid resuscitation', 'min'],
+  ['sh', 'Septic shock needing vasopressors', 'maj'], ['mv', 'Respiratory failure needing mechanical ventilation', 'maj']];
+const SEV_PRE = {
+  curb: [['p0', 'Score 0', []], ['p2', 'Score 2', ['c', 'a']], ['p5', 'Score 5', ['c', 'u', 'r', 'b', 'a']]],
+  psi: [['pI', 'Class I (young, no features)', {age: 30, sex: 'm', on: []}], ['pII', 'Class II', {age: 55, sex: 'm', on: ['pu']}], ['pIII', 'Class III', {age: 72, sex: 'f', on: ['hf']}], ['pIV', 'Class IV', {age: 70, sex: 'm', on: ['nh', 'am']}], ['pV', 'Class V', {age: 80, sex: 'm', on: ['am', 'rr', 'bu', 'pe', 'po']}]],
+  ats: [['p1', 'None', []], ['p2', 'Three minor', ['rr', 'ml', 'cf']], ['p3', 'One major', ['mv']]],
+};
+const SEV_TAGS = [['curb', 'CURB-65'], ['crb', 'CRB-65'], ['psi', 'PSI'], ['ats', 'ATS/IDSA severe CAP']];
+const SEV_NOTE = {
+  curb: '<b>CURB-65</b> (BTS 2009): one point each for Confusion, Urea above 7 mmol/L, Respiratory rate 30/min or more, low Blood pressure (systolic below 90 or diastolic 60 or less) and age 65 or more; 30-day mortality by score in the table above is from Wikipedia (one source); BTS 2009 derivation mortality: 0.7% (0), 2.1% (1), 9.2% (2), 15–40% (3–5); the per-score Wikipedia figures differ. BTS 2009: the CURB65 score with clinical judgement is the recommended initial severity assessment in hospital; a score of 3 or more is high risk of death. BTS 2009 bands (recs 49–51): 0–1 low risk, may suit home treatment; 2 moderate risk, short-stay inpatient or hospital-supervised outpatient treatment; 3 or more high risk, manage as high severity pneumonia, and with 4–5 consider critical care. Wikipedia bands: 0–1 treat as an outpatient, 2 consider a short hospital stay, 3–5 hospitalise and consider ICU. <b>ATS/IDSA 2019 prefers the PSI</b> (strong recommendation) over CURB-65 (conditional recommendation); it grants CURB-65 for its simplicity but cites little evidence of its effectiveness or safety.',
+  crb: '<b>CRB-65</b> omits urea, so it needs no blood test (BTS 2009; Wikipedia). BTS 2009: a score of 0 (with age under 50 and no co-existing disease) identifies patients with a very good prognosis who should be suitable for home treatment; a score of 1 or 2 is increased risk, particularly 2, and hospital referral and assessment should be considered; 3 or more is high risk of death.',
+  psi: '<b>PSI / PORT score</b> (the points are from the Wikipedia article, one source; ATS/IDSA 2019 recommends the PSI to guide site of care but does not print the points). Step 1: age over 50, or altered mental status, pulse 125 or more, respiratory rate 30 or more (the text of a 2008 review; its table and Wikipedia print above 30), systolic BP below 90, temperature below 35 or 40 and above, or a history of neoplastic, heart failure, cerebrovascular, renal or liver disease; if all are absent it is Class I. Step 2: add age (men) or age minus 10 (women), plus the points shown. Wikipedia: Class I–II can go home on oral antibiotics, Class III may go home or have a short stay, Class IV–V should be hospitalised. Classes: II ≤70, III 71–90, IV 91–130, V &gt;130 (Wikipedia prints "&lt;70"; a 2008 review prints ≤70, as in the original 1997 rule).',
+  ats: '<b>ATS/IDSA 2007 criteria for severe CAP</b> (reproduced in ATS/IDSA 2019 Table 1): the validated definition is <b>one major criterion or three or more minor criteria</b>. ICMR 2019 says triage of inpatients to ICU or ward can be based on these criteria. ATS 2019 notes the eight SMART-COP criteria and the nine minor criteria overlap in hypoxia, confusion, respiratory rate, multilobar opacities and low systolic blood pressure.',
+};
+const SV = {k: 'curb', on: new Set(), age: 30, sex: 'm'};
+function curbScore() { const n = [...SV.on].filter(x => CURB.some(c => c[0] === x)).length; return n; }
+function psiCalc() {
+  const on = SV.on, over50 = SV.age > 50;
+  const s1 = over50 || STEP1.some(k => on.has(k));
+  if (!s1) return {cls: 'I', score: null, s1};
+  let sc = SV.sex === 'm' ? SV.age : SV.age - 10;
+  for (const [k, , p] of PSI_ITEMS) if (on.has(k)) sc += p;
+  const cls = sc <= 70 ? 'II' : sc <= 90 ? 'III' : sc <= 130 ? 'IV' : 'V';
+  return {cls, score: sc, s1};
+}
+function atsCalc() { const mn = ATS.filter(a => a[2] === 'min' && SV.on.has(a[0])).length, mj = ATS.filter(a => a[2] === 'maj' && SV.on.has(a[0])).length; return {mn, mj, severe: mj >= 1 || mn >= 3}; }
+
+/* ---- admission ---- */
+const ADM = '<div><h3>Scores and judgement</h3><ul><li><b>BTS 2009:</b> CRB65 of 0: low risk, does not normally need hospitalisation for clinical reasons; 1 or 2: increased risk, consider hospital referral and assessment; 3 or more: high risk of death, urgent admission. In hospital, CURB65 of 0 or 1: low risk, may suit home treatment; 2: moderate risk, consider short-stay inpatient or hospital-supervised outpatient treatment; 3 or more: high risk, manage as high severity (4 or 5: consider critical care). Clinical judgement supported by the CRB65 is applied when deciding between home and hospital; low-severity patients may still be admitted for other reasons (unstable comorbid illness, social reasons).</li><li><b>ATS/IDSA 2019:</b> use the PSI (preferably) as an adjunct to clinical judgement to guide the initial site of treatment; CURB-65 is the conditional alternative.</li><li><b>ICMR 2019:</b> risk stratify every patient for site of care (outpatient or inpatient) using CURB-65 or CRB-65, clinical assessment and pulse oximetry; triage inpatients to ICU or ward with the ATS/IDSA criteria.</li><li><b>PSI classes</b> (Wikipedia): IV–V should be hospitalised; I–II can go home.</li></ul></div>'
+  + '<div><h3>Findings that point to admission, and to discharge</h3><ul><li><b>Fitness for discharge (BTS 2009):</b> patients are reviewed within 24 h of planned discharge and should not have more than one of these present (unless it is their usual baseline): temperature above 37.8 °C, heart rate above 100/min, respiratory rate above 24/min, systolic BP below 90 mmHg, oxygen saturation below 90%, inability to maintain oral intake, abnormal mental status. BTS gives these for discharge, not as admission criteria.</li><li>Wikipedia, CAP: findings indicating hospitalisation include age over 65, underlying chronic illness, respiratory rate above 30/min, systolic BP below 90 mmHg, heart rate above 125/min, temperature below 35 or above 40 °C, confusion and evidence of infection outside the lung, with laboratory and X-ray findings listed (one source).</li><li>ICMR 2019: discharge can be considered when afebrile, accepting orally and haemodynamically stable for 48 hours.</li><li>In children, oxygen saturation below 90% or respiratory distress means hospitalisation (Wikipedia, one source).</li></ul></div>';
+
+/* ---- isolation ---- */
+const LAYERS = ['Standard', 'Droplet', 'Contact', 'Airborne'];
+const ISO = {
+  myco: ['Mycoplasma', ['Standard', 'Droplet'], '<h3>Mycoplasma pneumonia (primary atypical pneumonia)</h3><p><b>Droplet + Standard</b>, for the duration of illness (CDC).</p>'],
+  pneu: ['Pneumococcal', ['Standard'], '<h3>Pneumococcal pneumonia</h3><p><b>Standard</b> precautions; use Droplet Precautions if there is evidence of transmission within a patient care unit or facility (CDC).</p>'],
+  legi: ['Legionella', ['Standard'], '<h3>Legionella pneumonia (Legionnaires\' disease)</h3><p><b>Standard</b>; not transmitted from person to person (CDC).</p>'],
+  staph: ['S. aureus', ['Standard'], '<h3>Staphylococcus aureus pneumonia</h3><p><b>Standard</b>; for MRSA see the multidrug-resistant organism entry (CDC).</p>'],
+  mdro: ['MRSA, ESBL, other MDROs', ['Standard', 'Contact'], '<h3>Multidrug-resistant organisms (MRSA, VRE, ESBLs, resistant S. pneumoniae)</h3><p><b>Contact + Standard</b>; judged by the infection control programme from local, state, regional or national recommendations; Contact Precautions are recommended in settings with evidence of ongoing transmission (CDC).</p>'],
+  gneg: ['Gram-negative / other bacterial', ['Standard'], '<h3>Bacterial pneumonia not listed elsewhere (including gram-negative)</h3><p><b>Standard</b> (CDC).</p>'],
+  gas: ['Group A streptococcus', ['Standard', 'Droplet'], '<h3>Group A streptococcal pneumonia (adults)</h3><p><b>Droplet + Standard</b> until 24 hours after effective therapy is started (CDC); the same for infants and young children. Contact Precautions as well if skin lesions are present, in adults and in children (CDC).</p>'],
+  adeno: ['Adenovirus', ['Standard', 'Droplet', 'Contact'], '<h3>Adenovirus pneumonia</h3><p><b>Droplet + Contact + Standard</b> for the duration of illness; in immunocompromised hosts extend the duration because of prolonged shedding (CDC).</p>'],
+  rsv: ['RSV', ['Standard', 'Contact'], '<h3>Respiratory syncytial virus (infants, young children, immunocompromised adults)</h3><p><b>Contact + Standard</b> for the duration of illness; in immunocompromised patients extend because of prolonged shedding (CDC).</p>'],
+  tb: ['TB, suspected or confirmed', ['Standard', 'Airborne'], '<h3>Pulmonary or laryngeal tuberculosis</h3><p><b>Airborne + Standard</b>, for suspected and for confirmed disease (CDC). For suspected TB, stop only when the likelihood of infectious TB is deemed negligible and either another diagnosis explains the illness or 3 sputum smears for AFB are negative (collected 8–24 h apart, at least one early morning); for confirmed TB, only when the patient on effective therapy is improving and has 3 consecutive negative sputum smears on separate days (CDC). ICMR 2019 reminds that in India TB may present as CAP.</p>'],
+  meas: ['Measles', ['Standard', 'Airborne'], '<h3>Measles (rubeola)</h3><p><b>Airborne + Standard</b>, until 4 days after onset of rash; for the duration of illness in the immunocompromised (CDC).</p>'],
+  sars: ['SARS', ['Standard', 'Droplet', 'Contact', 'Airborne'], '<h3>Severe acute respiratory syndrome</h3><p><b>Airborne + Droplet + Contact + Standard</b>, for the duration of illness plus 10 days after resolution of fever, provided respiratory symptoms are absent or improving; airborne is preferred, droplet if an airborne infection isolation room is unavailable (CDC).</p>'],
+  flu: ['Pandemic influenza', ['Standard', 'Droplet'], '<h3>Influenza</h3><p>The CDC table lists pandemic influenza as <b>Droplet + Standard</b> and refers seasonal influenza to its separate guidance for healthcare settings (it gives no entry itself). Wikipedia lists influenza virus among agents for which droplet precautions are indicated.</p>'],
+  pert: ['Pertussis', ['Standard', 'Droplet'], '<h3>Pertussis</h3><p><b>Droplet + Standard</b> until 5 days after effective antibiotic therapy is started (CDC).</p>'],
+  pcp: ['Pneumocystis', ['Standard'], '<h3>Pneumocystis pneumonia</h3><p><b>Standard</b>; avoid placement in the same room as an immunocompromised patient (CDC).</p>'],
+};
+const ISO_NOTE = '<b>Reading the layers</b> (Wikipedia, one source): droplet precautions are for agents such as B. pertussis, influenza virus, adenovirus, rhinovirus, N. meningitidis and group A streptococcus; airborne precautions are for agents that stay infectious over long distances while suspended in air (for example measles and varicella). When the infecting agent is not known at admission, precautions are chosen by syndrome (Wikipedia). Rules are from the CDC 2007 Isolation Precautions guideline (web Appendix A, accessed 2026); they are US guidance, and no Indian national isolation table was found in the open sources.';
+
+/* ---- oxygen ---- */
+const O2R = {risk: 'no', sat: 92};
+const O2_VENT = '<p><b>When to escalate</b> (Wikipedia): respiratory failure not responding to normal oxygen therapy may need heated humidified high-flow nasal oxygen, non-invasive ventilation, or in severe cases mechanical ventilation through an endotracheal tube. <b>Invasive ventilation is an ATS/IDSA major criterion for severe CAP</b> (with septic shock needing vasopressors). <b>BTS 2009:</b> neither NIV nor CPAP is routinely indicated in respiratory failure due to CAP; if a trial of non-invasive support is considered indicated, it must only be conducted in a critical care area where immediate expertise is available to move to invasive ventilation. <b>Oxygen threshold:</b> PaO2 below 60 mmHg: supplemental oxygen should be given (Wikipedia); BTS 2009: continuous oxygen is usually indicated when PaO2 is below 8 kPa, aiming for PaO2 above 8 kPa or SpO2 94–98% in patients not at risk of hypercapnia. The guidelines differ on non-invasive support: Wikipedia lists it as an option; BTS 2009 does not make it routine.</p><p><b>BTS 2009, indications for critical care (assisted ventilation and cardiovascular support):</b> persisting hypoxia (PaO2 below 8 kPa despite maximal oxygen), progressive hypercapnia, severe acidosis (pH below 7.26), shock, depressed consciousness; ATS/IDSA 2019 admits directly to ICU anyone needing vasopressors or mechanical ventilation (strong).</p>';
+
+/* ---- antibiotics ---- */
+const ABX_INTRO = 'Names only, no doses (each guideline prints its own). ATS/IDSA 2019 (CAP, USA), BTS 2009 (CAP, UK), ICMR 2019 (India, adult CAP table 4.2 and HAP/VAP table 10.8) and IDSA/ATS 2016 (HAP/VAP). The columns do not always cover the same setting; "not addressed" means that guideline has no entry for it.';
+const NA = 'Not addressed as a separate setting.';
+const ABX = {
+  o1: ['CAP: outpatient, no comorbidity', ['<b>Amoxicillin or doxycycline or a macrolide</b> (macrolide only if local pneumococcal resistance is below 25%) (conditional for macrolide monotherapy).', '<b>Low severity: oral amoxicillin</b> preferred (also if admitted only for other reasons). A macrolide can be substituted or added if a change is needed. Doxycycline or clarithromycin are the alternatives, and for penicillin hypersensitivity.', '<b>Co-amoxiclav</b> preferred; alternatives macrolides (azithromycin or clarithromycin), cefuroxime, cefpodoxime. Beta-lactam preferred over macrolide because of high macrolide resistance of S. pneumoniae in India; doxycycline monotherapy not recommended. Duration 5 days.', NA]],
+  o2: ['CAP: outpatient with comorbidity', ['<b>Amoxicillin/clavulanate or a cephalosporin AND a macrolide or doxycycline</b>; OR monotherapy with a respiratory fluoroquinolone. Comorbidities: chronic heart, lung, liver or renal disease, diabetes, alcoholism, malignancy, asplenia.', NA, '<b>Co-amoxiclav + a macrolide or doxycycline</b>; alternative cefuroxime or cefpodoxime + macrolide or doxycycline. Applies also to antimicrobial use in the previous 3 months.', NA]],
+  w: ['CAP: inpatient, non-severe', ['<b>Beta-lactam + macrolide</b> (ampicillin-sulbactam, cefotaxime, ceftriaxone or ceftaroline; azithromycin or clarithromycin) <b>or a respiratory fluoroquinolone</b> (levofloxacin, moxifloxacin). Third option if both macrolides and fluoroquinolones are contraindicated: beta-lactam + doxycycline.', '<b>Moderate severity: oral amoxicillin + a macrolide</b> if admitted (most can take oral therapy).', '<b>Ceftriaxone + a macrolide or doxycycline</b>; alternative cefotaxime or amoxicillin-clavulanate + macrolide or doxycycline. If beta-lactam hypersensitivity: respiratory fluoroquinolone (exclude TB first).', NA]],
+  s: ['CAP: severe / ICU', ['<b>Beta-lactam + macrolide</b> or <b>beta-lactam + fluoroquinolone</b>; both accepted but stronger evidence for beta-lactam/macrolide.', '<b>High severity: IV combination</b> of a beta-lactamase-stable agent such as co-amoxiclav with a macrolide such as clarithromycin; with penicillin allergy a cephalosporin (cefuroxime, cefotaxime or ceftriaxone) can be used. Duration 7–10 days if microbiologically undefined.', '<b>ICU: ceftriaxone + a macrolide or doxycycline</b>; alternative cefotaxime or piperacillin-tazobactam + macrolide. <b>ICU with risk factors for Pseudomonas or other enteric gram-negatives: piperacillin-tazobactam + macrolide or doxycycline</b>; alternative cefepime or imipenem with the same; carbapenems preferred over beta-lactam/beta-lactamase-inhibitor combinations in septic shock.', NA]],
+  r: ['CAP with MRSA or Pseudomonas risk', ['<b>Prior respiratory isolation</b> of MRSA or P. aeruginosa: add the cover and obtain cultures or nasal PCR to de-escalate. <b>Recent hospitalisation and parenteral antibiotics (last 90 days) plus locally validated risk factors:</b> non-severe: cultures, withhold MRSA/Pseudomonas cover unless positive (nasal PCR for MRSA if available); severe: add cover and obtain cultures. Cover: vancomycin or linezolid; piperacillin-tazobactam, cefepime, ceftazidime, imipenem, meropenem or aztreonam.', NA, '<b>If CA-MRSA suspected</b> (preceding influenza, cavitary infiltrates without aspiration, shock, empyema): add vancomycin or teicoplanin; linezolid only once the diagnosis is confirmed and TB is ruled out.', NA]],
+  h: ['HAP', [NA, NA, '<b>Empirical (local antibiogram first):</b> cefoperazone-sulbactam or piperacillin-tazobactam, alone or with amikacin; alternative (late onset or prior antibiotic exposure): meropenem or imipenem-cilastatin plus either amikacin or, where carbapenem resistance exceeds 20%, colistin/polymyxin B. Culture-proven (most commonly Acinetobacter baumannii, Klebsiella pneumoniae, Pseudomonas aeruginosa): one agent by sensitivity from piperacillin-tazobactam, cefoperazone-sulbactam, imipenem-cilastatin, meropenem, colistin, polymyxin B; colistin and polymyxin B only when resistant to all other tested antibiotics. MRSA: linezolid, or vancomycin or teicoplanin. Add MRSA cover if prevalence exceeds 10–20%.', '<b>All empiric HAP regimens cover S. aureus and P. aeruginosa/other gram-negative bacilli</b> (strong). <b>MSSA-active agent</b> (e.g. piperacillin-tazobactam, cefepime, levofloxacin, imipenem, meropenem) if no MRSA risk factor and not at high mortality risk. <b>MRSA cover</b> (vancomycin or linezolid; weak) if IV antibiotics in the last 90 days, a unit where >20% of S. aureus are MRSA or prevalence unknown, or high mortality risk (ventilatory support for HAP, septic shock). <b>Two antipseudomonal classes</b> (weak) with IV antibiotics in 90 days or high mortality risk; never an aminoglycoside as the sole antipseudomonal agent. Each hospital should produce antibiograms. 7 days.']],
+  v: ['VAP', [NA, NA, 'Same table as HAP (ICMR 2019 table 10.8). Tigecycline is not recommended routinely; empiric MRSA and carbapenem-resistant cover can be added in septic shock with rapid deterioration.', '<b>All empiric regimens cover S. aureus, P. aeruginosa and other gram-negative bacilli.</b> MRSA agent only with a risk factor, in units where more than 10–20% of S. aureus are MRSA or where MRSA prevalence is unknown. Two antipseudomonal agents of different classes only with a resistance risk factor, >10% gram-negative resistance or unknown local rates. <b>Suggests avoiding aminoglycosides and colistin</b> if alternatives with adequate gram-negative activity exist. 7-day course.']],
+};
+const GL_NAMES = ['ATS/IDSA 2019', 'BTS 2009', 'ICMR 2019', 'IDSA/ATS 2016'];
+const ABX_MORE = '<div><h3>Where the guidelines disagree</h3><ul><li><b>Fluoroquinolones:</b> accepted by ATS/IDSA 2019 (monotherapy with comorbidity; non-severe inpatients). <b>ICMR 2019 says they are best avoided in India</b>: TB may present as CAP and empiric fluoroquinolone may mask and delay its diagnosis and promote resistance; for the same reason drugs with anti-TB activity, linezolid and aminoglycosides should not be used empirically.</li><li><b>Macrolide alone:</b> ATS 2019 conditional recommendation for outpatients where local pneumococcal resistance is below 25% (it was a strong recommendation in 2007); ICMR 2019 prefers a beta-lactam because macrolide resistance of S. pneumoniae is 25–30%, penicillin resistance below 1%.</li><li><b>Combination for outpatients:</b> ICMR 2019 combines beta-lactam and macrolide for comorbidity or recent antibiotics and for all inpatient CAP; BTS adds a macrolide for moderate severity.</li><li><b>Atypical cover:</b> not routine in mild outpatient CAP (ICMR 2019).</li><li><b>Anaerobic cover for suspected aspiration pneumonia:</b> ATS 2019 suggests not routinely adding it unless lung abscess or empyema is suspected (conditional).</li></ul></div>'
+  + '<div><h3>Duration, steroids, other</h3><ul><li><b>ATS/IDSA 2019:</b> duration guided by a validated measure of clinical stability, continued until stable and for no less than 5 days. <b>BTS 2009:</b> 7 days for community-managed and most low or moderate severity pneumonia; 7–10 days for high-severity pneumonia without a defined organism. <b>ICMR 2019:</b> 5 days outpatient, 7 days for hospitalised CAP, longer for bacteraemic pneumococcal, S. aureus, Legionella, lung abscess, empyema, Klebsiella or Pseudomonas/Acinetobacter pneumonia or endocarditis/meningitis. <b>IDSA/ATS 2016:</b> 7 days for HAP and for VAP. <b>ICMR 2019 HAP/VAP:</b> 7 days if good clinical response.</li><li><b>Corticosteroids (ATS 2019):</b> not routinely in non-severe CAP (strong) or severe CAP (conditional); may be considered in refractory septic shock.</li><li><b>Procalcitonin:</b> not recommended to decide whether to start antibiotics (ATS 2019).</li><li>Oseltamivir: ATS 2019 recommends anti-influenza treatment such as oseltamivir for inpatients with CAP who test positive for influenza; ICMR 2019 says to consider empiric oseltamivir during an ongoing outbreak.</li><li><b>Chemical pneumonitis</b> alone needs no antibiotics (Wikipedia, <a href="pneumonia-types-causes.html#h-def">types page</a>).</li></ul></div>';
+
+/* ---- vaccines ---- */
+const VAC = {
+  ad50: ['Adult 50 years or older', '<h3>Pneumococcal: adults 50 years or older (CDC, 25 February 2026, ACIP)</h3><p>CDC recommends pneumococcal vaccination for children younger than 5 years and <b>adults 50 years or older</b>. Give <b>PCV15, PCV20 or PCV21</b> to all adults 50 or older who have never received a pneumococcal conjugate vaccine or whose history is unknown. If <b>PCV15</b> is used, give <b>PPSV23</b> a year later (minimum interval 8 weeks if immunocompromised, a cochlear implant or a CSF leak); if <b>PCV20 or PCV21</b> is used, PPSV23 is not indicated and the series is complete. ACIP 2024 (MMWR): serotypes in PCV21 caused about 80% of invasive pneumococcal disease cases in adults with indications for vaccination, in 2018–2022.</p>'],
+  ad19: ['Adult 19–49 with a risk condition', '<h3>Pneumococcal: adults 19–49 years (risk-based, CDC)</h3><p>Adults younger than 50 may be recommended pneumococcal vaccine; the type and doses depend on age and history. CDC (risk-conditions page, 8 May 2026): conditions that are an indication in children and adults are <b>CSF leak, chronic liver disease, cochlear implant, diabetes mellitus</b> and <b>immunocompromising conditions</b> (congenital or acquired asplenia or splenic dysfunction, congenital or acquired immunodeficiency, immunosuppressive drugs or radiation, HIV infection, sickle cell disease); those listed only for adults are <b>alcoholism or cigarette smoking, chronic heart disease</b> (heart failure and cardiomyopathies, excluding hypertension), <b>chronic lung disease</b> (COPD, emphysema, asthma) and <b>chronic renal failure or nephrotic syndrome</b>. For an adult who has never received any pneumococcal vaccine: 1 dose of PCV15, PCV20 or PCV21; if PCV15, a PPSV23 dose at least 1 year later. ICMR 2019 (splenectomy): the pneumococcal, Hib, influenza and meningococcal vaccines should be given at least 14 days before the splenectomy or 14 days after.</p>'],
+  flu: ['Influenza (adults)', '<h3>Influenza vaccine (ACIP 2024–25; CDC)</h3><p><b>Routine annual vaccination of everyone aged 6 months or older</b> who has no contraindication (ACIP 2024–25; CDC: everyone 6 months and older every season). It matters most for people at increased risk of severe illness or complications: <b>pregnant and postpartum persons</b>, people with <b>chronic pulmonary, cardiovascular (except isolated hypertension), renal, hepatic, neurologic, haematologic or metabolic disorders including diabetes</b>, and household contacts and caregivers of people at higher risk. For <b>adults 65 or older</b> ACIP recommends preferentially a high-dose, recombinant or adjuvanted vaccine (HD-IIV3, RIV3 or aIIV3). Reviews found effects against laboratory-confirmed influenza, pneumonia and death in community-dwelling elderly (Wikipedia, one source).</p>'],
+  inf: ['India: infant PCV (UIP)', '<h3>India: PCV in the Universal Immunization Programme (MoHFW 2017)</h3><p>MoHFW\'s national operational guidelines: <b>3 doses, 2 primary and 1 booster, at 6 weeks, 14 weeks and 9 months</b> of age as part of routine immunisation. The Government of India decided to include PCV in the UIP in May 2017 (Wikipedia). The MoHFW document calls S. pneumoniae the most common cause of bacterial pneumonia in children. Adults in India: a 2024 review (Indian J Med Res) reports that about one fifth of adult Indian patients with CAP had S. pneumoniae infection, and that in a study of 72,250 adults aged 45 or older uptake of each of the influenza, pneumococcal, typhoid and hepatitis B vaccines was under 2%. The adult indications above are from ACIP and CDC (US guidance); searches of MoHFW, NCDC, ICMR and open journals found no Indian national adult pneumococcal schedule, so none is shown.</p>'],
+};
+const BASED = '<b>Based on:</b> ATS/IDSA <i>Diagnosis and treatment of adults with community-acquired pneumonia</i> 2019; BTS CAP guideline 2009; BTS <i>Guideline for oxygen use in adults</i> 2017; ICMR <i>Treatment Guidelines for Antimicrobial Use in Common Syndromes</i> 2019; IDSA/ATS HAP/VAP guideline 2016; CDC Isolation Precautions guideline (Appendix A, web version); a 2008 emergency-department review of pneumonia (PSI classes); the Saudi Thoracic Society CAP guideline (2025; PSI urea in mmol/L); ACIP: PCV21 recommendations (MMWR 2024), influenza vaccine recommendations 2024–25 (MMWR), CDC pneumococcal vaccine recommendations (25 February 2026); MoHFW National Operational Guidelines for PCV Introduction (2017); Wikipedia (current wikitext checked for OpenStax/Lumen/Boundless citations).';
+const MODELS = '<b>Models used:</b> the bars, layers, scale and timeline are schematic. The calculators apply the cut-offs of the sources named and are learning aids, not prescribing or triage tools; doses are in the guidelines.';
+
+/* ===================== CODE ===================== */
+const {$, T} = Med;
+$('lede').innerHTML = LEDE; $('based').innerHTML = BASED; $('models').innerHTML = MODELS; $('adm-body').innerHTML = '<div class="cols">' + ADM + '</div>'; $('iso-note').innerHTML = ISO_NOTE; $('o2-vent').innerHTML = O2_VENT; $('abx-intro').innerHTML = ABX_INTRO; $('abx-more').innerHTML = ABX_MORE;
+
+/* ---- severity UI ---- */
+function bar(max, bands, val, label) {
+  const x = Med.scale(0, max, 30, 530); let s = '';
+  bands.forEach(([a, b, name]) => { s += `<rect x="${x(a)}" y="30" width="${x(b) - x(a)}" height="16" class="${val >= a && val < b ? 'band' : 'tl'}"/>` + T((x(a) + x(b)) / 2, 62, name, 's', 'middle'); });
+  s += `<circle cx="${x(Math.max(0, Math.min(val, max)))}" cy="38" r="7" class="mk"/>` + T(30, 16, label, 'b', 'start');
+  return s;
+}
+function drawSev() {
+  const k = SV.k; let s = '', out = '';
+  if (k === 'curb' || k === 'crb') {
+    const items = k === 'crb' ? CURB.filter(c => c[0] !== 'u') : CURB, n = items.filter(c => SV.on.has(c[0])).length;
+    const mx = items.length;
+    s = bar(mx + 1, items.length === 5 ? [[0, 2, '0–1'], [2, 3, '2'], [3, 6, '3–5']] : [[0, 1, '0'], [1, 3, '1–2'], [3, 5, '3–4']], n, (k === 'crb' ? 'CRB-65 ' : 'CURB-65 ') + n);
+    if (k === 'curb') out = `<span class="big">${n}</span><p>30-day mortality ${CURB_RISK[n]} (Wikipedia). ${n <= 1 ? 'BTS/Wikipedia: low risk; treat as outpatient, with clinical judgement.' : n === 2 ? 'BTS 2009 and Wikipedia: moderate risk; consider a short hospital stay or hospital-supervised outpatient treatment.' : 'BTS 2009: high risk of death, manage as high severity' + (n >= 4 ? '; assess for critical care' : '') + '; Wikipedia: hospitalise, consider ICU.'}</p>`;
+    else out = `<span class="big">${n}</span><p>${n === 0 ? 'BTS 2009: low risk; does not normally need hospitalisation for clinical reasons.' : n <= 2 ? 'BTS 2009: increased risk, particularly at 2; consider hospital referral and assessment.' : 'BTS 2009: high risk of death; urgent hospital admission.'}</p>`;
+  } else if (k === 'psi') {
+    const r = psiCalc();
+    s = bar(180, [[0, 71, 'II (≤70)'], [71, 91, 'III'], [91, 131, 'IV'], [131, 181, 'V']], r.score === null ? -1 : r.score, r.score === null ? 'Class I' : 'PSI ' + r.score);
+    out = `<span class="big">Class ${r.cls}</span><p>${r.score === null ? 'Step 1: age 50 or under and none of the step-1 findings: Risk Class I.' : 'Step 2 total ' + r.score + ' points.'} ${/^(I|II)$/.test(r.cls) ? 'Can be sent home on oral antibiotics (Wikipedia).' : r.cls === 'III' ? 'Home with oral antibiotics, or a short hospital stay with monitoring (Wikipedia).' : /^(IV|V)$/.test(r.cls) ? 'Should be hospitalised (Wikipedia).' : ''}</p>`;
+  } else {
+    const r = atsCalc();
+    s = bar(11, [[0, 3, 'minor 0–2'], [3, 12, 'minor 3 or more']], r.mn, 'minor criteria ' + r.mn + ', major ' + r.mj);
+    out = `<span class="big">${r.severe ? 'Severe CAP' : 'Not severe by these criteria'}</span><p>One major or three or more minor criteria define severe CAP (ATS/IDSA 2007, in ATS/IDSA 2019). ${r.severe ? 'ICMR 2019: this triage separates ICU from ward.' : ''}</p>`;
+  }
+  $('sev-svg').innerHTML = s; $('sev-out').innerHTML = out; $('sev-note').innerHTML = SEV_NOTE[k];
+}
+function buildItems() {
+  const k = SV.k, box = $('sev-items'); box.innerHTML = ''; const sl = $('sev-sl'); sl.innerHTML = ''; $('sev-pre').innerHTML = '';
+  const items = k === 'curb' ? CURB : k === 'crb' ? CURB.filter(c => c[0] !== 'u') : k === 'psi' ? PSI_ITEMS.map(x => [x[0], x[1] + ' (+' + x[2] + ')']) : ATS.map(a => [a[0], a[1] + (a[2] === 'maj' ? ' (MAJOR)' : '')]);
+  for (const [key, label] of items) {
+    const b = document.createElement('button'); b.className = 'chip'; b.type = 'button'; b.textContent = label; b.dataset.k = key; b.setAttribute('aria-pressed', String(SV.on.has(key)));
+    b.onclick = () => { SV.on.has(key) ? SV.on.delete(key) : SV.on.add(key); b.setAttribute('aria-pressed', String(SV.on.has(key))); drawSev(); };
+    box.append(b);
+  }
+  if (k === 'psi') {
+    SV.sl = Med.slider('sev-sl', {id: 'age', label: 'Age', min: 18, max: 100, step: 1, value: SV.age, fmt: v => v + ' y'}, v => { SV.age = v; drawSev(); });
+    SV.sl.init();
+    const sx = document.createElement('div'); sx.className = 'chips'; sx.id = 'sev-sex'; sl.append(sx);
+    Med.toggles('sev-sex', [['m', 'Male'], ['f', 'Female']], v => { SV.sex = v; drawSev(); }, SV.sex);
+  }
+  const pre = k === 'crb' ? SEV_PRE.curb.map(p => [p[0], p[1] === 'Score 5' ? 'Score 4 (all four)' : p[1], p[2].filter(x => x !== 'u')]) : SEV_PRE[k] ;
+  const preKey = k === 'crb' ? 'curb' : k;
+  Med.toggles('sev-pre', (k === 'crb' ? pre : SEV_PRE[preKey]).map(p => [p[0], p[1]]), id => {
+    const p = (k === 'crb' ? pre : SEV_PRE[preKey]).find(x => x[0] === id)[2];
+    SV.on = new Set(Array.isArray(p) ? p : p.on);
+    if (!Array.isArray(p)) { SV.sex = p.sex; SV.age = p.age; buildItems(); const first = $('sev-pre').querySelector('button'); [...$('sev-pre').children].forEach(c => c.setAttribute('aria-pressed', String(c.dataset.k === id))); drawSev(); const cur = [...$('sev-pre').children].find(c => c.dataset.k === id); if (cur) cur.focus(); return; }
+    box.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', String(SV.on.has(b.dataset.k)))); drawSev();
+  }, null);
+}
+Med.toggles('sev-tg', SEV_TAGS, k => { SV.k = k; SV.on = new Set(); buildItems(); drawSev(); }, 'curb');
+buildItems(); drawSev();
+
+/* ---- isolation ---- */
+const IS = {k: 'tb'};
+function drawIso() {
+  const on = new Set(ISO[IS.k][1]); let s = '';
+  LAYERS.forEach((l, i) => {
+    const x = 14 + i * 136, o = on.has(l);
+    s += `<rect x="${x}" y="24" width="124" height="56" rx="8" class="${o ? 'pbon' : 'pb'}"/>` + T(x + 62, 56, l, o ? 'b' : '', 'middle') + T(x + 62, 98, o ? 'needed' : 'not needed', 's', 'middle');
+  });
+  s += T(14, 14, ISO[IS.k][0] + ': precautions needed', 'b', 'start') + T(546, 116, 'schematic', 's', 'end');
+  $('iso-svg').innerHTML = s; $('iso-find').innerHTML = ISO[IS.k][2];
+}
+Med.toggles('iso-tg', Object.entries(ISO).map(([k, v]) => [k, v[0]]), k => { IS.k = k; drawIso(); }, 'tb'); drawIso();
+
+/* ---- oxygen ---- */
+function drawO2() {
+  const risk = O2R.risk === 'yes', lo = risk ? 88 : 94, hi = risk ? 92 : 98, v = O2R.sat;
+  const x = Med.scale(70, 100, 30, 490); let s = `<rect x="${x(lo)}" y="30" width="${x(hi) - x(lo)}" height="14" class="band"/><path class="axis" d="M30 37 L490 37"/>`;
+  [70, 80, 85, 88, 90, 94, 98, 100].forEach(t => { s += T(x(t), 64, String(t), 's', 'middle'); });
+  s += `<circle cx="${x(v)}" cy="37" r="7" class="${v < lo || v > hi ? 'ptx' : 'pt'}"/>` + T(30, 16, 'SpO2 ' + v + '% against the target ' + lo + '–' + hi + '%', 'b', 'start') + T(510, 84, 'schematic', 's', 'end');
+  $('o2-svg').innerHTML = s;
+  const st = v < lo ? 'below the target range' : v > hi ? 'above the target range' : 'within the target range';
+  $('o2-out').innerHTML = `<span class="big">Target ${lo}–${hi}%</span><p>SpO2 ${v}% is <b>${st}</b>. ` + (risk ? 'BTS 2017: 88–92% (or a patient-specific range) for those at risk of hypercapnic respiratory failure (for example COPD, cystic fibrosis, chest wall deformity, neuromuscular disease, fixed airflow obstruction with bronchiectasis; grade A for COPD, grade D for the others), pending blood gas results.' : 'BTS 2017: 94–98% for most acutely ill patients, and in pneumonia not at risk of hypercapnic failure (grade D). BTS 2009: maintain PaO2 above 8 kPa and SpO2 94–98% in patients not at risk of hypercapnia.') + (!risk && v < 85 ? ' <b>Saturation below 85%: start with a reservoir mask at 15 L/min</b> (BTS 2017), initial target 94–98%.' : '') + '</p>';
+}
+Med.toggles('o2-risk', [['no', 'No risk of hypercapnic failure'], ['yes', 'At risk of hypercapnic failure']], k => { O2R.risk = k; drawO2(); }, 'no');
+const O2S = Med.slider('o2-sl', {id: 'o2', label: 'Oxygen saturation (SpO2)', min: 70, max: 100, step: 1, value: 92, fmt: v => v + ' %'}, v => { O2R.sat = v; drawO2(); }); O2S.init(); drawO2();
+
+/* ---- antibiotics ---- */
+const AB = {k: 'o1'};
+function drawAbx() {
+  $('abx-cards').innerHTML = ABX[AB.k][1].map((t, i) => `<div class="ans"><h3>${GL_NAMES[i]}</h3>${t}</div>`).join('');
+}
+Med.toggles('abx-tg', Object.entries(ABX).map(([k, v]) => [k, v[0]]), k => { AB.k = k; drawAbx(); }, 'o1'); drawAbx();
+
+/* ---- vaccines ---- */
+const VS = {k: 'ad50'};
+function drawVac() {
+  let s = '';
+  if (VS.k === 'inf') {
+    const x = Med.scale(0, 40, 40, 520);
+    s += `<rect x="40" y="40" width="480" height="12" rx="6" class="tl"/>`;
+    [[6, 'PCV-1', '6 weeks'], [14, 'PCV-2', '14 weeks'], [39, 'PCV-B', '9 months']].forEach(([w, n, a]) => { s += `<circle cx="${x(w)}" cy="46" r="8" class="dose"/>` + T(x(w), 28, n, 'b', 'middle') + T(x(w), 76, a, 's', 'middle'); });
+    s += T(40, 100, 'schematic, not to scale: 6 and 14 weeks are primary doses, 9 months is the booster (MoHFW 2017)', 's', 'start');
+  } else s = T(280, 60, 'Choose "India: infant PCV (UIP)" to see the schedule', 's', 'middle');
+  $('vac-svg').innerHTML = s; $('vac-find').innerHTML = VAC[VS.k][1];
+}
+Med.toggles('vac-tg', Object.entries(VAC).map(([k, v]) => [k, v[0]]), k => { VS.k = k; drawVac(); }, 'ad50'); drawVac();
+Med.swipeHints();
+</script>
+</body>
+</html>
