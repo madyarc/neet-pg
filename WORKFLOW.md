@@ -8,6 +8,14 @@ Last updated: 2026-11-23
 
 ## Now
 
+- PRIORITY CHANGE (user, 2026-12-07): **General Medicine first.** This replaces the breadth-first round order below
+  until the user changes it. Finish C02 (fresh Opus review, because the first review's full list was lost; then fixes,
+  then commit and push), then build Medicine modules one after another: G03 hypertension (§8), then the remaining
+  SYLLABUS topics in order: §3 pneumonia, §4 fever, §5 liver, §6 HIV, §7 rheumatology, §9 anaemia, §10 AKI/CKD,
+  §12 thyroid, then §13–§29. Also finish the partly covered ones from G01–G02 where an open source exists. The other
+  subjects' stopped work (P03 build, FM02 build, M01 fixes, F01 whole-module review) waits. Models per task: see that
+  section.
+
 - RESUMED 2026-11-26 02:34 after the terminal tab closed at 02:29 (no crash, no OOM, no core dump; Konsole was flooding
   notifications). New tab had no cap: set 9G/10G again. S01, O01, An01 builders resumed (S01/O01 had ~200 downloads each,
   no pages; An01 nothing). Server from the old session still serving :8765.
@@ -94,8 +102,9 @@ Last updated: 2026-11-23
   quote its text, which does not cite OpenStax). Text citations of OpenStax/Boundless/Lumen still exclude. Ask user. G02 [x] build (413 quotes; ADA 2026, 2024 crises consensus vs 2009, KDIGO 2022/2024) [x] review (CRIT_NOTE garbled; 2024 pH 7.25 severity;
   picker cost/TZD conflicts; metformin eGFR 45; adult-only doses; UACR 300; hypo 70 alert) [x] fixes (454 quotes) [x] committed 2026-11-26.
   At G02 commit: include biochemistry/carbohydrates/minor-pathways-glucose.html line 245 (planned → Medicine 02). C02 [x] build (360 quotes; 6 Wikipedia stats articles excluded for OpenStax/CNX/Boundless) [x] review (curved r≠0; copied
-  sources (Pune 2013 copies Bangalore 2009; Ali&Bhaskar~Nahm); ogive median; duplicate id; small text fixes) [ ] fixes (STOPPED: monthly spend limit, 2026-11-26;
-  resume the C02 builder via SendMessage once the limit resets — its work so far is saved, uncommitted).
+  sources (Pune 2013 copies Bangalore 2009; Ali&Bhaskar~Nahm); ogive median; duplicate id; small text fixes) [x] review again 2026-12-07 on Opus (first list lost; 16: curved r=0.34, Pune/Bangalore and Ali&Bhaskar/Nahm
+  copies, ogive ≈97 vs 95, class width, duplicate ids incl. CM.DEFS, SE in population mode) [x] fixes on Sonnet (364 quotes) [x] docs
+  [x] committed 2026-12-07. buildenv python3 link had been repointed to 3.15 (11:08): set back to /usr/bin/python3.14.
   P03 [ ] build (STOPPED at spend limit mid-research; resume builder via SendMessage).
   FM02 [ ] build (probably stopped at spend limit; resume via SendMessage; forensic-medicine/injuries/, FM5.1–5.6; BNS 2023 official text).
   R01 [x] build (346 quotes) [x] review (PC-PNDT consent/Form G wrong for ultrasound, Form F indications,
@@ -261,7 +270,8 @@ Progress: anatomy 316 covered, 19 partial, 78 not started; ophthalmology 6 cover
    `sources-local/facts/check_quotes.py` with 0 bad quotes. Check every `wp_` file's title matches its request.
 3. Model: config script, `bones build` (through `tools/capped`), post step, check the pack size.
 4. Page: build it; test desktop, phone and dark theme with ffshot (through `tools/capped`); look at the screenshots.
-5. Independent reviewer agent (give it the page and the fact sheet, not my conclusions); fix everything it finds.
+5. Independent reviewer agent on Opus (give it the page and the fact sheet, not my conclusions); fix everything it
+   finds (Sonnet; Opus re-checks safety items). Models for every step: see "Models per task".
 6. Docs: SYLLABUS.md ticks with italic notes, DATA-SOURCES.md, README.md row, root index.html counts, CLAUDE.md if
    a new pattern appeared.
 7. Integrity checks (git hash-object vs index, control-character scan, `git fsck`), commit, push, live test.
@@ -287,6 +297,24 @@ builds at the same time.
   browser waited for the first to quit; both reported llvmpipe. Re-create the file if the venv is rebuilt.
 - Don't print big files into the context: read with offsets, grep, or summaries. Large downloads stay on disk.
 - Clean up after each module: delete my own screenshots and temporary files in the scratchpad.
+
+## Models per task (user, 2026-12-07)
+
+Opus is not the default. Give each agent the cheapest model that can do its job, and set the model on every agent
+(Agent tool `model`, or the workflow's per-agent option). Opus is kept for checking facts and for judgement calls.
+
+- **Haiku: mechanical work with a script or a clear pass/fail.** Downloading sources into `sources-local/`, running
+  `check_quotes.py`, `feedback_links.py`, `search_index.py`, the integrity checks (hash-object, control characters,
+  `git fsck`), taking ffshot screenshots and reporting layout faults (overflow, clipped labels, unreadable contrast),
+  SYLLABUS ticks and DATA-SOURCES rows copied from a finished fact sheet. Haiku never decides whether a fact is true.
+- **Sonnet: building.** Writing the fact sheet (finding two sources and quoting them), building the page (HTML, SVG,
+  JS, 3D config), applying the fixes on a reviewer's list, docs, and orchestrating routine steps.
+- **Opus: accuracy and judgement.** The independent review of every module (facts against their quotes, drawings
+  against the sources, safety items such as doses, schedules and consent rules); re-checking any fix marked
+  safety; settling disagreements between sources; anything the Sonnet builder flags as uncertain.
+- Never let one model check its own work: a Sonnet-built module gets an Opus review.
+- If a cheaper model fails a task twice (wrong output, lost context), move that task up one model and note it in the log.
+- `check_quotes.py` only proves a quote is in its source, not that it supports the claim. That second check is Opus's.
 
 ## Testing
 
