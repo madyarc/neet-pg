@@ -180,3 +180,58 @@ on the page. No doses unless an open guideline states them.
   Washington ABG primer, PMC8409273, BHIVA 2020, PMC12552285, PMC13707430. Drawings and layout: phone SVG text size,
   fibrin legend and X-ray schematic, results grid on phones, nested paragraph. Not changed: at FiO2 1.0 the Washington
   primer takes R as 1 while the A-a calculator keeps PaCO2/0.8; the site-wide --mark and --clin colours.
+
+## 05 Fever and febrile syndromes — `infectious/fever-mechanisms-causes.html`, `infectious/acute-febrile-illness-sepsis.html`, `infectious/fever-unknown-origin.html`
+
+- Fact sheet `sources-local/facts/fill-g05.md` (457 quotes, script-checked against `sources-local/modern/fill-g05/`,
+  downloads 2026-12-07; the last block = review fixes). Skill items (GM4.10, 4.11, 4.15, 4.17, 4.20) skipped; GM4.19 is
+  principles only.
+- 05a mechanisms and causes: Wikipedia (Fever, Hyperthermia, Prostaglandin E2, Antipyretic, heat stroke, exhaustion and
+  cramps, B symptoms, lymphoma and others; current wikitext); StatPearls Physiology: Fever abstract; PMC10056708 (fever
+  and brain regulation, 2023); PMC13656914 (tumour-associated fever, 2026); PMC11149120 (AAST fever consensus, 2024);
+  PMC13805054 (neutropenic infection, 2026); PMC5628453 (Mørch 2017, seven hospitals, table rows read from the JATS XML);
+  NCVBDC National Strategic Plan for Malaria Elimination 2023-27; NVBDCP JE/AES guidelines 2014; PIB/MoHFW dengue
+  statement 2024; ICMR 2019 (chapter 2); Wilderness Medical Society (WMS) heat illness guideline 2019; NCDC/NPCCHH
+  *Emergency Cooling for Severe Heat Related Illnesses* (March 2024); PMC13722842 (heat illness in India, 2026);
+  scrub typhus and leptospirosis seasons from Indian J Med Res 2016 (PMC5433283), a 2025 review (PMC12349805), PMC7340608
+  (2020), PMC10794692 (2024), PLoS NTD 2010 (PMC2797087), Sci Rep 2023 and NICD/WHO 2006.
+- 05b acute fever and sepsis: ICMR 2019 (chapter 2 flowchart and Table 2.1, chapter 3 and Table 3.1, Table 11.2, all read
+  from `pdftotext -layout`); Sepsis-3 (JAMA 2016, PMC4968574, SOFA table from the table rows); Surviving Sepsis Campaign
+  2021 (PMC8486643, grades from the recommendation tables); StatPearls Septic Shock and Bacterial Sepsis abstracts;
+  Wikipedia (Sepsis, SOFA score); IDSA 2010 febrile-neutropenia guideline (abstract only) with its definitions and drugs
+  restated in Keck 2022 (PMC9703488) and Nucci 2021 (PMC7938921); AGIHO 2024 (PMC11836497).
+- 05c fever of unknown origin: CID 2026 review (PMC13341253, Tables 1-2 read from XML); Delphi consensus OFID 2024
+  (PMC11222709); PMC5104815 (2016 review, Table 1); PMC12632049 (2025 series); PMC13700336 (South Asia 2026); AGIHO
+  2024; Wright and Auwaerter OFID 2020 (PMC7237822) and AFP 2003 for Durack-Street classes; AFP 2022 and Br J Hosp Med
+  2007 for test indications; StatPearls FUO and procalcitonin abstracts; BHIVA 2020 (HIV testing); ICMR 2019; Wikipedia
+  (FUO, ESR, CRP, ANA, RF, ANCA, smear, marrow, Widal, PET and others).
+- Independence: all StatPearls abstracts = one source; Wikipedia counts as one source for all its articles; ICMR 2019,
+  NPCCHH and NCVBDC are Indian government documents counted separately; the CID 2026 review cites the Delphi panel, so
+  the two are not independent where the review repeats it; Keck 2022 and Nucci 2021 only restate IDSA 2010, so they are
+  one source for IDSA content.
+- Excluded: Wikipedia "Thermoregulation" (cites Boundless and OpenStax; none of its quotes used). All downloads and
+  wikitext grepped for openstax, cnx, lumen, boundless: no hit.
+- One-source items are attributed on the pages: IDSA low-risk oral regimen (ciprofloxacin plus amoxicillin-clavulanate,
+  Wikipedia only); LP/CSF and malaria-film indications in FUO (Br J Hosp Med 2007); JE seasonality (start and peak only,
+  NVBDCP 2014); elderly blunting of fever (AAST 2024 and Wikipedia); travel and fever (ICMR 2019 and one 2026 review).
+- Disagreements shown: heat-stroke cooling end point (WMS 2019 no lower than 39 °C vs NPCCHH 2024 38-39 °C); heat-stroke
+  mortality by source (NPCCHH 40-64 %, WMS about 10 % and 33 % with hypotension, Wikipedia 21-65 %); naproxen test (2026
+  tumour-fever review vs 2026 CID review, which says it lacks diagnostic value); Durack-Street fever threshold 38.0 vs
+  38.3 °C; scrub typhus season north vs south India; duration printed as 3 weeks in both FUO tables.
+- Not reachable: full text of IDSA 2010 (Oxford and IDSA pages captcha-blocked; abstract and 2022/2021 restatements used);
+  NCDC National Action Plan on Heat-Related Illnesses 2021 and NCDC CD alerts (404; NPCCHH 2024 used); StatPearls full text
+  (captcha; abstracts used). Still without an open FUO-specific source: indications for FNAC, pleural fluid analysis and
+  QBC (named on the page, no indication given); no official month range for scrub typhus or leptospirosis was found, so
+  the pages show Indian studies, attributed.
+- Licences: PMC7237822 (OFID 2020) is CC BY-NC-ND, so it is paraphrased on the page and quoted only in the sheet;
+  PMC9703488 and PMC7938921 are CC BY-NC and PMC5433283 CC BY-NC-SA (short quotes, attributed); AFP 2003, AFP 2022 and
+  BJHM 2007 are free to read without a CC licence (brief quotes, attributed).
+- Independent review 2026-12-07 (21 findings), fixed. Changed facts: heat-stroke cooling end points (WMS vs NPCCHH) and
+  a "do not delay cooling for a reading below 40 °C" line (WMS 1B); naproxen test shown as disputed; ICMR Table 11.2
+  third line includes caspofungin; ICMR Table 3.1 sepsis regimens complete (imipenem-cilastatin and alternatives);
+  JE strip now start and peak only, dengue peak October; vasopressin "instead of escalating norepinephrine" (SSC, weak);
+  rickettsial row names O. tsutsugamushi, R. conorii and R. typhi; antipyretic outcome for a drug reaction not shown.
+  Gaps filled: scrub typhus and leptospirosis seasons; Durack-Street nosocomial, neutropenic and HIV classes; FUO test
+  indications (sputum, stool, malaria films, CT head and lumbar puncture, biopsy); IDSA 2010 fever and neutropenia
+  definitions and drug classes. Drawings: heat-stroke labels and markers, de Kleijn row (sums to 101 % as printed)
+  scaled with a legend, duplicate SVG ids, accent colour use.

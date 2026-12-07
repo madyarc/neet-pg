@@ -1,0 +1,375 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<script>try{if(localStorage.getItem("neetpg-theme")==="dark")document.documentElement.dataset.theme="dark"}catch(e){}</script>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Acute Febrile Illness, Sepsis, SOFA and qSOFA, and Empiric Treatment Principles</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="../assets/med.css">
+<style>
+/* tokens from med.css with their site meanings: --accent (UI selection), --clin (a warning: red flag, shock), --ink / --muted / --line neutral. No new tokens. */
+svg.sch .row{fill:var(--bg);stroke:var(--line)}
+svg.sch .due{fill:var(--muted);fill-opacity:.55}
+svg.sch .due.hot{fill:var(--clin);fill-opacity:.85}
+svg.sch .cur{stroke:var(--accent);stroke-width:2.2}
+svg.sch .tl{fill:var(--bg);stroke:var(--line)}
+svg.sch .day{fill:var(--bg);stroke:var(--line)}
+svg.sch .day.on{fill:var(--accent);fill-opacity:.85;stroke:var(--accent)}
+.cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px}
+@media (max-width:640px){.cols{grid-template-columns:minmax(0,1fr)}}
+.sofa{display:grid;grid-template-columns:minmax(0,1fr);gap:10px}
+.sofa .q{border-top:1px solid var(--line);padding-top:8px}
+.ans.warn{border-color:var(--clin)}
+.sums{display:flex;flex-wrap:wrap;gap:6px 16px;align-items:baseline}
+</style>
+</head>
+<body>
+<div class="wrap">
+<nav class="back"><a href="../index.html">← General Medicine</a> <span class="muted">· Module 05: Fever and febrile syndromes · <a href="fever-mechanisms-causes.html">Mechanisms and causes</a> · <span aria-current="page">Acute fever and sepsis</span> · <a href="fever-unknown-origin.html">Fever of unknown origin</a></span></nav>
+
+<header class="stack">
+  <h1>Acute Febrile Illness, Sepsis, SOFA and qSOFA, and Empiric Treatment Principles</h1>
+  <p class="lede" id="lede"></p>
+  <nav class="jump" aria-label="On this page"><span class="muted">On this page:</span> <a href="#h-afi">Approach</a> <a href="#h-red">Red flags</a> <a href="#h-sep">Sepsis definitions</a> <a href="#h-sofa">SOFA and qSOFA</a> <a href="#h-ssc">Hour-1 care</a> <a href="#h-emp">Empiric treatment</a></nav>
+</header>
+
+<section class="block panel" aria-labelledby="h-afi">
+  <h2 id="h-afi">Approach to acute undifferentiated fever in an adult: ICMR 2019 (GM4.6)</h2>
+  <div class="prose" id="afi-intro"></div>
+  <h3>When to test: the day-wise plan</h3>
+  <div class="sliders" id="afi-sl"></div>
+  <div class="schbox"><svg class="fig sch" id="afi-svg" viewBox="0 0 520 110" role="img" aria-label="Timeline of days 1 to 14 of fever with the ICMR day-wise plan stages and the chosen day"></svg></div>
+  <div class="ans prose" id="afi-out" aria-live="polite"></div>
+  <h3>What to look for</h3>
+  <div class="scroll"><table id="afi-clue"></table></div>
+</section>
+
+<section class="block panel" aria-labelledby="h-red">
+  <h2 id="h-red">Red flags: severity and localisation (ICMR 2019 protocol)</h2>
+  <p class="muted">Tick what the patient has.</p>
+  <div class="chips" id="rf-sev" aria-label="Severity features"></div>
+  <div class="chips" id="rf-loc" aria-label="Localising features"></div>
+  <div class="ans prose" id="rf-out" aria-live="polite"></div>
+</section>
+
+<section class="block panel" aria-labelledby="h-sep">
+  <h2 id="h-sep">Sepsis: definitions, mechanism and manifestations (GM4.7)</h2>
+  <div class="prose" id="sep-intro"></div>
+  <div class="step" id="pa-step"></div>
+  <div class="prose find" id="pa-find" aria-live="polite"></div>
+</section>
+
+<section class="block panel" aria-labelledby="h-sofa">
+  <h2 id="h-sofa">SOFA and qSOFA calculators, and septic shock (GM4.7)</h2>
+  <p class="muted">SOFA bands are the Sepsis-3 (JAMA 2016) table. Choose one band per organ system, or load a preset. The organ-dysfunction rule is a rise of 2 or more from the baseline; the baseline is assumed to be 0 unless known organ dysfunction pre-dated the infection.</p>
+  <div class="chips" id="sf-pre" aria-label="Presets"></div>
+  <div class="sofa" id="sf-form"></div>
+  <div class="sliders" id="sf-base"></div>
+  <div class="ans prose" id="sf-out" aria-live="polite"></div>
+  <div class="schbox"><svg class="fig sch fit" id="sf-svg" viewBox="0 0 340 150" role="img" aria-label="Bar chart of the SOFA score for each organ system"></svg></div>
+  <h3>qSOFA (bedside, outside the ICU)</h3>
+  <div class="chips" id="qs-tg" aria-label="qSOFA criteria"></div>
+  <div class="ans prose" id="qs-out" aria-live="polite"></div>
+  <h3>Sepsis or septic shock?</h3>
+  <div class="q"><div class="qt">Suspected infection with organ dysfunction (SOFA rise of 2 or more)?</div><div class="chips" id="sh-1" aria-label="Sepsis"></div></div>
+  <div class="q"><div class="qt">Vasopressor needed to keep MAP at 65 mm Hg or more, after adequate fluid resuscitation?</div><div class="chips" id="sh-2" aria-label="Vasopressor"></div></div>
+  <div class="q"><div class="qt">Serum lactate, after adequate fluid resuscitation</div><div class="chips" id="sh-3" aria-label="Lactate"></div></div>
+  <div class="ans prose" id="sh-out" aria-live="polite"></div>
+  <div class="scroll"><table id="sf-table"></table></div>
+</section>
+
+<section class="block panel" aria-labelledby="h-ssc">
+  <h2 id="h-ssc">The first hours: Surviving Sepsis Campaign 2021 and the ICMR 2019 hour-1 bundle (GM4.7)</h2>
+  <div class="prose" id="ssc-intro"></div>
+  <div class="chips" id="ssc-ctx" aria-label="Clinical context"></div>
+  <div class="sliders" id="ssc-sl"></div>
+  <div class="schbox"><svg class="fig sch" id="ssc-svg" viewBox="0 0 520 270" role="img" aria-label="Timeline from recognition to 6 hours with the deadlines of the Surviving Sepsis Campaign 2021 recommendations"></svg></div>
+  <div class="ans prose" id="ssc-out" aria-live="polite"></div>
+  <h3>Fluid volume: 30 mL/kg</h3>
+  <div class="sliders" id="fl-sl"></div>
+  <div class="ans prose" id="fl-out" aria-live="polite"></div>
+  <h3>More recommendations</h3>
+  <div class="chips" id="ssc-tg" aria-label="Recommendation topic"></div>
+  <div class="prose find" id="ssc-find" aria-live="polite"></div>
+</section>
+
+<section class="block panel" aria-labelledby="h-emp">
+  <h2 id="h-emp">Empiric treatment pending a diagnosis: principles (GM4.19)</h2>
+  <div class="prose" id="emp-intro"></div>
+  <h3>Principles</h3>
+  <div class="chips" id="emp-tg" aria-label="Principle"></div>
+  <div class="prose find" id="emp-find" aria-live="polite"></div>
+  <h3>ICMR 2019 syndrome table (read from the PDF layout)</h3>
+  <div class="scroll"><table id="emp-table"></table></div>
+  <h3>Fever with neutropenia</h3>
+  <div class="prose" id="fn-body"></div>
+</section>
+
+<footer>
+  <p id="based"></p>
+  <p id="models"></p>
+</footer>
+<!-- feedback -->
+<p class="feedback" style="margin:18px 0 0;padding:12px 14px;border:1px solid var(--line,#ccd);border-radius:10px;font-size:14px;line-height:1.5;color:var(--muted,#556)">Spotted a mistake, or something unclear? <a href="https://github.com/madyarc/neet-pg/issues/new?template=feedback.yml&amp;title=%5BAcute%20Febrile%20Illness%2C%20Sepsis%2C%20SOFA%20and%20qSOFA%2C%20and%20Empiric%20Treatment%20Principles%5D%20&amp;page=https%3A%2F%2Fmadyarc.github.io%2Fneet-pg%2Fmedicine%2Finfectious%2Facute-febrile-illness-sepsis.html" target="_blank" rel="noopener"><b>Report it</b></a>: a short form on GitHub, with this page already filled in. No GitHub account? Sign up in a few seconds with your Google account. Signing in keeps out spam, and every report is checked against our sources, so your fix helps everyone. Reports are public: please don't include personal details.</p>
+<!-- /feedback -->
+</div>
+
+<script src="../assets/med.js"></script>
+<script>
+"use strict";
+/* ===================== DATA (two sources unless attributed: sources-local/facts/fill-g05.md, Part B) ===================== */
+const LEDE = 'The ICMR 2019 approach to a fever of under two weeks, the red flags, sepsis as defined by Sepsis-3, SOFA and qSOFA calculators, the Surviving Sepsis Campaign 2021 recommendations for the first hours, and the principles of empiric treatment before a diagnosis. Causes are on the <a href="fever-mechanisms-causes.html">first page</a>; prolonged fever is on the <a href="fever-unknown-origin.html">third</a>.';
+
+const AFI_INTRO = `<p><b>Case definition (ICMR 2019):</b> a previously healthy, non-immunosuppressed adult (19–64 years) with acute fever above 38.3 °C for more than 2 days and up to 14 days, no localising symptoms, normal vital signs apart from fever and no organ-specific signs, who has had no antimalarial or antibiotic for this illness. A complete and thorough physical examination is mandatory, with a search for hidden foci: throat, sinuses, renal or hepatic tenderness, murmurs, chest, lymph nodes and spleen; fundus if headache or bleeding tendency; skin for eschar, petechiae or purpura. <b>Suspect malaria in all acute undifferentiated fever</b>; despite historical claims, fever patterns are not especially helpful in establishing a specific diagnosis.</p>`;
+/* day-wise plan from the ICMR flowchart */
+const PLAN = {
+  a: ['A: day 1 or 2', 'Defer investigation and antimicrobials.'],
+  b: ['B: day 3 or 4', 'Total leukocyte count with differential, malaria parasite slide and rapid diagnostic kits; may test for dengue if suspicion is high.'],
+  gap: ['Day 5', 'Not named in the flowchart: B is "day 3 or 4" and C is "more than 5 days".'],
+  c: ['C: more than 5 days', 'As for B, plus paired blood cultures. May test for dengue, chikungunya, scrub typhus and leptospirosis if suspicion is high.'],
+  d: ['D: more than 7 days', 'As for C, plus chest X-ray and ultrasound of the abdomen.']
+};
+function planFor(d) { return d <= 2 ? 'a' : d <= 4 ? 'b' : d === 5 ? 'gap' : d <= 7 ? 'c' : 'd'; }
+const AFI_NOTE = 'Related ICMR statements: within 96 hours of onset antigen-based serological tests are likely to be positive, whereas antibody tests are generally positive after at least 5–7 days; at least two sets of blood cultures are drawn before empiric antibiotics; reassess within 48 hours.';
+const AFI_CLUE = [
+  ['Eschar, regional lymphadenopathy, maculopapular rash', 'Scrub typhus or murine typhus'],
+  ['Conjunctival suffusion, muscle tenderness, jaundice; flood or sewage exposure', 'Leptospirosis'],
+  ['Continuous fever, gastrointestinal symptoms, splenomegaly', 'Typhoid'],
+  ['Fever with polyarthralgia or polyarthritis', 'Chikungunya'],
+  ['Maculopapular rash or polyarthralgia; two or more haemorrhagic symptoms', 'Dengue; consider haemorrhagic fever'],
+  ['Rash without drug exposure', 'Mononucleosis syndrome (EBV, CMV, HIV) or exanthematous viral illness'],
+  ['Fever that subsides with the onset of jaundice', 'Hepatitis A or E'],
+  ['Prolonged fever with weight loss', 'Tuberculosis']
+];
+
+/* ---- red flags ---- */
+const SEV = [['alt', 'Altered sensorium'], ['hyp', 'SBP below 90 mm Hg'], ['rr', 'Respiratory rate above 24/min']];
+const LOC = [['resp', 'Cough, dyspnoea', 'respiratory diseases'], ['cns', 'Headache, seizures, stiff neck', 'CNS diseases'], ['uri', 'Dysuria, haematuria', 'urinary diseases'], ['gi', 'Abdominal pain, diarrhoea, vomiting', 'GI diseases'], ['skin', 'Abscess, furuncles, cellulitis', 'skin and soft tissue infection'], ['rash', 'Fever with rash', 'exanthematous fever']];
+
+/* ---- sepsis ---- */
+const SEP_INTRO = `<p><b>Sepsis</b> is life-threatening organ dysfunction caused by a dysregulated host response to infection (Sepsis-3, JAMA 2016; ICMR 2019; StatPearls). Organ dysfunction is represented by an <b>acute rise in the SOFA score of 2 points or more</b>, with the baseline assumed to be 0 unless there was known organ dysfunction before the infection (Sepsis-3). <b>Septic shock</b> is a subset of sepsis with particularly profound circulatory, cellular and metabolic abnormalities and a greater risk of death; clinically it is a <b>vasopressor requirement to maintain a mean arterial pressure of 65 mm Hg or more and a serum lactate above 2 mmol/L despite adequate fluid resuscitation</b> (Sepsis-3; ICMR 2019 adds "in absence of hypovolaemia"; StatPearls). Indian data quoted by ICMR 2019: severe sepsis or septic shock in 28% of adult ICU patients with a mortality of 18%. Infection-induced organ dysfunction may be occult, and any unexplained acute organ dysfunction should raise the possibility of infection (ICMR 2019).</p>`;
+const PA = [
+  ['1 Recognition', `<h3>The pathogen is recognised</h3><p>An invading pathogen is recognised by its pathogen-associated molecular patterns (PAMPs), such as lipopolysaccharide and flagellin of gram-negative bacteria, by pattern recognition receptors of the innate immune system (Wikipedia). Gram-negative sepsis is thought to be largely due to the host response to the lipid A of endotoxin; gram-positive sepsis may follow the response to lipoteichoic acid, and exotoxins that act as superantigens may also cause it (Wikipedia). StatPearls: monocytes, macrophages and neutrophils recognise microbial components through pattern recognition receptors.</p>`],
+  ['2 Dysregulated response', `<h3>Inflammation, then immune suppression</h3><p>The early phase, with excessive inflammation (sometimes a cytokine storm), may be followed by a prolonged period of decreased immune function; either phase may prove fatal (Wikipedia). Immune cells also recognise damage-associated molecular patterns from damaged tissue, and leukocytes are recruited all over the body rather than to the site of infection (Wikipedia). Platelets, endothelial injury and dysregulated coagulation amplify inflammation and thrombosis (Wikipedia).</p>`],
+  ['3 Organ dysfunction', `<h3>Multiple organ dysfunction</h3><p>Wikipedia: increased permeability of lung vessels causes leakage into the alveoli, oedema and ARDS; impaired oxygen use in the liver impairs bile salt transport and causes jaundice; inadequate oxygenation in the kidney injures tubular epithelial cells. These are the systems scored by SOFA below: respiration, coagulation, liver, cardiovascular, central nervous system and renal.</p>`],
+  ['4 Septic shock', `<h3>Circulatory failure</h3><p>Septic shock is the subset in which circulatory, cellular and metabolic abnormalities are severe enough to increase mortality substantially; StatPearls gives mortality from septic shock in Europe, North America and Australia as approximately 35% to 40%, substantially higher than sepsis without shock. Sepsis-3 operationalises it as vasopressor need plus lactate above 2 mmol/L despite fluids.</p>`]
+];
+
+/* ---- SOFA bands (Sepsis-3 Table 1; Wikipedia table agrees except the dopamine 5 boundary) ---- */
+const SOFA = [
+  ['resp', 'Respiration: PaO2/FiO2, mm Hg', [['400 or more', 0], ['below 400', 1], ['below 300', 2], ['below 200', 3], ['below 100', 4]]],
+  ['coag', 'Coagulation: platelets, ×10³/µL', [['150 or more', 0], ['below 150', 1], ['below 100', 2], ['below 50', 3], ['below 20', 4]]],
+  ['liv', 'Liver: bilirubin, mg/dL', [['below 1.2', 0], ['1.2–1.9', 1], ['2.0–5.9', 2], ['6.0–11.9', 3], ['above 12.0', 4]]],
+  ['cv', 'Cardiovascular', [['MAP 70 mm Hg or more', 0], ['MAP below 70', 1], ['Dopamine below 5 or dobutamine (any dose)', 2], ['Dopamine 5.1–15, or epinephrine ≤0.1, or norepinephrine ≤0.1', 3], ['Dopamine above 15, or epinephrine >0.1, or norepinephrine >0.1', 4]]],
+  ['cns', 'Central nervous system: Glasgow Coma Scale', [['15', 0], ['13–14', 1], ['10–12', 2], ['6–9', 3], ['below 6', 4]]],
+  ['ren', 'Renal: creatinine, mg/dL', [['below 1.2', 0], ['1.2–1.9', 1], ['2.0–3.4', 2], ['3.5–4.9 (or urine below 500 mL/day)', 3], ['above 5.0 (or urine below 200 mL/day)', 4]]]
+];
+/* resp: the 3 and 4 bands need respiratory support: below 200 without support scores like "below 300" (2) */
+const PRESETS = {
+  nor: ['All normal', {resp: 0, coag: 0, liv: 0, cv: 0, cns: 0, ren: 0}],
+  mod: ['Ward patient, several mild changes', {resp: 2, coag: 1, liv: 1, cv: 1, cns: 1, ren: 1}],
+  sh: ['Shock on a vasopressor, ventilated', {resp: 3, coag: 2, liv: 2, cv: 4, cns: 2, ren: 3}]
+};
+const SF = {v: {resp: 0, coag: 0, liv: 0, cv: 0, cns: 0, ren: 0}, sup: false, base: 0};
+function sofaScore(k) {
+  const i = SF.v[k];
+  if (k === 'resp' && i >= 3 && !SF.sup) return 2;          /* "<200 / <100 with respiratory support": without support the row "<300" (2) applies */
+  return i;
+}
+const SOFA_NOTE = 'Gaps in the printed table are not interpreted here: bands are chosen, not typed. Respiration: the table scores 3 for a ratio below 200 and 4 for below 100 only "with respiratory support"; without support a ratio below 200 still scores 2 (below 300). Wikipedia puts a dopamine dose of exactly 5 µg/kg/min in score 2; Sepsis-3 prints "below 5" and "5.1–15". Catecholamine doses are µg/kg/min for at least 1 hour.';
+const SOFA_ROWS = [
+  ['Respiration PaO2/FiO2', '400 or more', 'below 400', 'below 300', 'below 200 with support', 'below 100 with support'],
+  ['Platelets ×10³/µL', '150 or more', 'below 150', 'below 100', 'below 50', 'below 20'],
+  ['Bilirubin mg/dL', 'below 1.2', '1.2–1.9', '2.0–5.9', '6.0–11.9', 'above 12.0'],
+  ['Cardiovascular', 'MAP 70 or more', 'MAP below 70', 'dopamine below 5 or dobutamine', 'dopamine 5.1–15 or epinephrine / norepinephrine ≤0.1', 'dopamine above 15 or epinephrine / norepinephrine >0.1'],
+  ['Glasgow Coma Scale', '15', '13–14', '10–12', '6–9', 'below 6'],
+  ['Creatinine mg/dL', 'below 1.2', '1.2–1.9', '2.0–3.4', '3.5–4.9 (urine below 500 mL/d)', 'above 5.0 (urine below 200 mL/d)']
+];
+
+/* ---- qSOFA ---- */
+const QS = [['rr', 'Respiratory rate 22/min or more'], ['am', 'Altered mentation (any GCS below 15)'], ['sb', 'Systolic blood pressure 100 mm Hg or less']];
+const QSS = {rr: false, am: false, sb: false};
+
+/* ---- SSC 2021 timeline ---- */
+const SSC_SOON = 'Both contexts: treatment and resuscitation begin immediately, since sepsis and septic shock are medical emergencies (SSC 2021, best-practice statement).';
+const SSC_ROWS = [
+  ['Lactate', 'measure at once (weak); re-measure if above 2 mmol/L (ICMR bundle)', 0, 0],
+  ['Blood cultures', 'before antimicrobials (ICMR bundle)', 0, 0],
+  ['Antimicrobials', '', 0, 0],     /* filled by context */
+  ['Fluids', 'at least 30 mL/kg crystalloid within the first 3 h for hypoperfusion or shock (weak)', 0, 3],
+  ['Vasopressor', 'norepinephrine first line, MAP target 65 mm Hg', 0, 0],
+  ['ICU admission', 'within 6 h if ICU care is needed (weak)', 0, 6]
+];
+const SS = {ctx: 'shock', h: 0};
+const SSC_MORE = {
+  fl: ['Fluids', `<h3>Fluids</h3><p>SSC 2021: crystalloids are the first-line fluid (strong); balanced crystalloids are suggested over normal saline (weak); albumin may be added for those who received large volumes of crystalloid (weak); <b>starches are not recommended</b> (strong). Dynamic measures are suggested to guide fluid resuscitation (weak), and fluid should be given only if there are signs of hypoperfusion. ICMR 2019 repeats that hydroxyethyl starches are not recommended and that a central venous pressure target alone is not recommended.</p>`],
+  vp: ['Vasopressors', `<h3>Vasopressors</h3><p>SSC 2021: for septic shock on vasopressors the initial MAP target is <b>65 mm Hg</b> (strong); <b>norepinephrine is the first-line agent</b> (strong); if the MAP is inadequate on norepinephrine, adding vasopressin is suggested instead of escalating the norepinephrine dose (weak); vasopressors may be started peripherally rather than waiting for central access (weak). ICMR 2019: IV hydrocortisone can be used if hypotension persists after adequate fluid and vasopressor use.</p>`],
+  am: ['Antimicrobials', `<h3>Timing of antimicrobials</h3><p>SSC 2021: for possible septic shock or a high likelihood of sepsis, give antimicrobials <b>immediately, ideally within 1 h of recognition</b> (strong). For possible sepsis without shock, assess rapidly whether the cause is infectious; a time-limited course of rapid investigation is suggested, with antimicrobials <b>within 3 h</b> from when sepsis was first recognised if concern for infection persists (weak); if infection is unlikely and there is no shock, deferring antimicrobials with close monitoring is suggested (weak). Procalcitonin is not suggested for deciding when to start (weak). Daily assessment for de-escalation is suggested (weak). ICMR 2019: if cultures cannot be obtained promptly (45 minutes), give the antimicrobials.</p>`],
+  sc: ['Source control and monitoring', `<h3>Source control, capillary refill, ICU</h3><p>SSC 2021: rapidly identify or exclude an anatomical infection needing emergent source control and implement it as soon as practical (best-practice statement); suggest capillary refill time as an adjunct to guide resuscitation in septic shock (weak); suggest ICU admission within 6 h when ICU is needed (weak). <b>SSC 2021 recommends against qSOFA compared with SIRS, NEWS or MEWS as a single screening tool</b> (strong).</p>`]
+};
+
+/* ---- empiric principles ---- */
+const EMP_INTRO = `<p>Empiric treatment is treatment started before the cause is known. ICMR 2019 limits empiric antibiotics to conditions where early treatment has been shown to help: febrile neutropenia, severe sepsis and septic shock, community-acquired pneumonia, ventilator-associated pneumonia, necrotising fasciitis (and acute bacterial meningitis). Cultures (two sets of blood cultures and other appropriate samples) go first, and the plan is reassessed within 48 hours and de-escalated to the narrowest, least toxic, least expensive antibiotic when results allow. Doses are not given here: they are in the named guideline.</p>`;
+const EMP = {
+  none: ['Most fevers need no antibiotic', `<h3>No antibiotics for most</h3><p>ICMR 2019: no antibiotics are required for the majority of patients with acute febrile illness without an obvious clinical diagnosis. Start antibiotics for a presumed bacterial infection promptly when they are needed, but adjust, switch or stop when results do not support continuing, and reassess within 48 hours.</p>`],
+  sup: ['Supportive care', `<h3>Supportive</h3><p>ICMR 2019: acetaminophen round the clock with tepid sponging for fever above 103 °F, and replacement of fluid and electrolytes as required (dose in the guideline). Corticosteroids are not recommended in acute undifferentiated fever. Platelet transfusion is not recommended in general for fever with thrombocytopenia; it is to be considered when platelets fall below 10,000/cu mm or with clinical bleeding in dengue haemorrhagic fever.</p>`],
+  dox: ['Doxycycline option', `<h3>Doxycycline</h3><p>ICMR 2019: empirical doxycycline for undifferentiated fever with negative rapid tests for malaria and dengue is an option for the clinician. For rickettsial infections the table below gives doxycycline as preferred, for leptospirosis penicillin G or doxycycline.</p>`],
+  sep: ['Sepsis and shock', `<h3>Sepsis or septic shock, source unclear</h3><p>ICMR 2019 Table 3.1: preferred imipenem-cilastatin ± amikacin ± vancomycin/teicoplanin ± doxycycline ± colistin or polymyxin B (echinocandin if Candida risk factors); alternative meropenem or cefoperazone-sulbactam ± amikacin ± vancomycin or teicoplanin; rule out common tropical infections; add cover for MRSA or carbapenem-resistant gram-negatives or antifungals when risk factors exist. <b>A septic-shock patient must receive empiric combination therapy with at least two antibiotics of different classes.</b> Avoid piperacillin-tazobactam in septic shock until bacteraemia with cephalosporin-resistant organisms is excluded (MERINO trial, as cited). Consider de-escalation daily; 7 to 10 days is adequate for most cases, longer if slow response, undrainable foci, <i>S. aureus</i> bacteraemia, some fungal and viral infections, or immune deficiency; procalcitonin can support shortening. ICMR also lists what decides the choice: site, local resistance, severity, age and comorbidity, immune status, and antimicrobials in the previous 3 months.</p>`]
+};
+const EMP_TAB = [
+  ['Typhoid fever', 'Oral cotrimoxazole or azithromycin; parenteral ceftriaxone', 'Cefixime, or chloramphenicol, or ciprofloxacin', 'Change on susceptibility; duration 10–14 days'],
+  ['Rickettsial infections (O. tsutsugamushi, R. conorii, R. typhi)', 'Doxycycline', 'Azithromycin or chloramphenicol', 'Duration 7 days'],
+  ['Leptospirosis', 'Penicillin G or doxycycline', 'Ceftriaxone', 'Duration 7 days'],
+  ['Sepsis, focus unclear', 'Imipenem-cilastatin ± amikacin ± vancomycin/teicoplanin ± doxycycline ± colistin or polymyxin B (echinocandin if Candida risk factors)', 'Meropenem or cefoperazone-sulbactam ± amikacin ± vancomycin or teicoplanin', 'Combination of two classes in septic shock']
+];
+const FN_BODY = `<p><b>Why it matters:</b> febrile neutropenia is an oncologic emergency (Wikipedia). IDSA 2010 (abstract): all patients who present with fever and neutropenia should be treated swiftly and broadly with antibiotics against both gram-positive and gram-negative pathogens, and risk stratification (high or low risk) is the recommended starting point; the panel was from the United States and Canada, so some recommendations may not apply where antibiotics and pathogens differ. <b>IDSA 2010 definitions</b> (as restated in 2022 and 2021 reviews): fever is a single oral temperature of 38.3 °C or more, or above 38.0 °C sustained over 1 hour; neutropenia is 500 neutrophils/µL or fewer, or a count expected to fall to 500 or fewer within 48 hours. High-risk patients: monotherapy with an anti-pseudomonal β-lactam (cefepime, a carbapenem such as meropenem or imipenem-cilastatin, or piperacillin-tazobactam); vancomycin is not routine, only for suspected catheter-related, skin or soft-tissue infection, pneumonia or haemodynamic instability; low-risk patients: oral ciprofloxacin plus amoxicillin-clavulanate (IDSA 2010; Wikipedia).</p>
+<p><b>AGIHO 2024</b> (German guideline for fever of unknown origin during neutropenia in cancer patients): the prompt start of empirical anti-infective treatment at the onset is essential; appropriate first-line drugs for febrile neutropenia in general are <b>piperacillin/tazobactam, imipenem, meropenem and cefepime</b>; antibacterial prophylaxis stops when first-line treatment starts; local epidemiology guides the choice including <i>Pseudomonas</i>; a coagulase-negative staphylococcus in one blood culture is considered contamination; empirical antibiotics can be stopped after 3–5 days of defervescence and clinical recovery irrespective of the neutrophil count (AI); a change of regimen is considered for fever persisting or recurring beyond 96 h, especially with clinical deterioration. The guideline says qSOFA should not be used as a screening tool in this setting.</p>
+<p><b>ICMR 2019, Table 11.2 (bone marrow transplant setting), febrile neutropenia or sepsis:</b> empirical piperacillin-tazobactam plus amikacin; second line meropenem with or without teicoplanin or vancomycin; third line or septic shock: meropenem plus colistin or polymyxin B, with or without teicoplanin or vancomycin, plus caspofungin, with or without fosfomycin or tigecycline (fosfomycin only where colistin-resistant organisms are suspected). Continue broad-spectrum antibiotics until the patient is afebrile for at least 2 days and the neutrophil count is above 500 cells/mm³ on at least one occasion; teicoplanin or vancomycin may be stopped if blood cultures are negative at 3 days. Note the difference: AGIHO 2024 allows stopping after 3–5 days of defervescence irrespective of the neutrophil count, ICMR 2019 ties stopping to a neutrophil count above 500 (the two are shown as stated; they are different guidelines and settings).</p>`;
+
+const BASED = '<b>Based on:</b> ICMR <i>Treatment Guidelines for Antimicrobial Use in Common Syndromes</i> 2019 (chapters 2, 3, 11); Singer et al., <i>Third International Consensus Definitions for Sepsis and Septic Shock (Sepsis-3)</i>, JAMA 2016; <i>Surviving Sepsis Campaign: international guidelines for management of sepsis and septic shock 2021</i>, Intensive Care Med 2021; IDSA <i>Clinical practice guideline for the use of antimicrobial agents in neutropenic patients with cancer: 2010 update</i> (abstract); AGIHO 2024 update on fever of unknown origin in neutropenic patients; StatPearls (septic shock, bacterial sepsis); Wikipedia (sepsis, SOFA score, febrile neutropenia).';
+const MODELS = '<b>Models used:</b> the timeline and bar drawings are schematic. The calculators implement the printed bands; they are teaching tools, not clinical decision tools.';
+
+/* ===================== CODE ===================== */
+const {$, T} = Med;
+$('lede').innerHTML = LEDE; $('based').innerHTML = BASED; $('models').innerHTML = MODELS;
+$('afi-intro').innerHTML = AFI_INTRO; $('sep-intro').innerHTML = SEP_INTRO; $('emp-intro').innerHTML = EMP_INTRO; $('fn-body').innerHTML = FN_BODY;
+$('ssc-intro').innerHTML = '<p>SSC 2021 grades each recommendation (strong or weak). Its antimicrobial timing depends on whether shock is present. ICMR 2019 prints the older hour-1 bundle: <b>measure lactate (re-measure if above 2 mmol/L); blood cultures before antibiotics; broad-spectrum antibiotics; rapid IV 30 mL/kg crystalloid for hypotension or lactate of 4 mmol/L or more; vasopressors if hypotensive during or after fluids, to keep MAP at 65 mm Hg or more</b>. "Time zero" is the time of triage in the emergency department or the earliest time all the sepsis features were present (ICMR 2019). The slider only moves the marker; nothing else changes.</p>';
+Med.table('afi-clue', ['Finding', 'Think of (ICMR 2019)'], AFI_CLUE);
+Med.table('emp-table', ['Syndrome', 'Preferred', 'Alternative', 'Comment'], EMP_TAB);
+Med.table('sf-table', ['SOFA system', '0', '1', '2', '3', '4'], SOFA_ROWS);
+
+/* ---- AFI day slider ---- */
+const AFS = {d: 1};
+function drawAfi() {
+  let s = '';
+  for (let d = 1; d <= 14; d++) {
+    const x = 10 + (d - 1) * 36, k = planFor(d);
+    s += `<rect x="${x}" y="30" width="34" height="30" rx="4" class="day${d === AFS.d ? ' on' : ''}"/>` + T(x + 17, 50, String(d), d === AFS.d ? 'b' : '', 'middle');
+  }
+  s += T(10, 18, 'Day of fever (ICMR flowchart stages A–D)', 'h', 'start');
+  s += T(10, 80, 'A: 1–2', 's', 'start') + T(82, 80, 'B: 3–4', 's', 'start') + T(154, 80, 'day 5 not named', 's', 'start') + T(262, 80, 'C: more than 5', 's', 'start') + T(370, 80, 'D: more than 7', 's', 'start');
+  s += T(10, 100, 'C and D add to B: the tests accumulate.', 's', 'start');
+  $('afi-svg').innerHTML = s;
+  const k = planFor(AFS.d);
+  $('afi-out').innerHTML = `<span class="big">${PLAN[k][0]}</span><p>${PLAN[k][1]}</p><p class="muted">${AFI_NOTE}</p>`;
+}
+Med.slider('afi-sl', {id: 'day', label: 'Day of fever', min: 1, max: 14, step: 1, value: 1, fmt: v => 'day ' + v}, v => { AFS.d = v; drawAfi(); }).init();
+drawAfi();
+
+/* ---- red flags ---- */
+const RF = {sev: new Set(), loc: new Set()};
+function drawRf() {
+  const sev = [...RF.sev], loc = [...RF.loc];
+  let out = '';
+  if (sev.length) out += `<span class="big">Severity feature present</span><p>ICMR 2019: clinical features suggesting severity (altered sensorium, hypotension with SBP below 90 mm Hg, tachypnoea with RR above 24/min): rule out SIRS or sepsis; hospitalise and follow the sepsis algorithm.</p>`;
+  if (loc.length) out += `<p><b>Localising features:</b> ` + loc.map(k => { const r = LOC.find(x => x[0] === k); return r[1] + ': ' + r[2]; }).join('; ') + `. A localised infection is no longer an undifferentiated fever; use the site-specific guidance.</p>`;
+  if (!out) out = '<span class="muted">No severity or localising feature ticked: follow the day-wise plan above.</span>';
+  $('rf-out').innerHTML = out; $('rf-out').classList.toggle('warn', sev.length > 0);
+}
+function multi(id, items, set, redraw) {
+  const box = $(id); box.innerHTML = ''; box.classList.add('chips');
+  for (const [k, l] of items) {
+    const b = document.createElement('button'); b.className = 'chip'; b.type = 'button'; b.textContent = l; b.setAttribute('aria-pressed', 'false');
+    b.onclick = () => { if (set.has(k)) set.delete(k); else set.add(k); b.setAttribute('aria-pressed', String(set.has(k))); redraw(); };
+    box.append(b);
+  }
+}
+multi('rf-sev', SEV.map(x => [x[0], x[1]]), RF.sev, drawRf); multi('rf-loc', LOC.map(x => [x[0], x[1]]), RF.loc, drawRf); drawRf();
+
+/* ---- pathophysiology ---- */
+const PAS = {s: 0};
+Med.stepper('pa-step', PA.map(x => x[0]), () => { $('pa-find').innerHTML = PA[PAS.s][1]; }, PAS);
+
+/* ---- SOFA ---- */
+function buildSofa() {
+  const f = $('sf-form'); f.innerHTML = '';
+  for (const [k, name, bands] of SOFA) {
+    const d = document.createElement('div'); d.className = 'q'; d.innerHTML = `<div class="qt">${name}</div><div class="chips" id="sf-${k}" aria-label="${name}"></div>`; f.append(d);
+    Med.toggles('sf-' + k, bands.map(([l, sc], i) => [String(i), l + ' = ' + (k === 'resp' && sc >= 3 ? sc + ' with support, 2 without' : sc)]), v => { SF.v[k] = +v; drawSofa(); }, String(SF.v[k]));
+    f.lastChild.dataset.k = k;
+  }
+  const d = document.createElement('div'); d.className = 'q'; d.innerHTML = '<div class="qt">Respiratory support (ventilator or CPAP, needed for the scores of 3 and 4)</div><div class="chips" id="sf-sup" aria-label="Respiratory support"></div>'; f.append(d);
+  Med.toggles('sf-sup', [['no', 'No respiratory support'], ['yes', 'On respiratory support']], v => { SF.sup = v === 'yes'; drawSofa(); }, SF.sup ? 'yes' : 'no');
+}
+function setChips(k) { const b = document.querySelectorAll('#sf-' + k + ' button'); b.forEach((x, i) => x.setAttribute('aria-pressed', String(i === SF.v[k]))); }
+function drawSofa() {
+  let tot = 0; const sc = {};
+  for (const [k] of SOFA) { sc[k] = sofaScore(k); tot += sc[k]; }
+  const d = tot - SF.base;
+  let s = '';
+  SOFA.forEach(([k, name], i) => {
+    const y = 12 + i * 22, w = sc[k] * 50;
+    s += T(96, y + 12, name.split(':')[0].split(' ')[0] === 'Central' ? 'CNS' : name.split(':')[0], 's', 'end') + `<rect x="104" y="${y}" width="${Math.max(2, w)}" height="14" class="due${sc[k] >= 3 ? ' hot' : ''}"/>` + T(110 + Math.max(2, w), y + 12, String(sc[k]), 'm', 'start');
+  });
+  $('sf-svg').innerHTML = s;
+  const sepsis = d >= 2;
+  $('sf-out').innerHTML = `<div class="sums"><span class="big">SOFA ${tot}</span><span class="readout">baseline ${SF.base}, change ${d >= 0 ? '+' : ''}${d}</span></div><p>${sepsis ? 'A rise of 2 or more from baseline meets the Sepsis-3 organ-dysfunction criterion; with suspected infection this is sepsis.' : 'A rise below 2 from baseline does not meet the Sepsis-3 organ-dysfunction criterion.'} A SOFA score of 2 or more was associated with an in-hospital mortality of about 10% in a general hospital population (Sepsis-3). Neither SOFA nor qSOFA is a stand-alone definition of sepsis.</p><p class="muted">${SOFA_NOTE}</p>`;
+  $('sf-out').classList.toggle('warn', sepsis);
+}
+function applyPreset(p) { Object.assign(SF.v, PRESETS[p][1]); SF.sup = SF.v.resp >= 3; for (const [k] of SOFA) setChips(k); document.querySelectorAll('#sf-sup button').forEach((b, i) => b.setAttribute('aria-pressed', String((i === 1) === SF.sup))); drawSofa(); }
+buildSofa();
+Med.toggles('sf-pre', Object.entries(PRESETS).map(([k, v]) => [k, v[0]]), applyPreset, 'nor');
+const slB = Med.slider('sf-base', {id: 'base', label: 'Baseline SOFA before the infection (assumed 0 unless known)', min: 0, max: 8, step: 1, value: 0, fmt: v => String(v)}, v => { SF.base = v; drawSofa(); }); slB.init();
+drawSofa();
+
+/* ---- qSOFA ---- */
+function drawQs() {
+  const n = Object.values(QSS).filter(Boolean).length;
+  $('qs-out').innerHTML = `<span class="big">qSOFA ${n} of 3</span><p>${n >= 2 ? 'Two or more criteria: simple bedside criteria that identify adults with suspected infection who are likely to have poor outcomes (Sepsis-3); the model was built on any 2 of the 3 variables. This calls for prompt evaluation for organ dysfunction.' : 'Fewer than two criteria. Sepsis-3: failure to meet 2 or more qSOFA or SOFA criteria should not lead to a deferral of investigation or treatment of infection.'} SSC 2021 recommends against using qSOFA instead of SIRS, NEWS or MEWS as a single screening tool; ICMR 2019 presents it as a bedside risk stratification tool outside the ICU.</p>`;
+  $('qs-out').classList.toggle('warn', n >= 2);
+}
+multi('qs-tg', QS, {has: k => QSS[k], add: k => { QSS[k] = true; }, delete: k => { QSS[k] = false; }}, drawQs); drawQs();
+
+/* ---- septic shock classifier ---- */
+const SHS = {inf: null, vp: null, lac: null};
+function drawSh() {
+  let out = '<span class="muted">Answer the three questions.</span>', warn = false;
+  if (SHS.inf === 'no') out = '<span class="big">Not sepsis by Sepsis-3</span><p>Sepsis needs suspected infection plus a SOFA rise of 2 or more.</p>';
+  else if (SHS.inf === 'yes') {
+    if (SHS.vp === null || SHS.lac === null) out = '<span class="big">Sepsis</span><p>Answer the other two questions to look for septic shock.</p>';
+    else if (SHS.vp === 'yes' && SHS.lac === 'hi') { warn = true; out = '<span class="big">Septic shock</span><p>Sepsis-3: a vasopressor requirement to maintain MAP at 65 mm Hg or more <b>and</b> a serum lactate above 2 mmol/L despite adequate fluid resuscitation (ICMR 2019: in absence of hypovolaemia).</p>'; }
+    else out = '<span class="big">Sepsis, not septic shock by this definition</span><p>Septic shock needs both the vasopressor requirement and a lactate above 2 mmol/L after adequate fluids. This patient has ' + (SHS.vp === 'yes' ? 'the vasopressor requirement but a lactate of 2 or below' : SHS.lac === 'hi' ? 'a lactate above 2 but no vasopressor requirement' : 'neither') + '. Keep reassessing.</p>';
+  }
+  $('sh-out').innerHTML = out; $('sh-out').classList.toggle('warn', warn);
+}
+Med.toggles('sh-1', [['yes', 'Yes'], ['no', 'No']], k => { SHS.inf = k; drawSh(); }, null);
+Med.toggles('sh-2', [['yes', 'Vasopressor needed'], ['no', 'Not needed']], k => { SHS.vp = k; drawSh(); }, null);
+Med.toggles('sh-3', [['hi', 'Above 2 mmol/L'], ['lo', '2 mmol/L or below']], k => { SHS.lac = k; drawSh(); }, null);
+drawSh();
+
+/* ---- SSC timeline ---- */
+function sscRows() {
+  const r = SSC_ROWS.map(x => x.slice());
+  if (SS.ctx === 'shock') { r[2][1] = 'immediately, ideally within 1 h of recognition (strong)'; r[2][3] = 1; }
+  else { r[2][1] = 'time-limited rapid investigation, then within 3 h of recognition if infection is still a concern (weak)'; r[2][3] = 3; }
+  return r;
+}
+function drawSsc() {
+  const rows = sscRows(), x = Med.scale(0, 6, 150, 440);
+  let s = '';
+  for (let h = 0; h <= 6; h++) s += `<path class="grid" d="M${x(h)} 24 L${x(h)} 232"/>` + T(x(h), 250, h + ' h', 's', 'middle');
+  rows.forEach(([n, , , due], i) => {
+    const y = 30 + i * 33;
+    s += T(144, y + 15, n, '', 'end') + `<rect x="${x(0)}" y="${y}" width="${Math.max(4, x(due) - x(0))}" height="20" rx="4" class="due${due > 0 && SS.h > due ? ' hot' : ''}"/>` + T(x(due) + 6, y + 15, due === 0 ? 'at once' : 'by ' + due + ' h', 's', 'start');
+  });
+  s += `<path class="cur" d="M${x(SS.h)} 22 L${x(SS.h)} 232"/>` + T(Math.max(x(SS.h), 160), 16, SS.h + ' h', 'b', 'middle');
+  $('ssc-svg').innerHTML = s;
+  const late = rows.filter(r => SS.h > r[3] && r[3] > 0).map(r => r[0]);
+  $('ssc-out').innerHTML = '<ul>' + rows.map(r => `<li><b>${r[0]}:</b> ${r[1] || ''}</li>`).join('') + '</ul>' + (late.length ? `<p class="muted">Deadlines already passed at ${SS.h} h (red bars): ${late.join(', ')}.</p>` : '') + `<p class="muted">${SSC_SOON}</p>`;
+}
+Med.toggles('ssc-ctx', [['shock', 'Possible septic shock or likely sepsis'], ['ns', 'Possible sepsis without shock']], k => { SS.ctx = k; drawSsc(); }, 'shock');
+Med.slider('ssc-sl', {id: 'ssch', label: 'Hours since recognition', min: 0, max: 6, step: 1, value: 0, fmt: v => v + ' h'}, v => { SS.h = v; drawSsc(); }).init();
+drawSsc();
+const slW = Med.slider('fl-sl', {id: 'wt', label: 'Body weight', min: 30, max: 150, step: 5, value: 70, fmt: v => v + ' kg'}, v => drawFl(v)); slW.init();
+function drawFl(w) { $('fl-out').innerHTML = `<span class="big">${30 * w} mL</span><p>30 mL/kg × ${w} kg. SSC 2021 suggests <b>at least 30 mL/kg</b> of IV crystalloid within the first 3 h for sepsis-induced hypoperfusion or septic shock (weak recommendation, low-quality evidence); the ICMR 2019 hour-1 bundle gives rapid IV 30 mL/kg for hypotension or a lactate of 4 mmol/L or more. Fluid is given only if there are signs of hypoperfusion, guided by dynamic measures; this is arithmetic on the printed figure, not an order.</p>`; }
+drawFl(70);
+Med.toggles('ssc-tg', Object.entries(SSC_MORE).map(([k, v]) => [k, v[0]]), k => { $('ssc-find').innerHTML = SSC_MORE[k][1]; }, 'fl'); $('ssc-find').innerHTML = SSC_MORE.fl[1];
+
+/* ---- empiric ---- */
+Med.toggles('emp-tg', Object.entries(EMP).map(([k, v]) => [k, v[0]]), k => { $('emp-find').innerHTML = EMP[k][1]; }, 'none'); $('emp-find').innerHTML = EMP.none[1];
+Med.swipeHints();
+</script>
+</body>
+</html>
