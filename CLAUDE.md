@@ -67,6 +67,10 @@ Anatomy branches follow the NMC regions: `upper-limb/`, `lower-limb/`, `thorax/`
 6. **Guidelines carry a date.** Drug doses, schedules, programme targets and classifications that change: name the
    guideline and its year on the page.
 7. **No extrapolation.** Don't claim more than the source says.
+8. **Nothing left as "unavailable"** (user, 2026-12-07). Before marking a competency partial or a fact "no open
+   source", search further: PMC/Europe PMC open-access papers, StatPearls/NCBI Bookshelf, official bodies' websites
+   (WHO, CDC, NICE, ICMR, MoHFW, NCDC, societies), open university or hospital teaching pages, Wikipedia. Rules 1–7
+   still hold: quote every fact from a saved source; if only one source exists, name it on the page.
 
 ## Design rule: graphics first
 
