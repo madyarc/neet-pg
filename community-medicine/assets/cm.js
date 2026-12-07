@@ -12,8 +12,10 @@
   P.T = (x, y, s, cls = '', a = 'start', extra = '') => `<text x="${(+x).toFixed(1)}" y="${(+y).toFixed(1)}" class="${cls}" text-anchor="${a}"${extra}>${P.mn(s)}</text>`;
   P.lead = (x1, y1, x2, y2) => `<path class="lead" d="M${x1} ${y1} L${x2} ${y2}"/>`;
   /* DEFS: arrow marker #arr; pattern #hatch = diagonal ink hatching (test positive / exposed; no colour) */
-  P.DEFS = '<defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" style="fill:var(--ink)"/></marker>'
-    + '<pattern id="hatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><path d="M0 0 L0 6" style="stroke:var(--ink);stroke-width:1.4;stroke-opacity:.6"/></pattern></defs>';
+  const DEFS_SVG = '<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" style="fill:var(--ink)"/></marker>'
+    + '<pattern id="hatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><path d="M0 0 L0 6" style="stroke:var(--ink);stroke-width:1.4;stroke-opacity:.6"/></pattern></defs></svg>';
+  /* one shared hidden <svg><defs> per page (injected on first use), so the ids are never duplicated; reading CM.DEFS returns '' */
+  Object.defineProperty(P, 'DEFS', {get() { if (!document.getElementById('arr')) document.body.insertAdjacentHTML('afterbegin', DEFS_SVG); return ''; }});
   P.arrowDef = (id, col) => `<marker id="${id}" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" style="fill:${col}"/></marker>`;
   P.table = (id, head, rows) => {
     const t = P.$(id); t.classList.add('t', 'stack');

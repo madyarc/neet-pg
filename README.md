@@ -122,6 +122,7 @@ step. Sister project of [jee-materials](https://github.com/madyarc/jee-materials
 | # | Module | Branch | What it does |
 |---|---|---|---|
 | 01 | [Concepts, Sources of Data and Measures](community-medicine/epidemiology/concepts-measures.html), [Study Designs, Association, Bias and Causation](community-medicine/epidemiology/study-designs.html), [Transmission, Prevention, Outbreaks and Screening](community-medicine/epidemiology/transmission-outbreak-screening.html) | Epidemiology | Indian data sources timeline, incidence–prevalence bathtub, indicator and standardisation calculators, SMR; design picker on a time line, 2×2 calculator, bias, Bradford Hill; prevention levels, CDC outbreak stepper, epidemic curves, herd immunity, screening calculator with prevalence slider |
+| 02 | [Describing Data: Scales, Charts, Averages, Spread and Sampling](community-medicine/biostatistics/data-description.html), [Tests of Significance, Confidence Intervals, Correlation and Sample Size](community-medicine/biostatistics/tests-significance.html) | Biostatistics | PICOT and FINER, scale classifier, chart picker, mean–median–SD calculator, normal curve with z-scores, skew, sampling methods and a sampling-error demo; p-value, type I and II error and power as movable areas, 20 confidence intervals, test chooser, correlation against regression, sample-size calculator |
 
 ### Paediatrics — [`paediatrics/`](paediatrics/index.html)
 

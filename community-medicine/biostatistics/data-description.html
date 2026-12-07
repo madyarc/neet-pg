@@ -1,0 +1,524 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<script>try{if(localStorage.getItem("neetpg-theme")==="dark")document.documentElement.dataset.theme="dark"}catch(e){}</script>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Describing Data: Scales, Charts, Averages, Spread and Sampling</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="../assets/cm.css">
+<style>
+/* tokens from cm.css only: --accent = the selected item (UI) only; data are drawn in ink (filled = selected / counted, outline = not),
+   shaded areas are ink at different opacities. No new colours. */
+svg.sch .bar{fill:var(--ink);fill-opacity:.55;stroke:var(--ink);stroke-width:1}
+svg.sch .bar2{fill:var(--ink);fill-opacity:.25;stroke:var(--ink);stroke-width:1}
+svg.sch .pt{fill:var(--ink)}
+svg.sch .ptl{fill:var(--surface);stroke:var(--ink);stroke-width:1.3}
+svg.sch .band1{fill:var(--ink);fill-opacity:.42}
+svg.sch .band2{fill:var(--ink);fill-opacity:.24}
+svg.sch .band3{fill:var(--ink);fill-opacity:.11}
+svg.sch .curve{stroke:var(--ink);stroke-width:2.2;fill:none}
+svg.sch .vl{stroke:var(--ink);stroke-width:1.4;fill:none}
+svg.sch .truth{stroke:var(--ink);stroke-width:2.6;fill:none}
+svg.sch .vlm{stroke:var(--ink);stroke-width:1.4;stroke-dasharray:2 3;fill:none}
+svg.sch .cl{fill:var(--bg);stroke:var(--line);stroke-width:1.2}
+svg.sch .on{fill:var(--ink);stroke:var(--ink);stroke-width:1.2}
+svg.sch .off{fill:var(--surface);stroke:var(--muted);stroke-width:1.1}
+svg.sch .tick{stroke:var(--ink);stroke-width:2;fill:none}
+svg.sch .no{stroke:var(--muted);stroke-width:1.2;fill:none}
+.ladder td.y{font-weight:600}
+textarea.data{width:100%;font:500 14px var(--f-mono);color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:6px 8px;resize:vertical;min-height:2.6em}
+textarea.data:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.finer{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}
+.finer div{border:1px solid var(--line);border-radius:8px;padding:6px 8px;background:var(--bg);font-size:13px}
+.finer b{font:700 20px var(--f-display);display:block}
+@media (max-width:600px){.finer{grid-template-columns:repeat(3,minmax(0,1fr))}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<nav class="back"><a href="../index.html">← Community Medicine</a> <span class="muted">· Module 02: <span aria-current="page">Describing data</span> · <a href="tests-significance.html">Tests of significance</a></span></nav>
+
+<header class="stack">
+  <h1>Describing Data: Scales, Charts, Averages, Spread and Sampling</h1>
+  <p class="lede" id="lede"></p>
+  <nav class="jump" aria-label="On this page"><span class="muted">On this page:</span> <a href="#h-rq">Research question</a> <a href="#h-scale">Scales of measurement</a> <a href="#h-chart">Which chart?</a> <a href="#h-calc">Average and spread calculator</a> <a href="#h-normal">Normal curve and skew</a> <a href="#h-samp">Sampling</a></nav>
+</header>
+
+<section class="block panel" aria-labelledby="h-rq">
+  <h2 id="h-rq">The research question: PICOT frames it, FINER judges it</h2>
+  <div class="chips" id="rq-tg" aria-label="Example question"></div>
+  <div class="schbox"><svg class="fig sch" id="rq-svg" viewBox="0 0 520 170" role="img" aria-label="The question split into its parts: population, intervention or exposure, comparison, outcome and time"></svg></div>
+  <p class="cap" id="rq-q" aria-live="polite"></p>
+  <div class="finer" id="finer"></div>
+  <p class="muted" id="rq-note"></p>
+</section>
+
+<section class="block panel" aria-labelledby="h-scale">
+  <h2 id="h-scale">Types of data: nominal, ordinal, interval, ratio</h2>
+  <div class="chips" id="sc-tg" aria-label="Example variable"></div>
+  <div class="two">
+    <div class="schbox"><svg class="fig sch" id="sc-svg" viewBox="0 0 520 250" role="img" aria-label="Four scales side by side with the properties each has: named categories, order, equal intervals, a true zero; the chosen example's scale is outlined"></svg></div>
+    <div class="prose find" id="sc-find" aria-live="polite"></div>
+  </div>
+  <div class="scroll"><table id="sc-table"></table></div>
+  <p class="muted" id="sc-note"></p>
+</section>
+
+<section class="block panel" aria-labelledby="h-chart">
+  <h2 id="h-chart">Which chart for which data?</h2>
+  <div class="chips" id="ch-tg" aria-label="Chart"></div>
+  <div class="two">
+    <div class="schbox"><svg class="fig sch" id="ch-svg" viewBox="0 0 520 270" role="img" aria-label="The chosen chart drawn from a small data set"></svg></div>
+    <div class="prose find" id="ch-find" aria-live="polite"></div>
+  </div>
+  <h3>Frequency table behind the histogram, polygon, ogive and box plot</h3>
+  <div class="scroll"><table id="ch-table"></table></div>
+  <p class="muted" id="ch-note"></p>
+</section>
+
+<section class="block panel" aria-labelledby="h-calc">
+  <h2 id="h-calc">Average and spread: type up to 15 numbers</h2>
+  <div class="chips" id="ca-tg" aria-label="Example data set"></div>
+  <label class="muted" for="ca-in">Data (numbers separated by spaces or commas; 2 to 15 values)</label>
+  <textarea class="data" id="ca-in" rows="2" spellcheck="false"></textarea>
+  <div class="chips" id="ca-kind" aria-label="Sample or whole population"></div>
+  <div class="two">
+    <div class="stack">
+      <div class="schbox"><svg class="fig sch" id="ca-svg" viewBox="0 0 520 190" role="img" aria-label="Dot plot of the values with the mean, the median, a bar of one standard deviation either side of the mean and a box from the first to the third quartile"></svg></div>
+      <p class="muted" id="ca-sorted"></p>
+    </div>
+    <div class="res" id="ca-res" aria-live="polite"></div>
+  </div>
+  <p class="cap" id="ca-sdse"></p>
+  <p class="muted" id="ca-note"></p>
+</section>
+
+<section class="block panel" aria-labelledby="h-normal">
+  <h2 id="h-normal">The normal curve: 68–95–99.7, z-scores and skew</h2>
+  <div class="sliders" id="no-sl"></div>
+  <div class="schbox"><svg class="fig sch" id="no-svg" viewBox="0 0 520 270" role="img" aria-label="Normal curve with the areas within one, two and three standard deviations of the mean shaded, and a line at the chosen value with its z-score"></svg></div>
+  <p class="cap" id="no-read" aria-live="polite"></p>
+  <h3>Skewed distributions: where do the mean, median and mode sit?</h3>
+  <div class="chips" id="sk-tg" aria-label="Shape"></div>
+  <div class="two">
+    <div class="schbox"><svg class="fig sch" id="sk-svg" viewBox="0 0 520 210" role="img" aria-label="A distribution curve with the mode at its peak, and the median and mean marked; in a skewed curve the mean is pulled toward the long tail"></svg></div>
+    <div class="prose find" id="sk-find" aria-live="polite"></div>
+  </div>
+</section>
+
+<section class="block panel" aria-labelledby="h-samp">
+  <h2 id="h-samp">Sampling: who gets into the sample?</h2>
+  <div class="chips" id="sa-tg" aria-label="Sampling method"></div>
+  <div class="step"><button class="btn" type="button" id="sa-again">Draw again</button><span class="muted" id="sa-count"></span></div>
+  <div class="two">
+    <div class="schbox"><svg class="fig sch" id="sa-svg" viewBox="0 0 520 300" role="img" aria-label="A made-up population of 100 people in 10 villages; circles and squares are two strata; filled people are in the sample"></svg></div>
+    <div class="prose find" id="sa-find" aria-live="polite"></div>
+  </div>
+  <h3>Sampling error or bias? Draw 20 samples and estimate the share of squares</h3>
+  <div class="sliders" id="se-sl"></div>
+  <div class="schbox"><svg class="fig sch" id="se-svg" viewBox="0 0 520 170" role="img" aria-label="Estimates from 20 random samples scatter around the true value; estimates from 20 convenience samples sit together away from it"></svg></div>
+  <p class="cap" id="se-read" aria-live="polite"></p>
+</section>
+
+<footer>
+  <p id="based"></p>
+  <p id="models"></p>
+</footer>
+<!-- feedback -->
+<p class="feedback" style="margin:18px 0 0;padding:12px 14px;border:1px solid var(--line,#ccd);border-radius:10px;font-size:14px;line-height:1.5;color:var(--muted,#556)">Spotted a mistake, or something unclear? <a href="https://github.com/madyarc/neet-pg/issues/new?template=feedback.yml&amp;title=%5BDescribing%20Data%3A%20Scales%2C%20Charts%2C%20Averages%2C%20Spread%20and%20Sampling%5D%20&amp;page=https%3A%2F%2Fmadyarc.github.io%2Fneet-pg%2Fcommunity-medicine%2Fbiostatistics%2Fdata-description.html" target="_blank" rel="noopener"><b>Report it</b></a>: a short form on GitHub, with this page already filled in. No GitHub account? Sign up in a few seconds with your Google account. Signing in keeps out spam, and every report is checked against our sources, so your fix helps everyone. Reports are public: please don't include personal details.</p>
+<!-- /feedback -->
+</div>
+
+<script src="../assets/cm.js"></script>
+<script>
+"use strict";
+/* ===================== DATA (checked in two sources, or attributed: sources-local/facts/fill-c02.md, Part A) ===================== */
+const LEDE = 'From the question to the numbers: frame a research question with PICOT and test it against FINER, place any variable on Stevens\'s four scales, pick the chart that suits the data, type in your own numbers to get the mean, median, mode, range, quartiles, variance, standard deviation, standard error and coefficient of variation, move a normal curve to see the 68–95–99.7 rule and z-scores, and draw samples from a made-up village population by nine methods.';
+
+/* research question examples (made-up): [chip, letters[[L, name, line1, line2]], question] */
+const RQ = {
+  trial: ['Trial (made-up)', [['P', 'Population', 'adults with', 'type 2 diabetes'], ['I', 'Intervention', '12-week', 'yoga programme'], ['C', 'Comparison', 'usual care', ''], ['O', 'Outcome', 'HbA1c', ''], ['T', 'Time', 'at 12 weeks', '']],
+    'In adults with type 2 diabetes (<b>P</b>), does a 12-week yoga programme (<b>I</b>), compared with usual care (<b>C</b>), lower HbA1c (<b>O</b>) at 12 weeks (<b>T</b>)?'],
+  expo: ['Exposure (made-up)', [['P', 'Population', 'children', 'aged 1–5 years'], ['E', 'Exposure', 'cooking smoke', 'at home'], ['C', 'Comparison', 'no cooking', 'smoke'], ['O', 'Outcome', 'pneumonia', 'episodes'], ['T', 'Time', 'over one year', '']],
+    'In children aged 1–5 years (<b>P</b>), is exposure to cooking smoke at home (<b>E</b>), compared with no such exposure (<b>C</b>), linked to more pneumonia episodes (<b>O</b>) over one year (<b>T</b>)?'],
+};
+const FINER = [['F', 'Feasible'], ['I', 'Interesting'], ['N', 'Novel'], ['E', 'Ethical'], ['R', 'Relevant']];
+const RQ_NOTE = 'PICO names the population, intervention or exposure (PECO), comparison and outcome; adding the time frame gives PICOT (2023, 2025 and 2019 reviews; Wikipedia). FINER asks whether the question is worth answering: feasible, interesting, novel, ethical and relevant (the same reviews; Wikipedia). The two go together: PICOT gives the format, FINER the worth (2019 reviews). Both example questions are made up.';
+
+/* scales: columns and properties */
+const SCALES = ['Nominal', 'Ordinal', 'Interval', 'Ratio'];
+const PROPS = [['Named categories', [1, 1, 1, 1]], ['Order', [0, 1, 1, 1]], ['Equal intervals', [0, 0, 1, 1]], ['True zero', [0, 0, 0, 1]]];
+/* examples: key -> [chip, scale index (−1 = a count, no Stevens level given by our sources), kind, finding] */
+const SC = {
+  blood: ['Blood group', 0, 'Qualitative · nominal', '<h3>Blood group: nominal</h3><p>O, A, B and AB are names with no order — none is higher than another (a 2025 paper; Wikipedia).</p>'],
+  sex: ['Sex', 0, 'Qualitative · nominal · dichotomous', '<h3>Sex: nominal, dichotomous</h3><p>Two unordered categories: a <b>dichotomous (binary)</b> nominal variable (a 2016 review; a 2019 review; a 2025 paper).</p>'],
+  sev: ['Disease severity', 1, 'Qualitative · ordinal', '<h3>Severity (mild → critical): ordinal</h3><p>The categories have an order, but the steps between them are not equal or known (a 2025 paper; a 2019 review; Wikipedia).</p>'],
+  ses: ['Socioeconomic status', 1, 'Qualitative · ordinal', '<h3>Socioeconomic status (low, medium, high): ordinal</h3><p>Ordered categories (a 2018 review; Wikipedia).</p>'],
+  likert: ['Agree–disagree (Likert)', 1, 'Qualitative · ordinal', '<h3>Agreement (strongly agree → strongly disagree): ordinal</h3><p>The Likert scale is the classic ordinal example (Wikipedia; a 2018 review lists agreement ratings).</p>'],
+  asa: ['ASA status', 1, 'Qualitative · ordinal', '<h3>ASA physical status: ordinal</h3><p>Ordered grades with unequal steps (example from a 2016 review).</p>'],
+  temp: ['Temperature °C / °F', 2, 'Quantitative · interval', '<h3>Temperature in °C or °F: interval</h3><p>Equal steps — 70 to 75 °F is the same gap as 80 to 85 °F — but the zero is arbitrary, so ratios between values are not meaningful (a 2016 review; Wikipedia).</p>'],
+  len: ['Height in cm', 3, 'Quantitative · ratio · continuous', '<h3>Length or height in cm: ratio</h3><p>A true zero (0 cm = no length), so ratios work: 6 cm is twice 3 cm (a 2016 review; Wikipedia).</p>'],
+  wt: ['Weight in kg', 3, 'Quantitative · ratio · continuous', '<h3>Weight in kg: ratio</h3><p>An absolute zero lets you say one value is k times another (a 2025 paper; Wikipedia lists mass).</p>'],
+  count: ['Re-intubations (count)', -1, 'Quantitative · discrete', '<h3>Number of re-intubations: discrete</h3><p>Counted, so only whole numbers: <b>discrete</b>. Measured values (glucose, PaO₂, temperature) are <b>continuous</b> (a 2016 review; a 2019 review). Our sources do not assign counts a Stevens level, so none is outlined.</p>'],
+};
+/* allowed summaries (Stevens's rules as given by Wikipedia "Level of measurement") */
+const SC_TABLE = [
+  ['Nominal', 'Mode', '—', 'Mode only; codes are labels, not scores (a 2025 paper)'],
+  ['Ordinal', 'Median (mode)', 'Percentiles', 'The mean is discouraged'],
+  ['Interval', 'Mean, median, mode', 'Range, SD', 'Ratios and the CV are meaningless'],
+  ['Ratio', 'All, incl. geometric mean', 'All, incl. CV', 'Most physical measurements'],
+];
+const SC_NOTE = 'Stevens (1946) proposed the four levels (Wikipedia); a 2016 review uses the same four scales. Nominal and ordinal data are qualitative (categorical) (2018 and 2019 reviews); interval and ratio are quantitative (a 2025 paper). Allowed summaries are Stevens\'s rules as given by Wikipedia; the coefficient of variation needs a ratio scale (Wikipedia).';
+
+/* chart data: MAP of 15 patients (Mishra et al. 2019, Ann Card Anaesth); others made up */
+const MAP = [82, 84, 85, 88, 92, 93, 94, 95, 98, 100, 102, 107, 110, 116, 116];
+const CLASSES = [[80, 90], [90, 100], [100, 110], [110, 120]];          /* "80 to under 90" etc. */
+const BLOOD = [['O', 15], ['B', 12], ['A', 9], ['AB', 4]];                 /* made-up: 40 donors */
+const MONTHS = [['J', 14], ['F', 12], ['M', 11], ['A', 15], ['M', 22], ['J', 38], ['J', 51], ['A', 47], ['S', 30], ['O', 20], ['N', 16], ['D', 13]]; /* made-up monthly cases */
+const HW = [[150, 48], [152, 52], [155, 50], [158, 55], [160, 54], [162, 60], [165, 58], [167, 63], [170, 66], [172, 64], [175, 70], [178, 74]]; /* made-up height cm, weight kg */
+/* charts: key -> [chip, data label, finding] */
+const CH = {
+  bar: ['Bar chart', 'Blood groups of 40 donors (made-up)', '<h3>Bar chart — qualitative (categorical) data</h3><p>Separate bars, one per category, with heights proportional to the count or percentage (Wikipedia; a 2016 review). Bars may be vertical or horizontal (2016 and 2018 reviews); a 2018 review names simple, multiple (adjacent) and component (cumulative) types.</p>'],
+  pie: ['Pie chart', 'Blood groups of 40 donors (made-up)', '<h3>Pie chart — parts of a whole</h3><p>A circle divided into sectors; each sector\'s angle and area is proportional to its share (Wikipedia; a 2018 review), useful when the parts make 100 % (a 2025 paper). Wikipedia notes that many experts advise against pie charts, because sectors are hard to compare.</p>'],
+  hist: ['Histogram', 'Mean arterial pressure of 15 patients (a 2019 paper)', '<h3>Histogram — quantitative (continuous) data</h3><p>The range is split into classes (bins); each bar\'s <b>area</b> is proportional to the class frequency, and the bars touch — <b>no gaps</b>, because the classes are continuous (2016 and 2018 reviews; NIST; Wikipedia). It shows centre, spread, skew and outliers (NIST).</p>'],
+  poly: ['Frequency polygon', 'Mean arterial pressure of 15 patients (a 2019 paper)', '<h3>Frequency polygon</h3><p>Join the <b>midpoints</b> of the tops of the histogram bars (2016 and 2018 reviews). It serves the same purpose as a histogram and is handy for comparing two data sets on one graph (a 2018 review).</p>'],
+  ogive: ['Ogive', 'Mean arterial pressure of 15 patients (a 2019 paper)', '<h3>Ogive — cumulative frequency polygon</h3><p>Cumulative frequency plotted against the <b>upper class limit</b> (Wikipedia); polygons suit cumulative frequency distributions (a 2018 review). Read medians and percentiles off it (Wikipedia): the 7.5th of 15 values falls in the 90–100 class, and the ogive gives about 97 mmHg — an estimate from the grouped table; the median of the 15 raw values is 95.</p>'],
+  box: ['Box plot', 'Mean arterial pressure of 15 patients (a 2019 paper)', '<h3>Box (and whisker) plot</h3><p>A line at the median, a box from the lower to the upper quartile (the middle 50 %), and lines out to the minimum and maximum (NIST; a 2025 paper). Good for comparing groups (NIST). Here: 82, Q1 88, median 95, Q3 107, 116. NIST also gives a variant that ends the whiskers at 1.5 × IQR and plots points beyond as outliers.</p>'],
+  line: ['Line chart', 'Cases per month (made-up)', '<h3>Line chart — a trend over time</h3><p>Points joined by straight lines (a 2018 review), usually with time on the horizontal axis (Wikipedia).</p>'],
+  scat: ['Scatter plot', 'Height and weight of 12 people (made-up)', '<h3>Scatter plot — two quantitative variables</h3><p>Each person is one point (x, y); the pattern shows the relationship or association between the two (NIST; a 2025 paper; Wikipedia) — not causation (Wikipedia). See correlation on the <a href="tests-significance.html#h-corr">tests page</a>.</p>'],
+};
+const CH_NOTE = 'Qualitative data → bar or pie chart; quantitative data → histogram, frequency polygon or box plot (a 2016 review; a 2018 review). Histogram vs bar chart: a histogram is for one continuous variable and its bars touch; a bar chart compares categories (a 2018 review; Wikipedia). Class width = (upper limit − lower limit) ÷ number of classes (a 2016 review); here (120 − 80) ÷ 4 = 10 mmHg.';
+
+/* calculator presets: [key, chip, data, note] */
+const CA_PRE = [
+  ['map', 'MAP of 15 patients (2019 paper)', '82 84 85 88 92 93 94 95 98 100 102 107 110 116 116', 'Published values for this set: mean 97.47, SD 11.01 (n − 1), SE 2.84, Q1 88, median 95, Q3 107, mode 116, CV 11.3 % (Mishra et al. 2019). The paper prints the variance as 121.22, which is its rounded SD squared (11.01²); from the data it is 121.12.'],
+  ['wp', 'Eight values (Wikipedia)', '2 4 4 4 5 5 7 9', 'Wikipedia\'s worked example: mean 5, population SD 2 (divide by N). Switch to "sample" to see n − 1 give 2.14.'],
+  ['sal', 'Five salaries (Wikipedia)', '2500 2700 2300 2650 2450', 'Wikipedia\'s example: mean 2520.'],
+  ['icu', 'ICU stay with an outlier (made-up)', '3 4 4 5 5 6 150', 'Made-up days in ICU with one very long stay: the mean jumps to 25.3, the median stays 5 — the mean is not robust to outliers (2016 review; Wikipedia).'],
+];
+const CA_NOTE = 'Mean = sum ÷ n; median = middle value of the ordered data (mean of the two middle values when n is even); mode = most frequent value (there may be none, or several) (a 2016 review; a 2019 paper; Wikipedia). Range = maximum − minimum; variance = sum of squared deviations ÷ (n − 1) for a sample (Bessel\'s correction) or ÷ N for a whole population; SD = √variance, in the units of the data (2016 review; NIST; Wikipedia). Quartiles by the (n + 1) rule — Qi is the i(n + 1)/4-th ordered value, interpolating between neighbours (2019 paper); there is no universal rule, and other methods (e.g. median of each half) can give slightly different quartiles (Wikipedia). IQR = Q3 − Q1. SE = SD ÷ √n. CV = SD ÷ mean × 100 % (2019 paper; Wikipedia); meaningful only on a ratio scale (Wikipedia).';
+const SDSE = '<b>SD vs SE.</b> The SD describes how spread out the <i>individual values</i> are; the SE (= SD/√n) is the SD of the <i>sample means</i> — how precisely the sample mean estimates the population mean. SD is descriptive, SE belongs to inference (2015 and 2013 notes; Wikipedia). More data shrink the SE, not the SD.';
+
+/* normal curve: areas within 1, 2, 3 SD (Wikipedia 68–95–99.7 rule; Wikipedia Standard deviation; a 2015 note) */
+const BANDS = [[1, '68.3 %'], [2, '95.4 %'], [3, '99.7 %']];
+/* skew: key -> [chip, finding] */
+const SK = {
+  neg: ['Negative (left) skew', '<h3>Negative skew</h3><p>The long tail is on the <b>left</b> and the bulk of the values on the right (a 2013 note; a 2016 review). The mean is pulled toward the long tail (NIST) — in the drawing it sits <b>below</b> the median; the mode is the peak (Wikipedia).</p>'],
+  sym: ['Symmetric (normal)', '<h3>Symmetric</h3><p>In a symmetric single-peaked curve such as the normal, the mean, median and mode coincide (Wikipedia; a 2019 paper). Skewness = 0 (a 2013 note).</p>'],
+  pos: ['Positive (right) skew', '<h3>Positive skew</h3><p>The long tail is on the <b>right</b>, the bulk on the left (a 2013 note; a 2016 review). The mean is pulled in the direction of the skew (NIST), so usually <b>mean &gt; median</b> (Wikipedia, which calls it a heuristic with exceptions); the mode is the peak (Wikipedia).</p>'],
+};
+
+/* sampling methods: key -> [chip, family, finding] */
+const SA = {
+  srs: ['Simple random', 'Probability', '<h3>Simple random sampling</h3><p>Every set of n people has the same chance of being chosen; it needs a full list (sampling frame) of the population (Wikipedia; 2017 and 2026 reviews). By chance a sample can still be unbalanced — for example all men (a 2016 paper; Wikipedia).</p>'],
+  sys: ['Systematic', 'Probability (if the start is random)', '<h3>Systematic sampling</h3><p>A random start, then every k-th person on the list, with <b>k = N/n</b> (here 100/10 = 10) (Wikipedia; 2017 and 2026 reviews). Risk: a pattern in the list that matches k (Wikipedia; a 2026 review).</p><p class="note"><b>Sources differ on the name:</b> Wikipedia and two reviews call it a probability ("systematic random") method; a 2016 methodology paper warns that a fixed pattern such as every second patient should not be called a random sample.</p>'],
+  str: ['Stratified', 'Probability', '<h3>Stratified random sampling</h3><p>Divide the population into homogeneous strata (here circles and squares), then take a random sample within each (Wikipedia; 2016 and 2017 papers). Small strata are then not left out (a 2017 review). Drawn with proportionate allocation — each stratum sampled in proportion to its size (Wikipedia).</p>'],
+  clu: ['Cluster', 'Probability', '<h3>Cluster sampling</h3><p>The population falls into natural groups (clusters — here villages); a random sample of clusters is taken and everyone in them is studied (one-stage) (Wikipedia). It is used when a list of individuals is impossible, and cuts the number of interviews and the cost (2017 review; Wikipedia).</p><p class="note"><b>Example:</b> the WHO 30-cluster survey of immunisation coverage (Indian studies from 2009, 2013 and 2024). The classic <b>30 × 7</b> design takes 7 children aged 12–23 months from each of 30 clusters — 210 children (a 2013 study); its size assumes a coverage of 50 %, the most conservative choice (a 2009 study). Later studies have used more per cluster (10 in 2024).</p>'],
+  mul: ['Multistage', 'Probability', '<h3>Multistage sampling</h3><p>Sampling in stages with smaller units each time — here a random 5 villages, then 2 people in each (Wikipedia; a 2026 review: hospitals, then wards, then patients). It is a more complex form of cluster sampling (Wikipedia; a 2017 review).</p>'],
+  conv: ['Convenience', 'Non-probability', '<h3>Convenience sampling</h3><p>Whoever is easiest to reach — here those living nearest the clinic. The most used method in clinical research, but results generalise only to the group sampled (a 2026 review).</p>'],
+  quota: ['Quota', 'Non-probability', '<h3>Quota sampling</h3><p>Fill a set number from each group (here 4 squares and 6 circles), but pick them non-randomly — the nearest first. Wikipedia calls it the non-probability version of stratified sampling.</p>'],
+  purp: ['Purposive', 'Non-probability', '<h3>Purposive (judgment) sampling</h3><p>The researcher picks the people thought most useful — here those with the condition of interest (marked •) (Wikipedia; a 2016 paper). Prone to bias and hard to generalise (Wikipedia).</p>'],
+  snow: ['Snowball', 'Non-probability', '<h3>Snowball sampling</h3><p>A first participant names others, who name others in turn (lines show who referred whom) (Wikipedia). Used for hidden groups that are hard to list (Wikipedia; a 2026 review lists it as non-probability).</p>'],
+};
+const SA_COMMON = 'Probability sampling gives every person a known, non-zero chance of selection; in non-probability sampling some have no chance (Wikipedia; 2016, 2017 and 2026 reviews), and the sampling error cannot be estimated (Wikipedia).';
+
+const BASED = '<b>Based on:</b> open-access methodology papers — Indian Journal of Anaesthesia 2016 and 2019/2023 (statistical tools, data display, research questions), Annals of Cardiac Anaesthesia 2018–2019 (scales and presentation; descriptive statistics), Journal of Postgraduate Medicine 2025, Indian Journal of Dermatology 2016 (sampling), Emergency 2017 and J Gen Fam Med 2026 (sampling), Korean J Anesthesiol 2015 and Restor Dent Endod 2013 (SD and SE; skewness), and Indian immunisation coverage surveys (2009, 2013, 2024) (Europe PMC / NCBI); NIST/SEMATECH e-Handbook of Statistical Methods (public domain); StatPearls (abstracts); Wikipedia.';
+const MODELS = '<b>Models used:</b> all drawings are schematics; example questions, the blood-group, monthly-case, height–weight and ICU data, and the village population are made up; the skewed curves are a gamma-shaped schematic with the mean, median and mode computed from the drawn curve.';
+
+/* ===================== CODE ===================== */
+const {$, T} = CM;
+$('lede').innerHTML = LEDE; $('based').innerHTML = BASED; $('models').innerHTML = MODELS;
+const fmt = (v, d) => isFinite(v) ? CM.mn((+v).toFixed(d)) : '—';
+const trim = (v, d) => { if (!isFinite(v)) return '—'; const s = (+v).toFixed(d); return CM.mn(s.includes('.') ? s.replace(/\.?0+$/, '') : s); };
+
+/* ---- research question ---- */
+function drawRQ(k) {
+  const parts = RQ[k][1]; let s = '';
+  parts.forEach(([L, name, l1, l2], i) => {
+    const x = 8 + i * 102;
+    s += `<rect class="box" x="${x}" y="16" width="94" height="126" rx="8"/>` + T(x + 47, 52, L, 'b', 'middle', ' style="font-size:28px"');
+    s += T(x + 47, 74, name, 'h', 'middle') + T(x + 47, 100, l1, '', 'middle') + (l2 ? T(x + 47, 117, l2, '', 'middle') : '');
+  });
+  s += T(512, 164, 'schematic', 's', 'end');
+  $('rq-svg').innerHTML = s; $('rq-q').innerHTML = RQ[k][2];
+}
+CM.toggles('rq-tg', Object.entries(RQ).map(([k, v]) => [k, v[0]]), drawRQ, 'trial'); drawRQ('trial');
+$('finer').innerHTML = FINER.map(([l, n]) => `<div><b>${l}</b>${n}</div>`).join('');
+$('rq-note').textContent = RQ_NOTE;
+
+/* ---- scales ---- */
+function drawSc(k) {
+  const [, idx, kind, find] = SC[k]; let s = '';
+  const X0 = 150, W = 90;
+  s += `<path class="lead" d="M${X0 + 6} 22 L${X0 + 2 * W - 6} 22"/>` + T(X0 + W, 16, 'qualitative (categorical)', 's', 'middle');
+  s += `<path class="lead" d="M${X0 + 2 * W + 6} 22 L${X0 + 4 * W - 6} 22"/>` + T(X0 + 3 * W, 16, 'quantitative', 's', 'middle');
+  SCALES.forEach((n, j) => { s += T(X0 + j * W + W / 2, 46, n, 'b', 'middle'); });
+  PROPS.forEach(([p, has], r) => {
+    const y = 80 + r * 40;
+    s += T(8, y + 4, p, '', 'start') + `<path class="grid" d="M8 ${y + 18} L${X0 + 4 * W} ${y + 18}"/>`;
+    has.forEach((h, j) => {
+      const cx = X0 + j * W + W / 2;
+      s += h ? `<path class="tick" d="M${cx - 8} ${y} L${cx - 2} ${y + 6} L${cx + 9} ${y - 7}"/>` : `<path class="no" d="M${cx - 6} ${y} L${cx + 6} ${y}"/>`;
+    });
+  });
+  if (idx >= 0) s += `<rect class="sel" x="${X0 + idx * W + 4}" y="30" width="${W - 8}" height="${4 * 40 + 34}" rx="8"/>`;
+  else s += `<rect class="sel" x="${X0 + 2 * W + 4}" y="8" width="${2 * W - 8}" height="20" rx="6"/>`;
+  s += T(8, 236, kind, 'm', 'start') + T(512, 244, 'schematic', 's', 'end');
+  $('sc-svg').innerHTML = s; $('sc-find').innerHTML = find;
+}
+CM.toggles('sc-tg', Object.entries(SC).map(([k, v]) => [k, v[0]]), drawSc, 'temp'); drawSc('temp');
+CM.table('sc-table', ['Scale', 'Average allowed', 'Spread allowed', 'Note'], SC_TABLE);
+$('sc-note').textContent = SC_NOTE;
+
+/* ---- charts ---- */
+const freq = CLASSES.map(([a, b]) => MAP.filter(v => v >= a && v < b).length);
+const cum = freq.map((_, i) => freq.slice(0, i + 1).reduce((p, q) => p + q, 0));
+function axes(x0, y0, x1, y1, yTicks, ymax, ylab) {
+  const sy = CM.scale(0, ymax, y0, y1); let s = `<path class="axis" d="M${x0} ${y1} L${x0} ${y0} L${x1} ${y0}"/>`;
+  yTicks.forEach(t => { s += `<path class="grid" d="M${x0} ${sy(t)} L${x1} ${sy(t)}"/>` + T(x0 - 6, sy(t) + 4, t, 's', 'end'); });
+  s += T(x0 - 6, y1 - 10, ylab, 's', 'start');
+  return [s, sy];
+}
+function drawCh(k) {
+  let s = CM.DEFS; const X0 = 60, Y0 = 220, X1 = 500, Y1 = 30;
+  if (k === 'bar') {
+    const [a, sy] = axes(X0, Y0, X1, Y1, [0, 5, 10, 15], 16, 'donors'); s += a;
+    BLOOD.forEach(([g, n], i) => { const x = X0 + 30 + i * 105; s += `<rect class="bar" x="${x}" y="${sy(n)}" width="60" height="${Y0 - sy(n)}"/>` + T(x + 30, Y0 + 16, g, 'b', 'middle') + T(x + 30, sy(n) - 6, n, 'm', 'middle'); });
+    s += T((X0 + X1) / 2, 254, 'blood group — gaps between bars', 's', 'middle');
+  } else if (k === 'pie') {
+    const cx = 200, cy = 135, r = 100; let a0 = -Math.PI / 2; const tot = BLOOD.reduce((p, q) => p + q[1], 0);
+    BLOOD.forEach(([g, n], i) => {
+      const a1 = a0 + 2 * Math.PI * n / tot, big = a1 - a0 > Math.PI ? 1 : 0;
+      const p0 = [cx + r * Math.cos(a0), cy + r * Math.sin(a0)], p1 = [cx + r * Math.cos(a1), cy + r * Math.sin(a1)];
+      s += `<path d="M${cx} ${cy} L${p0[0].toFixed(1)} ${p0[1].toFixed(1)} A${r} ${r} 0 ${big} 1 ${p1[0].toFixed(1)} ${p1[1].toFixed(1)} Z" style="fill:var(--ink);fill-opacity:${[.7, .5, .3, .12][i]};stroke:var(--surface);stroke-width:2"/>`;
+      const am = (a0 + a1) / 2; s += `<path class="lead" d="M${(cx + r * .8 * Math.cos(am)).toFixed(1)} ${(cy + r * .8 * Math.sin(am)).toFixed(1)} L${(cx + (r + 18) * Math.cos(am)).toFixed(1)} ${(cy + (r + 18) * Math.sin(am)).toFixed(1)}"/>`;
+      const lx = cx + (r + 22) * Math.cos(am), ly = cy + (r + 22) * Math.sin(am) + 4;
+      s += T(lx, ly, `${g} ${(100 * n / tot).toFixed(1)} %`, 'l', Math.cos(am) >= 0 ? 'start' : 'end');
+      a0 = a1;
+    });
+    s += T(330, 200, 'sector angle = share × 360°', 's', 'start') + T(330, 218, 'O: 15/40 × 360° = 135°', 'm', 'start');
+  } else if (k === 'hist' || k === 'poly' || k === 'ogive') {
+    const ymax = k === 'ogive' ? 16 : 6, ticks = k === 'ogive' ? [0, 5, 10, 15] : [0, 2, 4, 6];
+    const [a, sy] = axes(X0, Y0, X1, Y1, ticks, ymax, k === 'ogive' ? 'cumulative patients' : 'patients'); s += a;
+    const sx = CM.scale(70, 130, X0, X1);
+    [70, 80, 90, 100, 110, 120, 130].forEach(v => { s += `<path class="axis" d="M${sx(v)} ${Y0} L${sx(v)} ${Y0 + 5}"/>` + T(sx(v), Y0 + 18, v, 's', 'middle'); });
+    s += T((X0 + X1) / 2, 254, 'mean arterial pressure, mmHg (classes of 10)', 's', 'middle');
+    if (k !== 'ogive') CLASSES.forEach(([c0, c1], i) => { s += `<rect class="${k === 'hist' ? 'bar' : 'bar2'}" x="${sx(c0)}" y="${sy(freq[i])}" width="${sx(c1) - sx(c0)}" height="${Y0 - sy(freq[i])}"/>` + (k === 'hist' ? T((sx(c0) + sx(c1)) / 2, sy(freq[i]) - 6, freq[i], 'm', 'middle') : ''); });
+    if (k === 'poly') {
+      const pts = [[75, 0]].concat(CLASSES.map(([c0, c1], i) => [(c0 + c1) / 2, freq[i]])).concat([[125, 0]]);
+      s += `<path class="trace" d="${CM.path(pts.map(([x, y]) => [sx(x), sy(y)]))}"/>` + pts.map(([x, y]) => `<circle class="pt" cx="${sx(x)}" cy="${sy(y)}" r="3.5"/>`).join('');
+      s += T(sx(75), sy(0) - 10, 'mid-points', 'l s', 'middle');
+    }
+    if (k === 'ogive') {
+      const pts = [[80, 0]].concat(CLASSES.map(([, c1], i) => [c1, cum[i]]));
+      s += `<path class="trace" d="${CM.path(pts.map(([x, y]) => [sx(x), sy(y)]))}"/>` + pts.map(([x, y]) => `<circle class="pt" cx="${sx(x)}" cy="${sy(y)}" r="3.5"/>` + (y ? T(sx(x) + 8, sy(y) + 14, y, 'm l', 'start') : '')).join('');
+      s += `<path class="vlm" d="M${X0} ${sy(7.5)} L${sx(90 + 10 * (7.5 - 4) / 5)} ${sy(7.5)} L${sx(90 + 10 * (7.5 - 4) / 5)} ${Y0}"/>` + T(X0 + 4, sy(7.5) - 6, 'half = 7.5', 'l s', 'start') + T(sx(97) + 4, Y0 - 6, '≈ 97', 'm l', 'start');
+    }
+  } else if (k === 'box') {
+    const sx = CM.scale(70, 130, X0, X1), y = 120;
+    s += `<path class="axis" d="M${X0} ${Y0} L${X1} ${Y0}"/>`;
+    [70, 80, 90, 100, 110, 120, 130].forEach(v => { s += `<path class="axis" d="M${sx(v)} ${Y0} L${sx(v)} ${Y0 + 5}"/>` + T(sx(v), Y0 + 18, v, 's', 'middle'); });
+    s += `<path class="vl" d="M${sx(82)} ${y} L${sx(88)} ${y} M${sx(107)} ${y} L${sx(116)} ${y} M${sx(82)} ${y - 14} L${sx(82)} ${y + 14} M${sx(116)} ${y - 14} L${sx(116)} ${y + 14}"/>`;
+    s += `<rect class="bar2" x="${sx(88)}" y="${y - 30}" width="${sx(107) - sx(88)}" height="60"/><path class="vl" style="stroke-width:3" d="M${sx(95)} ${y - 30} L${sx(95)} ${y + 30}"/>`;
+    [[82, 'min 82'], [88, 'Q1 88'], [95, 'median 95'], [107, 'Q3 107'], [116, 'max 116']].forEach(([v, l], i) => { s += T(sx(v), i % 2 ? y - 40 : y + 48, l, 'm l', 'middle'); });
+    MAP.forEach((v, i) => { s += `<circle class="ptl" cx="${sx(v)}" cy="${y + 72 + (MAP.indexOf(v) !== i ? -8 : 0)}" r="3"/>`; });
+    s += T(X0, y + 72 + 4, 'values', 's', 'end');
+    s += T((X0 + X1) / 2, 254, 'mean arterial pressure, mmHg — box = middle 50 % (IQR 19)', 's', 'middle');
+  } else if (k === 'line') {
+    const [a, sy] = axes(X0, Y0, X1, Y1, [0, 20, 40, 60], 60, 'cases'); s += a;
+    const sx = i => X0 + 20 + i * 38;
+    MONTHS.forEach(([m], i) => { s += T(sx(i), Y0 + 16, m, 's', 'middle'); });
+    s += `<path class="trace" d="${CM.path(MONTHS.map(([, n], i) => [sx(i), sy(n)]))}"/>` + MONTHS.map(([, n], i) => `<circle class="pt" cx="${sx(i)}" cy="${sy(n)}" r="3.5"/>`).join('');
+    s += T((X0 + X1) / 2, 254, 'month (time on the x-axis)', 's', 'middle');
+  } else if (k === 'scat') {
+    const sy2 = CM.scale(40, 80, Y0, Y1), sx = CM.scale(145, 180, X0, X1);
+    s += `<path class="axis" d="M${X0} ${Y1} L${X0} ${Y0} L${X1} ${Y0}"/>`;
+    [40, 50, 60, 70, 80].forEach(t => { s += `<path class="grid" d="M${X0} ${sy2(t)} L${X1} ${sy2(t)}"/>` + T(X0 - 6, sy2(t) + 4, t, 's', 'end'); });
+    s += T(X0 - 6, Y1 - 10, 'weight, kg', 's', 'start');
+    [150, 160, 170, 180].forEach(v => { s += `<path class="axis" d="M${sx(v)} ${Y0} L${sx(v)} ${Y0 + 5}"/>` + T(sx(v), Y0 + 18, v, 's', 'middle'); });
+    s += HW.map(([h, w]) => `<circle class="pt" cx="${sx(h)}" cy="${sy2(w)}" r="4"/>`).join('');
+    s += T((X0 + X1) / 2, 254, 'height, cm — one point per person', 's', 'middle');
+  }
+  s += T(512, 266, 'schematic', 's', 'end');
+  $('ch-svg').innerHTML = s;
+  $('ch-find').innerHTML = `<p class="tag">${CH[k][1]}</p>` + CH[k][2];
+}
+CM.toggles('ch-tg', Object.entries(CH).map(([k, v]) => [k, v[0]]), drawCh, 'hist'); drawCh('hist');
+CM.table('ch-table', ['Class (mmHg)', 'Mid-point', 'Frequency', 'Cumulative frequency'], CLASSES.map(([a, b], i) => [`${a} to under ${b}`, (a + b) / 2, freq[i], cum[i]]).concat([['Total', '', 15, '']]));
+$('ch-note').textContent = CH_NOTE;
+
+/* ---- calculator ---- */
+let POP = false;
+function quart(x, p) { const n = x.length, pos = p * (n + 1); if (pos <= 1) return x[0]; if (pos >= n) return x[n - 1]; const i = Math.floor(pos), f = pos - i; return x[i - 1] + f * (x[i] - x[i - 1]); }
+function calc() {
+  const raw = $('ca-in').value.trim(), tok = raw ? raw.split(/[\s,;]+/).filter(Boolean) : [], v = tok.map(Number);
+  const row = (l, val, f) => `<span>${l}</span><span class="v">${val}</span>` + (f ? `<span class="f">${f}</span>` : '');
+  if (tok.length < 2 || tok.length > 15 || v.some(x => !isFinite(x))) {
+    $('ca-res').innerHTML = `<span class="w">Enter 2 to 15 numbers (now ${v.some(x => !isFinite(x)) ? 'something that is not a number' : tok.length + ' value' + (tok.length === 1 ? '' : 's')}).</span>`;
+    $('ca-svg').innerHTML = ''; $('ca-sorted').textContent = ''; return;
+  }
+  const n = v.length, x = v.slice().sort((a, b) => a - b), sum = v.reduce((a, b) => a + b, 0), mean = sum / n;
+  const med = n % 2 ? x[(n - 1) / 2] : (x[n / 2 - 1] + x[n / 2]) / 2;
+  const cnt = new Map(); x.forEach(a => cnt.set(a, (cnt.get(a) || 0) + 1)); const mx = Math.max(...cnt.values());
+  const modes = mx > 1 ? [...cnt].filter(([, c]) => c === mx).map(([a]) => a) : [];
+  const ss = v.reduce((a, b) => a + (b - mean) ** 2, 0), den = POP ? n : n - 1, varr = ss / den, sd = Math.sqrt(varr), se = sd / Math.sqrt(n);
+  const q1 = quart(x, .25), q3 = quart(x, .75), dp = Math.max(...tok.map(t => (t.split('.')[1] || '').length));
+  let h = row('n', n) + row('Mean', trim(mean, 2), `${trim(sum, dp)} ÷ ${n}`) + row('Median', trim(med, 2), n % 2 ? `the ${(n + 1) / 2}th ordered value` : `mean of the ${n / 2}th and ${n / 2 + 1}th values`);
+  h += row('Mode', modes.length ? modes.map(m => trim(m, dp)).join(', ') : 'none', modes.length ? `occurs ${mx} times` + (modes.length > 1 ? ' (several modes)' : '') : 'every value occurs once');
+  h += row('Range', trim(x[n - 1] - x[0], dp), `${trim(x[n - 1], dp)} − ${trim(x[0], dp)}`);
+  h += row('Q1 · Q3', `${trim(q1, 2)} · ${trim(q3, 2)}`, `positions ${trim(.25 * (n + 1), 2)} and ${trim(.75 * (n + 1), 2)} by the (n + 1) rule`) + row('IQR', trim(q3 - q1, 2), 'Q3 − Q1');
+  h += row(POP ? 'Variance σ² (population)' : 'Variance s² (sample)', trim(varr, 2), `Σ(x − mean)² = ${trim(ss, 2)}, ÷ ${POP ? 'N' : '(n − 1)'} = ${den}`);
+  h += row(POP ? 'SD σ' : 'SD s', trim(sd, 2), '√variance') + row('SE of the mean', POP ? '—' : trim(se, 2), POP ? 'no sampling: the population mean is known' : `SD ÷ √${n}`);
+  h += row('CV', mean > 0 ? trim(100 * sd / mean, 1) + ' %' : '—', mean > 0 ? 'SD ÷ mean × 100' : 'needs a positive mean (ratio scale)');
+  const pre = CA_PRE.find(p => p[2] === raw.replace(/[\s,;]+/g, ' ')); if (pre) h += `<span class="f" style="grid-column:1/-1">${pre[3]}</span>`;
+  $('ca-res').innerHTML = h;
+  $('ca-sorted').textContent = 'Ordered: ' + x.map(a => trim(a, dp)).join(', ');
+  /* dot plot */
+  const lo = Math.min(x[0], mean - sd), hi = Math.max(x[n - 1], mean + sd), pad = (hi - lo) * .06 || 1, sx = CM.scale(lo - pad, hi + pad, 30, 490);
+  let s = `<path class="axis" d="M30 150 L490 150"/>`;
+  const seen = new Map();
+  x.forEach(a => { const k = seen.get(a) || 0; seen.set(a, k + 1); s += `<circle class="pt" cx="${sx(a).toFixed(1)}" cy="${140 - k * 9}" r="4"/>`; });
+  s += `<rect class="bar2" x="${sx(q1)}" y="100" width="${Math.max(1, sx(q3) - sx(q1))}" height="18"/>` + T((sx(q1) + sx(q3)) / 2, 94, 'IQR', 's l', 'middle');
+  s += `<path class="vl" d="M${sx(mean - sd)} 60 L${sx(mean + sd)} 60 M${sx(mean - sd)} 54 L${sx(mean - sd)} 66 M${sx(mean + sd)} 54 L${sx(mean + sd)} 66"/>` + T(sx(mean), 50, 'mean ± 1 SD', 's l', 'middle');
+  s += `<path class="vl" style="stroke-width:2.4" d="M${sx(mean)} 40 L${sx(mean)} 150"/><path class="vlm" style="stroke-width:2" d="M${sx(med)} 70 L${sx(med)} 150"/>`;
+  const ml = sx(mean) >= sx(med);
+  s += T(sx(mean) + (ml ? 4 : -4), 172, 'mean ' + trim(mean, 1), 'm l', ml ? 'start' : 'end') + T(sx(med) + (ml ? -4 : 4), 172, 'median ' + trim(med, 1), 'm l', ml ? 'end' : 'start');
+  s += T(512, 186, 'schematic', 's', 'end');
+  $('ca-svg').innerHTML = s;
+}
+$('ca-in').oninput = () => { document.querySelectorAll('#ca-tg button').forEach(b => b.setAttribute('aria-pressed', 'false')); calc(); };
+CM.toggles('ca-kind', [['s', 'Sample (divide by n − 1)'], ['p', 'Whole population (divide by N)']], k => { POP = k === 'p'; calc(); }, 's');
+CM.toggles('ca-tg', CA_PRE.map(p => [p[0], p[1]]), k => { const p = CA_PRE.find(q => q[0] === k); $('ca-in').value = p[2]; calc(); }, 'map');
+$('ca-in').value = CA_PRE[0][2]; calc();
+$('ca-sdse').innerHTML = SDSE; $('ca-note').textContent = CA_NOTE;
+
+/* ---- normal curve ---- */
+const NO = {mu: 100, sd: 15, x: 130};
+const pdf = (x, m, s) => Math.exp(-.5 * ((x - m) / s) ** 2) / (s * Math.sqrt(2 * Math.PI));
+function drawNo() {
+  const {mu, sd, x} = NO, sx = CM.scale(0, 200, 20, 500), Y0 = 160, K = 135 / pdf(0, 0, 5);   /* height scale fixed: SD 5 fills the plot */
+  const sy = p => Y0 - p * K; let s = '';
+  for (let b = 3; b >= 1; b--) {
+    const a0 = Math.max(0, mu - b * sd), a1 = Math.min(200, mu + b * sd), pts = [];
+    for (let t = a0; t <= a1 + 1e-9; t += (a1 - a0) / 80) pts.push([sx(t), sy(pdf(t, mu, sd))]);
+    s += `<path class="band${b}" d="M${sx(a0)} ${Y0} ${CM.path(pts).replace('M', 'L')} L${sx(a1)} ${Y0} Z"/>`;
+  }
+  const pts = []; for (let t = 0; t <= 200; t += 1) pts.push([sx(t), sy(pdf(t, mu, sd))]);
+  s += `<path class="curve" d="${CM.path(pts)}"/><path class="axis" d="M20 ${Y0} L500 ${Y0}"/>`;
+  [0, 50, 100, 150, 200].forEach(v => { s += `<path class="axis" d="M${sx(v)} ${Y0} L${sx(v)} ${Y0 + 4}"/>` + T(sx(v), Y0 + 16, v, 's', 'middle'); });
+  BANDS.forEach(([b, l], i) => {
+    const y = Y0 + 30 + i * 26, a0 = sx(Math.max(0, mu - b * sd)), a1 = sx(Math.min(200, mu + b * sd));
+    s += `<path class="vl" d="M${a0} ${y - 4} L${a0} ${y} L${a1} ${y} L${a1} ${y - 4}"/>` + T(Math.min(Math.max((a0 + a1) / 2, 60), 460), y + 13, `±${b} SD: ${l}`, 'm l', 'middle');
+  });
+  s += `<path class="hl" style="stroke:var(--mark)" d="M${sx(x)} 14 L${sx(x)} ${Y0}"/>`;
+  const z = (x - mu) / sd, right = sx(x) < 380;
+  s += T(sx(x) + (right ? 6 : -6), 26, `x = ${x}`, 'm l', right ? 'start' : 'end') + T(sx(x) + (right ? 6 : -6), 42, `z = ${fmt(z, 2)}`, 'm l', right ? 'start' : 'end');
+  s += T(20, 11, 'schematic', 's', 'start');
+  $('no-svg').innerHTML = s;
+  const az = Math.abs(z), band = az <= 1 ? 'within 1 SD of the mean' : az <= 2 ? 'between 1 and 2 SD from the mean' : az <= 3 ? 'between 2 and 3 SD from the mean' : 'more than 3 SD from the mean — outside the 99.7 %';
+  $('no-read').innerHTML = `z = (x − mean) / SD = (${x} − ${mu}) / ${sd} = <b>${fmt(z, 2)}</b>: ${z > 0 ? 'above' : z < 0 ? 'below' : 'at'} the mean, ${band}. About 68 %, 95 % and 99.7 % of a normal distribution lie within 1, 2 and 3 SD of the mean (Wikipedia; a 2015 note; a 2016 review rounds the last to 99 %); 95 % lies within ±1.96 SD (more precisely than ±2) (a 2013 note; Wikipedia). The z-score counts SDs above (+) or below (−) the mean (Wikipedia). The curve is symmetric, with mean = median = mode (Wikipedia; a 2019 paper).`;
+}
+const slN = [CM.slider('no-sl', {id: 'mu', label: 'Mean', min: 75, max: 125, step: 1, value: 100}, v => { NO.mu = v; drawNo(); }),
+  CM.slider('no-sl', {id: 'sd', label: 'Standard deviation', min: 5, max: 25, step: 1, value: 15}, v => { NO.sd = v; drawNo(); }),
+  CM.slider('no-sl', {id: 'x', label: 'A value x', min: 0, max: 200, step: 1, value: 130}, v => { NO.x = v; drawNo(); })];
+slN.forEach(s => s.init()); drawNo();
+
+/* ---- skew ---- */
+function drawSk(k) {
+  const N = 400, xs = [], ys = []; const W0 = 30, W1 = 490, Y0 = 170;
+  for (let i = 0; i <= N; i++) {
+    const u = i / N; let y;
+    if (k === 'sym') y = Math.exp(-.5 * ((u - .5) / .13) ** 2);
+    else { const t = (k === 'pos' ? u : 1 - u) * 12; y = t * t * Math.exp(-t / 1.1); }   /* gamma shape k = 3, θ = 1.1 on 0–12 */
+    xs.push(u); ys.push(y);
+  }
+  const ymax = Math.max(...ys), sx = u => W0 + u * (W1 - W0), sy = y => Y0 - y / ymax * 130;
+  const tot = ys.reduce((a, b) => a + b, 0), mean = ys.reduce((a, b, i) => a + b * xs[i], 0) / tot;
+  let c = 0, med = .5; for (let i = 0; i <= N; i++) { c += ys[i]; if (c >= tot / 2) { med = xs[i]; break; } }
+  const mode = xs[ys.indexOf(ymax)];
+  let s = `<path class="bar2" style="stroke:none" d="M${sx(0)} ${Y0} ${CM.path(xs.map((u, i) => [sx(u), sy(ys[i])])).replace('M', 'L')} L${sx(1)} ${Y0} Z"/><path class="curve" d="${CM.path(xs.map((u, i) => [sx(u), sy(ys[i])]))}"/><path class="axis" d="M${W0} ${Y0} L${W1} ${Y0}"/>`;
+  const marks = k === 'sym' ? [[mean, 'mean = median = mode', 'vl', 24]] : [[mode, 'mode', 'vlm', 24], [med, 'median', 'vlm', 40], [mean, 'mean', 'vl', 56]];
+  marks.forEach(([u, l, cls, y]) => {
+    const left = (k === 'neg') !== (l === 'mode');
+    s += `<path class="${cls}" style="stroke-width:2" d="M${sx(u)} ${y + 4} L${sx(u)} ${Y0}"/>` + T(sx(u) + (k === 'sym' ? 0 : left ? -5 : 5), y, l, 'm l', k === 'sym' ? 'middle' : left ? 'end' : 'start');
+  });
+  if (k !== 'sym') s += T(k === 'pos' ? sx(.85) : sx(.15), Y0 - 20, 'long tail', 's l', 'middle');
+  s += T(W1, 200, 'schematic', 's', 'end');
+  $('sk-svg').innerHTML = s; $('sk-find').innerHTML = SK[k][1];
+}
+CM.toggles('sk-tg', Object.entries(SK).map(([k, v]) => [k, v[0]]), drawSk, 'pos'); drawSk('pos');
+
+/* ---- sampling ---- */
+function rng(seed) { let a = seed >>> 0; return () => { a = (a + 0x6D2B79F5) >>> 0; let t = a; t = Math.imul(t ^ (t >>> 15), t | 1); t ^= t + Math.imul(t ^ (t >>> 7), t | 61); return ((t ^ (t >>> 14)) >>> 0) / 4294967296; }; }
+const P = []; /* 100 made-up people: village c (0–9), position, stratum (square = 1), condition */
+(() => {
+  const r = rng(7);
+  for (let c = 0; c < 10; c++) for (let j = 0; j < 10; j++) {
+    const col = c % 5, row = Math.floor(c / 5), x = 20 + col * 98 + 14 + (j % 5) * 15, y = 46 + row * 118 + 18 + Math.floor(j / 5) * 22;
+    const pSq = c < 2 ? .1 : c < 5 ? .45 : .5;                    /* villages nearest the clinic have few squares (made-up) */
+    P.push({c, j, x, y, sq: r() < pSq ? 1 : 0, cond: r() < .12 ? 1 : 0, d: Math.hypot(x - 8, y - 20)});
+  }
+})();
+const TRUE_SQ = P.filter(p => p.sq).length;
+let SEED = 1, SAK = 'srs';
+const pick = (arr, k, r) => { const a = arr.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(r() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a.slice(0, k); };
+function sample(k, n, r) {   /* returns indices; n = target size */
+  const idx = P.map((_, i) => i);
+  if (k === 'srs') return pick(idx, n, r);
+  if (k === 'sys') { const kk = Math.floor(100 / n), st = Math.floor(r() * kk); return idx.filter(i => i % kk === st).slice(0, n); }
+  if (k === 'str') { const sq = idx.filter(i => P[i].sq), ci = idx.filter(i => !P[i].sq), nq = Math.round(n * sq.length / 100); return pick(sq, nq, r).concat(pick(ci, n - nq, r)); }
+  if (k === 'clu') { const cs = pick([...Array(10).keys()], Math.max(2, Math.round(n / 10)), r); return idx.filter(i => cs.includes(P[i].c)); }
+  if (k === 'mul') { const cs = pick([...Array(10).keys()], 5, r); return cs.flatMap(c => pick(idx.filter(i => P[i].c === c), Math.max(1, Math.round(n / 5)), r)); }
+  const near = idx.slice().sort((a, b) => P[a].d - P[b].d);
+  if (k === 'conv') return pick(near.slice(0, Math.min(100, 2 * n)), n, r);
+  if (k === 'quota') { const nq = Math.round(n * .4); return near.filter(i => P[i].sq).slice(0, nq).concat(near.filter(i => !P[i].sq).slice(0, n - nq)); }
+  if (k === 'purp') return idx.filter(i => P[i].cond).slice(0, n);
+  if (k === 'snow') { const out = [73]; while (out.length < n) { const last = out[out.length - 1]; const nb = idx.filter(i => !out.includes(i)).sort((a, b) => Math.hypot(P[a].x - P[last].x, P[a].y - P[last].y) - Math.hypot(P[b].x - P[last].x, P[b].y - P[last].y)); out.push(nb[Math.floor(r() * 2)]); } return out; }
+  return [];
+}
+function drawSa() {
+  const k = SAK, sel = sample(k, 10, rng(SEED * 97 + 3)), on = new Set(sel); let s = CM.DEFS;
+  for (let c = 0; c < 10; c++) { const col = c % 5, row = Math.floor(c / 5); s += `<rect class="cl" x="${20 + col * 98}" y="${46 + row * 118}" width="90" height="66" rx="8"/>` + T(20 + col * 98 + 45, 46 + row * 118 + 82, 'village ' + (c + 1), 's', 'middle'); }
+  if (k === 'clu' || k === 'mul') { const cs = [...new Set(sel.map(i => P[i].c))]; cs.forEach(c => { const col = c % 5, row = Math.floor(c / 5); s += `<rect x="${16 + col * 98}" y="${42 + row * 118}" width="98" height="74" rx="10" style="fill:none;stroke:var(--ink);stroke-width:2.4"/>`; }); }
+  if (k === 'snow') for (let i = 1; i < sel.length; i++) { const a = P[sel[i - 1]], b = P[sel[i]]; s += `<path class="flow" style="stroke-width:1.2" d="M${a.x} ${a.y} L${b.x} ${b.y}"/>`; }
+  P.forEach((p, i) => {
+    const cls = on.has(i) ? 'on' : 'off';
+    s += p.sq ? `<rect class="${cls}" x="${p.x - 5}" y="${p.y - 5}" width="10" height="10"/>` : `<circle class="${cls}" cx="${p.x}" cy="${p.y}" r="5.5"/>`;
+    if (p.cond && k === 'purp') s += `<circle cx="${p.x}" cy="${p.y}" r="1.8" style="fill:${on.has(i) ? 'var(--surface)' : 'var(--ink)'}"/>`;
+  });
+  if (k === 'sys') { const st = sel[0] % 10; s += T(20, 300 - 6, `list numbered 1–100 village by village; random start ${st + 1}, then every 10th`, 's', 'start'); }
+  s += `<path d="M2 10 L14 4 L26 10 L26 26 L2 26 Z" style="fill:var(--surface);stroke:var(--ink);stroke-width:1.2"/>` + T(32, 22, 'clinic', 's', 'start');
+  s += T(512, 22, 'filled = in the sample', 's', 'end') + T(512, 36, '○ □ = two strata · schematic', 's', 'end');
+  $('sa-svg').innerHTML = s;
+  const nsq = sel.filter(i => P[i].sq).length;
+  $('sa-count').textContent = `${sel.length} people sampled, ${nsq} of them squares (${Math.round(100 * nsq / sel.length)} %; in the whole population ${TRUE_SQ} %).`;
+  $('sa-find').innerHTML = `<p class="tag">${SA[k][1]}</p>` + SA[k][2] + `<p class="note">${SA_COMMON}</p>`;
+  $('sa-again').disabled = ['quota', 'purp'].includes(k);
+}
+CM.toggles('sa-tg', Object.entries(SA).map(([k, v]) => [k, v[0]]), k => { SAK = k; drawSa(); }, 'srs');
+$('sa-again').onclick = () => { SEED++; drawSa(); }; drawSa();
+
+/* ---- sampling error vs bias ---- */
+const SE_ST = {n: 10, seed: 1};
+function drawSe() {
+  const {n} = SE_ST, sx = CM.scale(0, 100, 110, 500); let s = '';
+  s += `<path class="axis" d="M110 140 L500 140"/>`; [0, 20, 40, 60, 80, 100].forEach(v => { s += `<path class="axis" d="M${sx(v)} 140 L${sx(v)} 144"/>` + T(sx(v), 158, v + ' %', 's', 'middle'); });
+  s += `<path class="truth" d="M${sx(TRUE_SQ)} 10 L${sx(TRUE_SQ)} 140"/>` + T(sx(TRUE_SQ) + 4, 20, `true ${TRUE_SQ} %`, 'm l', 'start');
+  const rows = [['srs', 'Random', 60], ['conv', 'Convenience', 108]], est = {};
+  rows.forEach(([k, l, y]) => {
+    s += T(100, y + 4, l, 'b', 'end'); est[k] = [];
+    for (let t = 0; t < 20; t++) { const r = rng(SE_ST.seed * 1000 + t * 7 + (k === 'conv' ? 500 : 0)), sel = sample(k, n, r), e = 100 * sel.filter(i => P[i].sq).length / sel.length; est[k].push(e); s += `<circle class="${k === 'srs' ? 'pt' : 'ptl'}" cx="${sx(e)}" cy="${y + (t % 5 - 2) * 5}" r="3.5"/>`; }
+  });
+  s += T(10, 166, 'schematic', 's', 'start');
+  $('se-svg').innerHTML = s;
+  const m = a => a.reduce((p, q) => p + q, 0) / a.length;
+  $('se-read').innerHTML = `With n = ${n}: random samples average ${fmt(m(est.srs), 0)} % and scatter round the truth — <b>sampling error</b>, the chance difference between a sample statistic and the population value (Wikipedia; a 2019 paper), which shrinks as n grows. Convenience samples average ${fmt(m(est.conv), 0)} %, consistently off — <b>sampling bias</b>: some people had a lower chance of selection, which gives a systematic over- or under-estimate (Wikipedia; a 2026 review). A larger sample improves precision but does not remove systematic error (Wikipedia). Made-up population.`;
+}
+CM.slider('se-sl', {id: 'n', label: 'Sample size n', min: 10, max: 40, step: 10, value: 10}, v => { SE_ST.n = v; drawSe(); }).init();
+drawSe();
+CM.swipeHints();
+</script>
+</body>
+</html>

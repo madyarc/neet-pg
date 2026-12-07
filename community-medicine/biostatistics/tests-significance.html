@@ -1,0 +1,377 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<script>try{if(localStorage.getItem("neetpg-theme")==="dark")document.documentElement.dataset.theme="dark"}catch(e){}</script>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Tests of Significance, Confidence Intervals, Correlation and Sample Size</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="../assets/cm.css">
+<style>
+/* tokens from cm.css only: --accent = the selected item (UI) only. Areas are ink: α tails hatched (#hatch), β light, power dark.
+   Intervals that miss the true value are dashed outlines. No new colours. */
+svg.sch .curve{stroke:var(--ink);stroke-width:2;fill:none}
+svg.sch .alph{fill:url(#hatch);stroke:none}
+svg.sch .beta{fill:var(--ink);fill-opacity:.16;stroke:none}
+svg.sch .pwr{fill:var(--ink);fill-opacity:.45;stroke:none}
+svg.sch .vl{stroke:var(--ink);stroke-width:1.4;fill:none}
+svg.sch .truth{stroke:var(--ink);stroke-width:2.6;fill:none}
+svg.sch .vlm{stroke:var(--ink);stroke-width:1.4;stroke-dasharray:2 3;fill:none}
+svg.sch .pt{fill:var(--ink)}
+svg.sch .ci{stroke:var(--ink);stroke-width:2.2}
+svg.sch .cimiss{stroke:var(--ink);stroke-width:1.6;stroke-dasharray:4 3}
+svg.sch .node{fill:var(--surface);stroke:var(--line);stroke-width:1.2}
+svg.sch .nodeon{fill:var(--ink);stroke:var(--ink);stroke-width:1.2}
+svg.sch text.inv{fill:var(--surface)}
+svg.sch .cell{fill:var(--bg);stroke:var(--line);stroke-width:1.2}
+svg.sch .cellon{fill:var(--ink);fill-opacity:.12;stroke:var(--ink);stroke-width:1.4}
+.qrow{display:grid;grid-template-columns:minmax(0,11em) minmax(0,1fr);gap:4px 10px;align-items:center;font-size:13.5px}
+@media (max-width:600px){.qrow{grid-template-columns:minmax(0,1fr)}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<nav class="back"><a href="../index.html">← Community Medicine</a> <span class="muted">· Module 02: <a href="data-description.html">Describing data</a> · <span aria-current="page">Tests of significance</span></span></nav>
+
+<header class="stack">
+  <h1>Tests of Significance, Confidence Intervals, Correlation and Sample Size</h1>
+  <p class="lede" id="lede"></p>
+  <nav class="jump" aria-label="On this page"><span class="muted">On this page:</span> <a href="#h-err">Errors, p and power</a> <a href="#h-ci">Confidence intervals</a> <a href="#h-test">Which test?</a> <a href="#h-corr">Correlation and regression</a> <a href="#h-n">Sample size</a></nav>
+</header>
+
+<section class="block panel" aria-labelledby="h-err">
+  <h2 id="h-err">Null hypothesis, p-value, type I and II errors, power</h2>
+  <div class="chips" id="dt-tg" aria-label="Truth and decision"></div>
+  <div class="two">
+    <div class="schbox"><svg class="fig sch" id="dt-svg" viewBox="0 0 520 220" role="img" aria-label="Two-by-two table: the truth (null hypothesis true or false) against the decision (reject or do not reject); the chosen cell is outlined"></svg></div>
+    <div class="prose find" id="dt-find" aria-live="polite"></div>
+  </div>
+  <p class="cap" id="p-mean"></p>
+  <h3>Power: move the true difference, the sample size and α</h3>
+  <div class="chips" id="pw-a" aria-label="Significance level alpha"></div>
+  <div class="sliders" id="pw-sl"></div>
+  <div class="schbox"><svg class="fig sch" id="pw-svg" viewBox="0 0 520 250" role="img" aria-label="Two bell curves of the sample mean: one if the null hypothesis is true, one if the true difference is as set; the alpha tails, beta area and power area are shaded"></svg></div>
+  <div class="key" id="pw-key"></div>
+  <p class="cap" id="pw-read" aria-live="polite"></p>
+  <div class="schbox"><svg class="fig sch" id="pc-svg" viewBox="0 0 520 184" role="img" aria-label="Power curve: power against sample size for the chosen difference and alpha, with the current sample size marked"></svg></div>
+  <p class="muted" id="pw-note"></p>
+</section>
+
+<section class="block panel" aria-labelledby="h-ci">
+  <h2 id="h-ci">Confidence intervals: 20 samples, 20 intervals</h2>
+  <div class="chips" id="ci-lv" aria-label="Confidence level"></div>
+  <div class="sliders" id="ci-sl"></div>
+  <div class="step"><button class="btn" type="button" id="ci-again">Draw 20 new samples</button><span class="muted" id="ci-count" aria-live="polite"></span></div>
+  <div class="schbox"><svg class="fig sch" id="ci-svg" viewBox="0 0 520 300" role="img" aria-label="Twenty confidence intervals from twenty random samples; the vertical line is the true mean; dashed intervals miss it"></svg></div>
+  <p class="cap" id="ci-read"></p>
+</section>
+
+<section class="block panel" aria-labelledby="h-test">
+  <h2 id="h-test">Which test? Answer the questions, follow the path</h2>
+  <div class="stack" id="tq"></div>
+  <div class="two">
+    <div class="schbox"><svg class="fig sch" id="tt-svg" viewBox="0 0 520 330" role="img" aria-label="Decision path: aim, type of data, number of groups and paired or independent design lead to the test"></svg></div>
+    <div class="prose find" id="tt-find" aria-live="polite"></div>
+  </div>
+  <h3>Parametric tests and their non-parametric equivalents</h3>
+  <div class="scroll"><table id="tt-table"></table></div>
+  <p class="muted" id="tt-note"></p>
+</section>
+
+<section class="block panel" aria-labelledby="h-corr">
+  <h2 id="h-corr">Correlation and regression</h2>
+  <div class="chips" id="co-tg" aria-label="Pattern"></div>
+  <div class="sliders" id="co-sl"></div>
+  <div class="two">
+    <div class="schbox"><svg class="fig sch" id="co-svg" viewBox="0 0 520 300" role="img" aria-label="Scatter plot of 20 made-up points with the least-squares regression line; r and r squared shown"></svg></div>
+    <div class="res" id="co-res" aria-live="polite"></div>
+  </div>
+  <p class="muted" id="co-note"></p>
+</section>
+
+<section class="block panel" aria-labelledby="h-n">
+  <h2 id="h-n">Sample size for estimating a proportion (prevalence survey)</h2>
+  <div class="chips" id="ss-tg" aria-label="Example"></div>
+  <div class="chips" id="ss-cl" aria-label="Confidence level"></div>
+  <div class="sliders" id="ss-sl"></div>
+  <div class="two">
+    <div class="schbox"><svg class="fig sch" id="ss-svg" viewBox="0 0 520 244" role="img" aria-label="Required sample size against the expected proportion for the chosen precision and confidence; it peaks at 50 per cent"></svg></div>
+    <div class="res" id="ss-res" aria-live="polite"></div>
+  </div>
+  <p class="cap" id="ss-factors"></p>
+</section>
+
+<footer>
+  <p id="based"></p>
+  <p id="models"></p>
+</footer>
+<!-- feedback -->
+<p class="feedback" style="margin:18px 0 0;padding:12px 14px;border:1px solid var(--line,#ccd);border-radius:10px;font-size:14px;line-height:1.5;color:var(--muted,#556)">Spotted a mistake, or something unclear? <a href="https://github.com/madyarc/neet-pg/issues/new?template=feedback.yml&amp;title=%5BTests%20of%20Significance%2C%20Confidence%20Intervals%2C%20Correlation%20and%20Sample%20Size%5D%20&amp;page=https%3A%2F%2Fmadyarc.github.io%2Fneet-pg%2Fcommunity-medicine%2Fbiostatistics%2Ftests-significance.html" target="_blank" rel="noopener"><b>Report it</b></a>: a short form on GitHub, with this page already filled in. No GitHub account? Sign up in a few seconds with your Google account. Signing in keeps out spam, and every report is checked against our sources, so your fix helps everyone. Reports are public: please don't include personal details.</p>
+<!-- /feedback -->
+</div>
+
+<script src="../assets/cm.js"></script>
+<script>
+"use strict";
+/* ===================== DATA (checked in two sources, or attributed: sources-local/facts/fill-c02.md, Part B) ===================== */
+const LEDE = 'How a study decides: the null hypothesis, the p-value and the two ways to be wrong, with power drawn as areas you can move; confidence intervals that catch the truth about 95 times in 100; a question-by-question path to the right test (t-test, ANOVA, chi-square and their non-parametric partners); correlation against regression; and the sample size for a prevalence survey.';
+
+/* decision table: key -> [chip, truth (0 = H0 true, 1 = H0 false), decision (0 = do not reject, 1 = reject), finding] */
+const DT = {
+  t1: ['Type I error (α)', 0, 1, '<h3>Type I error — α — false positive</h3><p>Rejecting a null hypothesis that is true: concluding there is a difference when there is none (2015 note; 2016 review; Wikipedia). Its probability is the significance level <b>α</b>, fixed in advance, usually 0.05 (Wikipedia; a 2016 review).</p>'],
+  t2: ['Type II error (β)', 1, 0, '<h3>Type II error — β — false negative</h3><p>Failing to reject a null hypothesis that is false: missing a real difference (2015 note; 2016 review; Wikipedia). Its probability is <b>β</b>.</p>'],
+  pw: ['Power (1 − β)', 1, 1, '<h3>Power = 1 − β</h3><p>The probability of rejecting H0 when it is false — of detecting a real effect (Wikipedia; 2016 review). By convention 80 % (β = 0.20) or 80–90 % (2016 review; 2015 paper; Wikipedia).</p>'],
+  ok: ['Correct "no difference"', 0, 0, '<h3>Correct: H0 true, not rejected</h3><p>Probability 1 − α. Note the wording: we "fail to reject" H0; a non-significant result is "no evidence of an effect", not "evidence of no effect" (a 2015 paper; a 2025 paper).</p>'],
+};
+const P_MEAN = '<b>H0 and p.</b> The null hypothesis says there is no difference or effect; the alternative (H1) says there is (Wikipedia; a 2016 review). The <b>p-value</b> is the probability of a result at least as extreme as the one observed <i>if H0 were true</i> (Wikipedia; a 2016 review). If p ≤ α (commonly 0.05, Fisher\'s "one in twenty", chosen before the data) H0 is rejected: "statistically significant" (Wikipedia; a 2016 review; a 2015 paper). <b>p &lt; 0.05 does not mean</b> a 95 % chance that the effect is real: p is not the probability that H0 is true (American Statistical Association, via Wikipedia); a smaller p does not mean a more effective treatment (a 2015 paper); and statistical significance is not clinical importance (a 2015 paper; Wikipedia).';
+
+/* critical z for two-sided alpha (a 2010 sample-size paper: 1.96, 2.5758; a 2025 paper: 1.645 for 90 %) */
+const ZA = {'0.10': 1.645, '0.05': 1.96, '0.01': 2.5758};
+const PW_NOTE = 'Schematic: a test of one mean with the SD known (σ = 10, made-up), two-sided; areas are computed from the normal curve. What the sources say, and the drawing shows: power rises with a larger sample, a larger effect, and a less strict α; a stricter α (0.01) cuts type I errors but, other things equal, raises β (Wikipedia; a 2015 note). Critical values: 1.96 for α = 0.05 and 1.645 for α = 0.10 (2010 and 2025 papers); 2.576 for α = 0.01 (a 2010 paper).';
+
+/* confidence levels: z */
+const CIZ = {'90': 1.645, '95': 1.96, '99': 2.5758};
+
+/* test chooser */
+const TQ = {
+  aim: ['What is the aim?', [['cmp', 'Compare groups'], ['rel', 'Relate two variables']]],
+  data: ['What kind of data?', [['norm', 'Numbers, ~normal'], ['skew', 'Skewed or ordinal'], ['cat', 'Categories']]],
+  grp: ['How many groups?', [['2', 'Two'], ['3', 'Three or more']]],
+  pair: ['Same subjects measured again?', [['ind', 'No: independent groups'], ['pair', 'Yes: paired / repeated']]],
+  rdata: ['What kind of data?', [['norm', 'Both numerical, roughly normal'], ['skew', 'Ordinal or skewed']]],
+  raim: ['What do you want?', [['str', 'Strength of the link'], ['pred', 'Predict y from x']]],
+};
+/* results: key -> [test, finding] */
+const TR = {
+  'norm|2|ind': ['Unpaired (independent) t-test', 'Compares the <b>means</b> of two independent groups (2016 and 2015 reviews; Wikipedia; StatPearls). Assumes normality, equal variances and independence (a 2015 review).'],
+  'norm|2|pair': ['Paired t-test', 'Two measurements on the same subjects (before–after) or matched pairs (2015 review; Wikipedia). Pairing removes between-subject variation (Wikipedia).'],
+  'norm|3|ind': ['One-way ANOVA (F-test)', 'Compares <b>three or more</b> means in one test; F = between-group ÷ within-group variance (2017 review; Wikipedia). Running many t-tests instead inflates the type I error (a 2017 review). With two groups it gives the same answer as the t-test (F = t²; Wikipedia).'],
+  'norm|3|pair': ['Repeated-measures ANOVA', 'Three or more measurements on the same subjects (2016 and 2019 reviews).'],
+  'skew|2|ind': ['Mann–Whitney U test (Wilcoxon rank-sum)', 'Non-parametric partner of the unpaired t-test: two independent groups, data at least ordinal; works on ranks (2014 note; 2019 review; Wikipedia).'],
+  'skew|2|pair': ['Wilcoxon signed-rank test', 'Non-parametric partner of the paired t-test (2014 note; 2019 review; Wikipedia).'],
+  'skew|3|ind': ['Kruskal–Wallis test', 'Non-parametric partner of one-way ANOVA: three or more independent groups, data at least ordinal (2014 note; 2019 review; Wikipedia).'],
+  'skew|3|pair': ['Friedman test', 'Non-parametric partner of repeated-measures ANOVA (2014 note; 2019 review; Wikipedia).'],
+  'cat|2|ind': ['Chi-square test (Fisher\'s exact test if small)', 'Compares <b>proportions</b> between independent groups / tests whether two categorical variables are associated (2019 review; 2017 note; Wikipedia). It is a large-sample approximation: when more than 20 % of cells have expected counts below 5, use Fisher\'s exact test (2017 note; Wikipedia).'],
+  'cat|3|ind': ['Chi-square test (Fisher\'s exact test if small)', 'The same test works for two or more groups (r × c table) (2019 review; 2017 note). Expected count = row total × column total ÷ grand total (2017 note).'],
+  'cat|2|pair': ['McNemar test', 'Change in a proportion in the same subjects (before–after) or matched pairs: a 2 × 2 table of paired yes/no data (2019 review; Wikipedia).'],
+  'cat|3|pair': ['— (beyond this page)', 'Three or more paired proportions: one 2019 review names Cochran\'s Q test (not covered here).'],
+  'rel|norm|str': ['Pearson correlation coefficient r', 'Strength and direction of a <b>linear</b> relation between two numerical variables (2016 paper; Wikipedia). See the slider below.'],
+  'rel|skew|str': ['Spearman rank correlation ρ', 'Pearson\'s r computed on the ranks; non-parametric (Wikipedia; a 2019 review).'],
+  'rel|norm|pred': ['Linear regression', 'Predicts a dependent (outcome) variable y from an independent (predictor) variable x with a fitted straight line (2017 and 2018 papers; StatPearls; Wikipedia).'],
+  'rel|skew|pred': ['— (beyond this page)', 'Our sources name non-parametric regression only in passing; not covered here.'],
+};
+const TT_TABLE = [
+  ['Two independent groups', 'Unpaired t-test', 'Mann–Whitney U (Wilcoxon rank-sum)'],
+  ['Two paired measurements', 'Paired t-test', 'Wilcoxon signed-rank'],
+  ['Three or more independent groups', 'One-way ANOVA', 'Kruskal–Wallis'],
+  ['Three or more repeated measurements', 'Repeated-measures ANOVA', 'Friedman'],
+  ['Relationship of two variables', 'Pearson r', 'Spearman ρ'],
+];
+const TT_NOTE = 'The choice depends on the aim, the type and distribution of the data, the number of groups and whether the observations are paired (2019 and 2010 reviews). Parametric tests assume normally distributed data, equal variances and independent observations; when these fail, or for ordinal data, rank-based non-parametric tests are used (2015 and 2016 reviews; Wikipedia). One 2016 review says it is the sample means that must be normal. Categorical data: chi-square, Fisher\'s exact, McNemar (above). Table: 2019 review; 2014 notes; Wikipedia.';
+
+/* correlation patterns: key -> chip */
+const CO = {lin: 'Linear (set r)', curve: 'Curved (r near 0)'};
+const CO_NOTE = 'r runs from −1 (perfect inverse straight line) through 0 to +1 (perfect direct straight line); the closer to ±1, the stronger (Wikipedia; a 2016 paper). r² (coefficient of determination) is the share of the variation in one variable accounted for by the other: r = 0.8 gives 64 % (2016 paper; Wikipedia). Correlation describes direction and strength; regression predicts y from x with the best-fitting (least-squares) line y = b0 + b1·x (2018 note; StatPearls; Wikipedia); its slope equals r × SDy/SDx (Wikipedia). r measures only <b>straight-line</b> relations: a curved link can give r ≈ 0 (a 2026 paper; Wikipedia), and correlation does not imply causation (Wikipedia; a 2016 paper). Points are made up.';
+
+/* sample size presets: [key, chip, p %, d %, conf] */
+const SS_PRE = [['std', 'p 50 %, d 5 %, 95 %', 50, 5, '95'], ['wp', 'Wikipedia: p 50 %, d 1 %', 50, 1, '95'], ['low', 'p 10 %, d 3 % (made-up)', 10, 3, '95']];
+const SS_FACTORS = '<b>Sample size grows with:</b> higher confidence (smaller α) and higher power (smaller β); a smaller effect to be detected, or a narrower margin of error; and more variability (a larger SD, or a proportion nearer 50 %) — and it depends on the design (2013, 2016 and 2025 papers; Wikipedia). For a prevalence survey: <b>n = Z² × p (1 − p) ÷ d²</b>, with Z = 1.96 for 95 % confidence, p the expected proportion and d the absolute precision (margin of error) (a 2013 paper; Wikipedia; a 2009 survey). p = 50 % gives the largest n, the conservative choice (Wikipedia; a 2009 survey); d should suit p (a 2013 paper). Round up: a sample size is a whole number (Wikipedia).';
+
+const BASED = '<b>Based on:</b> open-access methodology papers — Indian Journal of Anaesthesia 2016 (statistical tools; sample size), Perspectives in Clinical Research 2015–2017 (p-values and CIs; clinical vs statistical significance; correlation; regression), Korean Journal of Anesthesiology 2015–2017 (t-test; non-parametric tests; ANOVA; CIs), Restorative Dentistry & Endodontics 2013–2018 (type I/II errors; chi-square and Fisher; non-parametric tests; SD/SE; regression), Annals of Cardiac Anaesthesia 2019 (choosing a test), Journal of Postgraduate Medicine 2025–2026 (P values and power; confidence; sample size; correlation and regression), Int J Ayurveda Res 2010, Gastroenterol Hepatol Bed Bench 2013 and an Indian immunisation survey (2009) (sample size) (Europe PMC / NCBI); NIST/SEMATECH e-Handbook (public domain); StatPearls (abstracts); Wikipedia.';
+const MODELS = '<b>Models used:</b> the power and confidence-interval drawings are schematics with a made-up population (mean 100, SD 10 or 15) and normal-curve areas; random samples come from a fixed pseudo-random generator; correlation points are made up.';
+
+/* ===================== CODE ===================== */
+const {$, T} = CM;
+$('lede').innerHTML = LEDE; $('based').innerHTML = BASED; $('models').innerHTML = MODELS;
+const fmt = (v, d) => isFinite(v) ? CM.mn((+v).toFixed(d)) : '—';
+/* standard normal CDF (Abramowitz–Stegun 7.1.26 erf approximation, |error| < 1.5e-7) */
+function Phi(z) { const t = 1 / (1 + .3275911 * Math.abs(z) / Math.SQRT2), y = 1 - (((((1.061405429 * t - 1.453152027) * t) + 1.421413741) * t - .284496736) * t + .254829592) * t * Math.exp(-z * z / 2); return z >= 0 ? .5 * (1 + y) : .5 * (1 - y); }
+const npdf = z => Math.exp(-z * z / 2) / Math.sqrt(2 * Math.PI);
+function rng(seed) { let a = seed >>> 0; return () => { a = (a + 0x6D2B79F5) >>> 0; let t = a; t = Math.imul(t ^ (t >>> 15), t | 1); t ^= t + Math.imul(t ^ (t >>> 7), t | 61); return ((t ^ (t >>> 14)) >>> 0) / 4294967296; }; }
+const gauss = r => { let u = 0, v = 0; while (u === 0) u = r(); v = r(); return Math.sqrt(-2 * Math.log(u)) * Math.cos(2 * Math.PI * v); };
+
+/* ---- decision table ---- */
+function drawDt(k) {
+  const [, tr, dc] = DT[k]; let s = '';
+  const X0 = 150, Y0 = 50, W = 170, H = 70;
+  s += T(X0 + W, 18, 'The truth (unknown)', 'h', 'middle') + T(X0 + W / 2, 40, 'H0 true', 'b', 'middle') + T(X0 + 1.5 * W, 40, 'H0 false', 'b', 'middle');
+  s += T(10, Y0 + H / 2 - 5, 'Do not', 'b', 'start') + T(10, Y0 + H / 2 + 14, 'reject H0', 'b', 'start') + T(10, Y0 + 1.5 * H + 4, 'Reject H0', 'b', 'start');
+  s += T(10, 210, 'Decision (rows) from the test', 's', 'start');
+  const lab = [[['Correct', '1 − α'], ['Type II error', 'β · false negative']], [['Type I error', 'α · false positive'], ['Correct', 'power = 1 − β']]];
+  for (let d = 0; d < 2; d++) for (let t = 0; t < 2; t++) {
+    const x = X0 + t * W, y = Y0 + d * H, on = t === tr && d === dc;
+    s += `<rect class="${on ? 'cellon' : 'cell'}" x="${x + 3}" y="${y + 3}" width="${W - 6}" height="${H - 6}" rx="6"/>` + T(x + W / 2, y + 30, lab[d][t][0], 'b', 'middle') + T(x + W / 2, y + 48, lab[d][t][1], 'm', 'middle');
+    if (on) s += `<rect class="sel" x="${x}" y="${y}" width="${W}" height="${H}" rx="8"/>`;
+  }
+  s += T(512, 210, 'schematic', 's', 'end');
+  $('dt-svg').innerHTML = s; $('dt-find').innerHTML = DT[k][3];
+}
+CM.toggles('dt-tg', Object.entries(DT).map(([k, v]) => [k, v[0]]), drawDt, 't1'); drawDt('t1');
+$('p-mean').innerHTML = P_MEAN;
+
+/* ---- power ---- */
+const PW = {a: '0.05', d: 5, n: 16}, SIG = 10;
+function power(d, n, a) { const se = SIG / Math.sqrt(n), z = ZA[a], c = z * se; return 1 - (Phi((c - d) / se) - Phi((-c - d) / se)); }
+function drawPw() {
+  const {a, d, n} = PW, se = SIG / Math.sqrt(n), c = ZA[a] * se, sx = CM.scale(-12, 18, 20, 500), Y0 = 190;
+  const dens = (x, m) => npdf((x - m) / se) / se, sy = p => Y0 - p * 150 / (npdf(0) / (SIG / 10));   /* fixed height scale: n = 100 fills */
+  const area = (x0, x1, m, cls) => { if (x1 <= x0) return ''; const pts = []; for (let i = 0; i <= 60; i++) { const x = x0 + (x1 - x0) * i / 60; pts.push([sx(x), sy(dens(x, m))]); } return `<path class="${cls}" d="M${sx(x0)} ${Y0} ${CM.path(pts).replace('M', 'L')} L${sx(x1)} ${Y0} Z"/>`; };
+  let s = CM.DEFS;
+  if (d) s += area(-c, c, d, 'beta') + area(c, 18, d, 'pwr') + area(-12, -c, d, 'pwr');
+  s += area(c, 18, 0, 'alph') + area(-12, -c, 0, 'alph');
+  const curve = m => { const pts = []; for (let x = -12; x <= 18.001; x += .1) pts.push([sx(x), sy(dens(x, m))]); return `<path class="curve" d="${CM.path(pts)}"/>`; };
+  s += curve(0) + curve(d).replace('class="curve"', 'class="curve dash"');
+  s += `<path class="axis" d="M20 ${Y0} L500 ${Y0}"/>`;
+  [-10, -5, 0, 5, 10, 15].forEach(v => { s += `<path class="axis" d="M${sx(v)} ${Y0} L${sx(v)} ${Y0 + 4}"/>` + T(sx(v), Y0 + 16, v, 's', 'middle'); });
+  s += T(260, Y0 + 34, 'difference in the sample mean (units)', 's', 'middle');
+  [c, -c].forEach(v => { if (v > -12 && v < 18) s += `<path class="vl" d="M${sx(v)} 40 L${sx(v)} ${Y0}"/>`; });
+  s += sx(c) < 390 ? T(sx(c) + 4, 36, `critical ±${fmt(c, 1)}`, 'm l', 'start') : T(sx(c) - 4, 36, `critical ±${fmt(c, 1)}`, 'm l', 'end');
+  const top0 = sy(dens(0, 0));
+  s += T(sx(0) - 6, Math.max(top0 - 6, 52), 'if H0 true', 'l s', 'end') + (d ? T(sx(d) + 6, Math.max(sy(dens(d, d)) - 6, 52), `if true difference = ${d}`, 'l s', 'start') : '');
+  s += T(500, 12, 'schematic', 's', 'end');
+  $('pw-svg').innerHTML = s;
+  const pwr = d ? power(d, n, a) : NaN;
+  $('pw-read').innerHTML = d ? `SE = σ/√n = 10/√${n} = ${fmt(se, 2)}; reject H0 when the sample difference is beyond ±${fmt(c, 2)} (= ${ZA[a]} × SE). With a true difference of ${d}: <b>power = ${fmt(100 * pwr, 0)} %</b>, β = ${fmt(100 * (1 - pwr), 0)} %, α = ${Math.round(100 * +a)} %.` : `True difference 0: H0 is true, so every rejection is a type I error — the hatched tails, α = ${Math.round(100 * +a)} % in total. Power is not defined.`;
+  /* power curve */
+  let p = ''; const px = CM.scale(0, 100, 50, 500), py = CM.scale(0, 1, 140, 20);
+  p += `<path class="axis" d="M50 20 L50 140 L500 140"/>`;
+  [0, .5, .8, 1].forEach(v => { p += `<path class="grid${v === .8 ? ' dash' : ''}" d="M50 ${py(v)} L500 ${py(v)}"/>` + T(44, py(v) + 4, Math.round(100 * v) + ' %', 's', 'end'); });
+  [0, 25, 50, 75, 100].forEach(v => { p += T(px(v), 156, v, 's', 'middle'); });
+  p += T(275, 178, 'sample size n', 's', 'middle') + T(56, 14, 'power', 's', 'start');
+  if (d) {
+    const pts = []; for (let m = 2; m <= 100; m++) pts.push([px(m), py(power(d, m, a))]);
+    p += `<path class="trace" d="${CM.path(pts)}"/><circle class="pt" cx="${px(n)}" cy="${py(pwr)}" r="5"/>`;
+  } else p += T(275, 80, 'no true difference: power undefined', 's', 'middle');
+  p += T(500, 34, '80 % (convention)', 's l', 'end');
+  $('pc-svg').innerHTML = p;
+}
+CM.toggles('pw-a', Object.keys(ZA).map(k => [k, 'α = ' + k]), k => { PW.a = k; drawPw(); }, '0.05');
+CM.slider('pw-sl', {id: 'd', label: 'True difference (units; SD 10)', min: 0, max: 10, step: 1, value: 5}, v => { PW.d = v; drawPw(); }).init();
+CM.slider('pw-sl', {id: 'n', label: 'Sample size n', min: 4, max: 100, step: 1, value: 16}, v => { PW.n = v; drawPw(); }).init();
+CM.key('pw-key', [['url(#hatch)', 'α: type I error (H0 true, rejected)', 'background:repeating-linear-gradient(45deg,var(--ink) 0 1.5px,transparent 1.5px 5px)'], ['--ink', 'β: type II error', 'opacity:.18'], ['--ink', 'power = 1 − β', 'opacity:.5']]);
+drawPw(); $('pw-note').textContent = PW_NOTE;
+
+/* ---- confidence intervals ---- */
+const CI = {lv: '95', n: 25, seed: 1}, MU = 100, SD = 15;
+function drawCi() {
+  const {lv, n} = CI, z = CIZ[lv], se = SD / Math.sqrt(n), r = rng(CI.seed * 7919 + n), sx = CM.scale(80, 120, 40, 500);
+  let s = '', miss = 0;
+  [80, 90, 100, 110, 120].forEach(v => { s += `<path class="grid" d="M${sx(v)} 20 L${sx(v)} 272"/>` + T(sx(v), 288, v, 's', 'middle'); });
+  s += `<path class="truth" d="M${sx(MU)} 14 L${sx(MU)} 274"/>` + T(sx(MU) + 4, 12, 'true mean 100', 'm l', 'start');
+  for (let i = 0; i < 20; i++) {
+    let m = 0; for (let j = 0; j < n; j++) m += MU + SD * gauss(r); m /= n;
+    const lo = m - z * se, hi = m + z * se, y = 26 + i * 12.4, ok = lo <= MU && MU <= hi; if (!ok) miss++;
+    s += `<path class="${ok ? 'ci' : 'cimiss'}" d="M${sx(Math.max(80, lo))} ${y} L${sx(Math.min(120, hi))} ${y}"/><circle class="pt" cx="${sx(m)}" cy="${y}" r="3"/>`;
+  }
+  s += T(512, 12, 'schematic', 's', 'end') + T(40, 12, 'dashed = misses', 's', 'start');
+  $('ci-svg').innerHTML = s;
+  $('ci-count').textContent = `${20 - miss} of 20 intervals contain the true mean (expected about ${Math.round(.2 * +lv)}).`;
+  $('ci-read').innerHTML = `Each line is one sample of n = ${n} (made-up population, mean 100, SD 15): its mean ± ${z} × SE, SE = 15/√${n} = ${fmt(se, 2)}, half-width ${fmt(z * se, 1)}. Over repeated samples about ${lv} % of such intervals contain the true value — that is what "${lv} % confidence" means; it is <b>not</b> a ${lv} % probability that one particular interval holds it (Wikipedia; 2016 and 2025 papers). 95 % CI ≈ mean ± 1.96 SE for a large sample (2013 note; Wikipedia). A higher confidence level widens the interval (population SD known, so z is used even for small n); four times the sample halves it (a 2025 paper; Wikipedia). A 95 % CI that excludes the "no difference" value matches p &lt; 0.05 (a 2025 paper; Wikipedia).`;
+}
+CM.toggles('ci-lv', Object.keys(CIZ).map(k => [k, k + ' %']), k => { CI.lv = k; drawCi(); }, '95');
+CM.slider('ci-sl', {id: 'cn', label: 'Sample size n', min: 4, max: 100, step: 1, value: 25}, v => { CI.n = v; drawCi(); }).init();
+$('ci-again').onclick = () => { CI.seed++; drawCi(); }; drawCi();
+
+/* ---- test chooser ---- */
+const TS = {aim: 'cmp', data: 'norm', grp: '2', pair: 'ind', rdata: 'norm', raim: 'str'};
+function rows() { return TS.aim === 'cmp' ? ['aim', 'data', 'grp', 'pair'] : ['aim', 'rdata', 'raim']; }
+function buildQ() {
+  const box = $('tq'); box.innerHTML = '';
+  rows().forEach(r => {
+    const d = document.createElement('div'); d.className = 'qrow'; d.innerHTML = `<span>${TQ[r][0]}</span><div class="chips" id="tq-${r}" aria-label="${TQ[r][0]}"></div>`; box.append(d);
+    CM.toggles('tq-' + r, TQ[r][1], k => { const was = TS[r]; TS[r] = k; if (r === 'aim' && was !== k) { buildQ(); const b = document.querySelector(`#tq-aim button[data-k="${k}"]`); if (b) b.focus(); } drawTt(); }, TS[r]);
+  });
+}
+function result() { return TS.aim === 'cmp' ? TR[`${TS.data}|${TS.grp}|${TS.pair}`] : TR[`rel|${TS.rdata}|${TS.raim}`]; }
+function drawTt() {
+  let s = CM.DEFS; const R = rows(), ys = R.map((_, i) => 36 + i * 64), sel = [];
+  R.forEach((r, i) => {
+    const opts = TQ[r][1], w = 500 / opts.length;
+    s += T(10, ys[i] - 14, TQ[r][0], 'h', 'start');
+    opts.forEach(([k, l], j) => {
+      const x = 10 + j * w, on = TS[r] === k; if (on) sel.push([x + (w - 8) / 2, ys[i]]);
+      s += `<rect class="${on ? 'nodeon' : 'node'}" x="${x}" y="${ys[i] - 6}" width="${w - 8}" height="30" rx="6"/>` + T(x + (w - 8) / 2, ys[i] + 13, l, on ? 'inv b' : '', 'middle');
+    });
+  });
+  const ry = 36 + R.length * 64;
+  for (let i = 0; i < sel.length; i++) { const a = sel[i], b = i + 1 < sel.length ? [sel[i + 1][0], sel[i + 1][1] - 6] : [260, ry - 6]; s += `<path class="flow" d="M${a[0]} ${a[1] + 24} L${b[0]} ${b[1] - 2}"/>`; }
+  const res = result();
+  s += `<rect class="sel" x="60" y="${ry - 6}" width="400" height="36" rx="8"/>` + T(260, ry + 17, res[0], 'b', 'middle');
+  s += T(512, 326, 'schematic', 's', 'end');
+  $('tt-svg').innerHTML = s;
+  $('tt-find').innerHTML = `<h3>${res[0]}</h3><p>${res[1]}</p>`;
+}
+buildQ(); drawTt();
+CM.table('tt-table', ['Situation', 'Parametric (normal data)', 'Non-parametric (skewed or ordinal)'], TT_TABLE);
+$('tt-note').textContent = TT_NOTE;
+
+/* ---- correlation ---- */
+const CO_ST = {k: 'lin', r: .7};
+const XS = (() => { const r = rng(11), x = [], e = []; for (let i = 0; i < 20; i++) { x.push(gauss(r)); e.push(gauss(r)); }
+  const st = a => { const m = a.reduce((p, q) => p + q, 0) / a.length; const c = a.map(v => v - m); const s = Math.sqrt(c.reduce((p, q) => p + q * q, 0) / (a.length - 1)); return c.map(v => v / s); };
+  const zx = st(x); const b = e.reduce((p, q, i) => p + q * zx[i], 0) / zx.reduce((p, q) => p + q * q, 0); const res = st(e.map((v, i) => v - b * zx[i]));   /* residual made orthogonal to x */
+  return {zx, res};
+})();
+function pearson(x, y) { const n = x.length, mx = x.reduce((a, b) => a + b, 0) / n, my = y.reduce((a, b) => a + b, 0) / n; let sxy = 0, sxx = 0, syy = 0; for (let i = 0; i < n; i++) { sxy += (x[i] - mx) * (y[i] - my); sxx += (x[i] - mx) ** 2; syy += (y[i] - my) ** 2; } return {r: sxy / Math.sqrt(sxx * syy), b1: sxy / sxx, b0: my - sxy / sxx * mx, mx, my, sx: Math.sqrt(sxx / (n - 1)), sy: Math.sqrt(syy / (n - 1))}; }
+function drawCo() {
+  const {k, r} = CO_ST; let x, y;
+  if (k === 'lin') { x = XS.zx.map(v => 50 + 10 * v); y = XS.zx.map((v, i) => 50 + 10 * (r * v + Math.sqrt(1 - r * r) * XS.res[i])); }
+  else { x = XS.zx.map(v => 50 + 10 * v); const q = XS.zx.map(v => v * v), c = q.reduce((a, v, i) => a + v * XS.zx[i], 0) / XS.zx.reduce((a, v) => a + v * v, 0); y = XS.zx.map((v, i) => 30 + 6 * (q[i] - c * XS.zx[i]) + 1.2 * XS.res[i]);   /* x² made uncorrelated with x, so r = 0 exactly */ }
+  const st = pearson(x, y), sx = CM.scale(15, 85, 50, 500), sy = CM.scale(15, 85, 260, 20);
+  let s = `<path class="axis" d="M50 20 L50 260 L500 260"/>`;
+  [20, 40, 60, 80].forEach(v => { s += `<path class="grid" d="M50 ${sy(v)} L500 ${sy(v)}"/>` + T(44, sy(v) + 4, v, 's', 'end') + T(sx(v), 276, v, 's', 'middle'); });
+  s += T(500, 292, 'x (predictor)', 's', 'end') + T(56, 14, 'y (outcome)', 's', 'start');
+  const clip = v => Math.max(15, Math.min(85, v));
+  x.forEach((v, i) => { if (v >= 15 && v <= 85 && y[i] >= 15 && y[i] <= 85) s += `<circle class="pt" cx="${sx(v)}" cy="${sy(y[i])}" r="4"/>`; });
+  const L = xx => st.b0 + st.b1 * xx; let xa = 15, xb = 85;
+  if (Math.abs(st.b1) > 1e-6) { const xs = [(15 - st.b0) / st.b1, (85 - st.b0) / st.b1].sort((a, b) => a - b); xa = Math.max(15, xs[0]); xb = Math.min(85, xs[1]); }
+  s += `<path class="trace" d="M${sx(xa)} ${sy(clip(L(xa)))} L${sx(xb)} ${sy(clip(L(xb)))}"/>`;
+  s += T(10, 296, 'schematic', 's', 'start');
+  $('co-svg').innerHTML = s;
+  const row = (l, v, f) => `<span>${l}</span><span class="v">${v}</span>` + (f ? `<span class="f">${f}</span>` : '');
+  const rr = +st.r.toFixed(2) || 0, b1 = Math.abs(st.b1) < .005 ? 0 : st.b1, ar = Math.abs(st.r), dir = st.r > .05 ? 'positive (direct)' : st.r < -.05 ? 'negative (inverse)' : 'none (no straight-line relation)';
+  $('co-res').innerHTML = row('r', fmt(rr, 2), dir) + row('r²', fmt(rr * rr, 2), `${fmt(100 * st.r * st.r, 0)} % of the variation in y accounted for by x`) + row('Regression line', `y = ${fmt(st.b0, 1)} ${b1 < 0 ? '−' : '+'} ${fmt(Math.abs(b1), 2)}·x`, `slope = r × SDy/SDx = ${fmt(rr, 2)} × ${fmt(st.sy, 1)}/${fmt(st.sx, 1)}`)
+    + (k === 'curve' ? '<span class="w">A clear U-shaped link, yet r is near 0: r measures only straight-line relations.</span>' : (ar === 1 ? '<span class="f" style="grid-column:1/-1">Perfect straight line: every point on the line.</span>' : ''));
+  $('co-sl').hidden = k !== 'lin';
+}
+CM.toggles('co-tg', Object.entries(CO), k => { CO_ST.k = k; drawCo(); }, 'lin');
+CM.slider('co-sl', {id: 'r', label: 'Correlation r', min: -1, max: 1, step: .05, value: .7, fmt: v => v.toFixed(2)}, v => { CO_ST.r = v; drawCo(); }).init();
+drawCo(); $('co-note').innerHTML = CO_NOTE;
+
+/* ---- sample size ---- */
+const SS = {p: 50, d: 5, cl: '95'};
+const nreq = (p, d, z) => z * z * p * (1 - p) / (d * d);
+let ssSl = [];
+function drawSs() {
+  const {p, d, cl} = SS, z = CIZ[cl], raw = nreq(p / 100, d / 100, z), n = Math.ceil(raw - 1e-9);
+  const row = (l, v, f) => `<span>${l}</span><span class="v">${v}</span>` + (f ? `<span class="f">${f}</span>` : '');
+  let h = row('Z', z, `${cl} % confidence`) + row('Z² × p(1 − p) ÷ d²', fmt(raw, 2), `${z}² × ${p / 100} × ${fmt(1 - p / 100, 2)} ÷ ${d / 100}²`) + row('Sample size n', n.toLocaleString('en-IN'), 'rounded up');
+  if (d >= p || d >= 100 - p) h += '<span class="w">The margin d is as large as p (or 1 − p): the estimate would be useless. Choose d according to p (a 2013 paper).</span>';
+  $('ss-res').innerHTML = h;
+  const sx = CM.scale(0, 100, 60, 500), nmax = nreq(.5, d / 100, z), sy = CM.scale(0, nmax * 1.1, 200, 20);
+  let s = `<path class="axis" d="M60 20 L60 200 L500 200"/>`;
+  [0, 25, 50, 75, 100].forEach(v => { s += `<path class="axis" d="M${sx(v)} 200 L${sx(v)} 204"/>` + T(sx(v), 216, v + ' %', 's', 'middle'); });
+  [.5, 1].forEach(f => { const v = nmax * f; s += `<path class="grid" d="M60 ${sy(v)} L500 ${sy(v)}"/>` + T(54, sy(v) + 4, Math.round(v).toLocaleString('en-IN'), 's', 'end'); });
+  const pts = []; for (let q = 1; q <= 99; q++) pts.push([sx(q), sy(nreq(q / 100, d / 100, z))]);
+  s += `<path class="trace" d="${CM.path(pts)}"/><circle class="pt" cx="${sx(p)}" cy="${sy(raw)}" r="5"/>`;
+  s += T(sx(p) + (p < 75 ? 8 : -8), sy(raw) - 8, 'n = ' + n.toLocaleString('en-IN'), 'm l', p < 75 ? 'start' : 'end');
+  s += T(280, 238, 'expected proportion p', 's', 'middle') + T(66, 14, 'n needed', 's', 'start') + T(500, 14, 'schematic', 's', 'end');
+  $('ss-svg').innerHTML = s;
+}
+ssSl = [CM.slider('ss-sl', {id: 'ssp', label: 'Expected proportion p', min: 1, max: 99, step: 1, value: 50, fmt: v => v + ' %'}, v => { SS.p = v; drawSs(); }),
+  CM.slider('ss-sl', {id: 'ssd', label: 'Absolute precision d (±)', min: 1, max: 20, step: 1, value: 5, fmt: v => v + ' %'}, v => { SS.d = v; drawSs(); })];
+ssSl.forEach(s => s.init());
+const ssClear = () => document.querySelectorAll('#ss-tg button').forEach(b => b.setAttribute('aria-pressed', 'false'));
+ssSl.forEach(s => s.el.addEventListener('input', ssClear));
+CM.toggles('ss-cl', Object.keys(CIZ).map(k => [k, k + ' %']), k => { SS.cl = k; ssClear(); drawSs(); }, '95');
+CM.toggles('ss-tg', SS_PRE.map(r => [r[0], r[1]]), k => {
+  const r = SS_PRE.find(q => q[0] === k); SS.p = r[2]; SS.d = r[3]; SS.cl = r[4];
+  ssSl[0].el.value = r[2]; ssSl[1].el.value = r[3]; ssSl.forEach(s => s.init());
+  document.querySelectorAll('#ss-cl button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.k === r[4]))); drawSs();
+}, 'std');
+drawSs(); $('ss-factors').innerHTML = SS_FACTORS;
+CM.swipeHints();
+</script>
+</body>
+</html>

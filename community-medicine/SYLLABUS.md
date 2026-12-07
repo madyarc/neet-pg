@@ -76,12 +76,12 @@ Source: NMC, *Competency Based Medical Education Curriculum 2024* (revised guide
 
 ### 6. Basic statistics and its applications
 
-- [ ] **CM6.1** Formulate research question for a study
-- [ ] **CM6.2** Describe and discuss the principles and demonstrate the methods of collection, classification, analysis, interpretation and presentation of statistical data *(skill)*
-- [ ] **CM6.3** Describe, discuss and demonstrate the application of elementary statistical methods including test of significance in various study designs *(skill)*
-- [ ] **CM6.4** Enumerate, discuss and demonstrate Common sampling techniques, simple statistical methods, frequency distribution, measures of central tendency and dispersion *(skill)*
+- [x] **CM6.1** Formulate research question for a study — *PICOT and FINER: [Describing Data: Scales, Charts, Averages, Spread and Sampling](biostatistics/data-description.html)*
+- [~] **CM6.2** Describe and discuss the principles and demonstrate the methods of collection, classification, analysis, interpretation and presentation of statistical data *(skill)* — *classification (scales), presentation (chart picker, frequency table, histogram, ogive), sampling and tests; no data-collection tools or forms: [Describing Data: Scales, Charts, Averages, Spread and Sampling](biostatistics/data-description.html), [Tests of Significance, Confidence Intervals, Correlation and Sample Size](biostatistics/tests-significance.html)*
+- [x] **CM6.3** Describe, discuss and demonstrate the application of elementary statistical methods including test of significance in various study designs *(skill)* — *p-value, type I and II errors, power, confidence intervals, test chooser, parametric and non-parametric tests, correlation and regression, sample size: [Tests of Significance, Confidence Intervals, Correlation and Sample Size](biostatistics/tests-significance.html)*
+- [x] **CM6.4** Enumerate, discuss and demonstrate Common sampling techniques, simple statistical methods, frequency distribution, measures of central tendency and dispersion *(skill)* — *probability and non-probability sampling, 30-cluster survey, frequency distribution, mean, median, mode, range, quartiles, SD, SE, CV: [Describing Data: Scales, Charts, Averages, Spread and Sampling](biostatistics/data-description.html)*
 - [ ] **CM6.5** Able to understand use of statistical software for the data analysis *(skill)*
-- [ ] **CM6.6** Perform descriptive statistics of a given data-set and interpret *(skill)*
+- [~] **CM6.6** Perform descriptive statistics of a given data-set and interpret *(skill)* — *calculator for mean, median, mode, quartiles, SD, SE and CV on typed numbers, normal curve and skew; no full data-set exercise: [Describing Data: Scales, Charts, Averages, Spread and Sampling](biostatistics/data-description.html)*
 
 ### 7. Epidemiology
 
