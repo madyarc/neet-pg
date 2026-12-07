@@ -1,0 +1,457 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<script>try{if(localStorage.getItem("neetpg-theme")==="dark")document.documentElement.dataset.theme="dark"}catch(e){}</script>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Hypertension: Work-up, Treatment and Emergencies</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="../assets/med.css">
+<style>
+/* tokens from med.css with their site meanings: --accent (the chosen step, drug or scenario), --mark (the selected point), --clin (a warning: emergency, contraindication). Bars are shades of --ink/--muted. No new colours. */
+#ih-svg{max-width:380px}
+svg.sch .nb{fill:var(--surface);stroke:var(--line);stroke-width:1.4}
+svg.sch .nbon{fill:var(--surface);stroke:var(--accent);stroke-width:3}
+svg.sch .bar{fill:var(--muted);fill-opacity:.4}
+svg.sch .baron{fill:var(--accent);fill-opacity:.55}
+svg.sch .pt{fill:var(--mark);stroke:var(--surface);stroke-width:2}
+svg.sch .lim{stroke:var(--clin);stroke-width:2;fill:none}
+svg.sch .path1{stroke:var(--accent);stroke-width:2.6;fill:none;stroke-linejoin:round}
+svg.sch .band{fill:var(--accent);fill-opacity:.13}
+.cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px}
+@media (max-width:640px){.cols{grid-template-columns:minmax(0,1fr)}}
+.cols ul,.prose ul{margin:4px 0 0;padding-left:20px}
+.chips.multi .chip[aria-pressed="true"]{background:var(--accent);color:var(--surface)}
+.verdict{display:block;font:700 18px var(--f-mono);margin-bottom:4px}
+.verdict.warn{color:var(--clin)}
+.flag{display:inline-block;font:600 12px var(--f-mono);border:1px solid var(--line);border-radius:6px;padding:1px 7px;margin-right:4px}
+.flag.hit{border-color:var(--clin);color:var(--clin)}
+</style>
+</head>
+<body>
+<div class="wrap">
+<nav class="back"><a href="../index.html">← General Medicine</a> <span class="muted">· Module 03: <a href="hypertension-classification-causes.html">Classification and causes</a> · <span aria-current="page">Treatment and emergencies</span></span></nav>
+
+<header class="stack">
+  <h1>Hypertension: Work-up, Treatment, Emergencies and Referral</h1>
+  <p class="lede" id="lede"></p>
+  <nav class="jump" aria-label="On this page"><span class="muted">On this page:</span> <a href="#h-work">Work-up tests</a> <a href="#h-life">Lifestyle</a> <a href="#h-plan">Start and target</a> <a href="#h-drug">Drug classes</a> <a href="#h-ihci">India: IHCI</a> <a href="#h-emerg">Emergency or urgency</a> <a href="#h-speed">How fast to lower</a> <a href="#h-refer">When to refer</a></nav>
+</header>
+
+<section class="block panel" aria-labelledby="h-work">
+  <h2 id="h-work">Work-up tests: what each one finds (GM8.11, GM8.12)</h2>
+  <div class="chips" id="wk-tg" aria-label="Test"></div>
+  <div class="ans prose" id="wk-out" aria-live="polite"></div>
+  <div class="cols">
+    <div class="stack">
+      <h3>ECG voltage: is it left ventricular hypertrophy?</h3>
+      <div class="chips" id="ecg-pre" aria-label="Example tracings"></div>
+      <div class="chips" id="ecg-sex" aria-label="Sex for the Cornell criterion"></div>
+      <div class="sliders" id="ecg-sl"></div>
+      <div class="ans prose" id="ecg-out" aria-live="polite"></div>
+    </div>
+    <div class="stack">
+      <h3>Kidney damage: eGFR and albuminuria</h3>
+      <div class="chips" id="kid-pre" aria-label="Example results"></div>
+      <div class="sliders" id="kid-sl"></div>
+      <div class="ans prose" id="kid-out" aria-live="polite"></div>
+    </div>
+  </div>
+  <p class="muted" id="wk-note"></p>
+</section>
+
+<section class="block panel" aria-labelledby="h-life">
+  <h2 id="h-life">Lifestyle: the first step in every plan (GM8.13)</h2>
+  <div class="chips" id="life-tg" aria-label="Measure"></div>
+  <div class="ans prose" id="life-out" aria-live="polite"></div>
+  <div class="stack">
+    <h3>Salt to sodium</h3>
+    <div class="sliders" id="salt-sl"></div>
+    <div class="ans prose" id="salt-out" aria-live="polite"></div>
+  </div>
+  <p class="muted" id="life-note"></p>
+</section>
+
+<section class="block panel" aria-labelledby="h-plan">
+  <h2 id="h-plan">When to start drugs and how low to go: five guidelines (GM8.13)</h2>
+  <div class="chips" id="plan-tg" aria-label="Guideline"></div>
+  <div class="ans prose" id="plan-out" aria-live="polite"></div>
+  <div class="scroll"><table id="plan-table"></table></div>
+  <p class="muted" id="plan-note"></p>
+</section>
+
+<section class="block panel" aria-labelledby="h-drug">
+  <h2 id="h-drug">Drug classes, contraindications and compelling indications (GM8.13)</h2>
+  <div class="chips" id="drug-tg" aria-label="Drug class"></div>
+  <div class="ans prose" id="drug-out" aria-live="polite"></div>
+  <p class="qt">Tick what applies to the patient:</p>
+  <div class="chips multi" id="ind-tg" aria-label="Patient features (choose any)"></div>
+  <div class="ans prose" id="ind-out" aria-live="polite"></div>
+  <p class="muted" id="drug-note"></p>
+</section>
+
+<section class="block panel" aria-labelledby="h-ihci">
+  <h2 id="h-ihci">India: the IHCI drug and dose protocol (GM8.13)</h2>
+  <div class="chips" id="ih-tg" aria-label="State protocol"></div>
+  <div class="step" id="ih-step"></div>
+  <div class="schbox"><svg class="fig sch fit" id="ih-svg" viewBox="0 0 300 236" role="img" aria-label="Step ladder of the chosen IHCI state protocol: drug and dose at each step, reviewed every 30 days"></svg></div>
+  <div class="prose find" id="ih-find" aria-live="polite"></div>
+</section>
+
+<section class="block panel" aria-labelledby="h-emerg">
+  <h2 id="h-emerg">Emergency, severe hypertension or neither? (GM8.5)</h2>
+  <div class="chips" id="tr-pre" aria-label="Example cases"></div>
+  <div class="sliders" id="tr-sl"></div>
+  <p class="qt">Any sign of acute organ damage? (tick all that apply)</p>
+  <div class="chips multi" id="tr-feat" aria-label="Acute organ damage"></div>
+  <div class="ans prose" id="tr-out" aria-live="polite"></div>
+  <div class="scroll"><table id="tr-table"></table></div>
+  <p class="muted" id="tr-note"></p>
+</section>
+
+<section class="block panel" aria-labelledby="h-speed">
+  <h2 id="h-speed">How fast to lower the pressure, and the exceptions (GM8.14)</h2>
+  <div class="chips" id="sp-tg" aria-label="Scenario"></div>
+  <div class="ans prose" id="sp-out" aria-live="polite"></div>
+  <div id="sp-chart">
+  <div class="schbox"><svg class="fig sch" id="sp-svg" viewBox="0 0 600 292" role="img" aria-label="Chart of systolic pressure against hours for the China 2024 principle: no more than 25% fall in the first hour, then 160/100 within 2 to 6 hours, then the target over 24 to 48 hours"></svg></div>
+  <div class="sliders" id="sp-sl"></div>
+  <div class="prose find" id="sp-find" aria-live="polite"></div>
+  </div>
+  <p class="muted" id="sp-nochart" hidden>The pressure–time chart shows only the general principle of China 2024 (citing ACC/AHA 2017) for emergencies without a compelling condition; ESH 2023 gives each scenario its own target, shown above.</p>
+  <h3>Intravenous drugs (ESH 2023 Table 25)</h3>
+  <div class="scroll"><table id="iv-table"></table></div>
+  <p class="muted" id="sp-note"></p>
+</section>
+
+<section class="block panel" aria-labelledby="h-refer">
+  <h2 id="h-refer">When to refer (GM8.19)</h2>
+  <div class="chips multi" id="rf-tg" aria-label="Patient features (choose any)"></div>
+  <div class="ans prose" id="rf-out" aria-live="polite"></div>
+  <p class="muted" id="rf-note"></p>
+</section>
+
+<footer>
+  <p id="based"></p>
+  <p id="models"></p>
+</footer>
+<!-- feedback -->
+<p class="feedback" style="margin:18px 0 0;padding:12px 14px;border:1px solid var(--line,#ccd);border-radius:10px;font-size:14px;line-height:1.5;color:var(--muted,#556)">Spotted a mistake, or something unclear? <a href="https://github.com/madyarc/neet-pg/issues/new?template=feedback.yml&amp;title=%5BHypertension%3A%20Work-up%2C%20Treatment%2C%20Emergencies%20and%20Referral%5D%20&amp;page=https%3A%2F%2Fmadyarc.github.io%2Fneet-pg%2Fmedicine%2Fcardiology%2Fhypertension-treatment-emergencies.html" target="_blank" rel="noopener"><b>Report it</b></a>: a short form on GitHub, with this page already filled in. No GitHub account? Sign up in a few seconds with your Google account. Signing in keeps out spam, and every report is checked against our sources, so your fix helps everyone. Reports are public: please don't include personal details.</p>
+<!-- /feedback -->
+</div>
+
+<script src="../assets/med.js"></script>
+<script>
+"use strict";
+/* ===================== DATA (checked in two sources unless attributed: sources-local/facts/fill-g03.md, Part B) ===================== */
+const LEDE = 'Pick a test and see what it finds in hypertension, check a tracing for LVH voltage and a kidney result for organ damage, compare when five guidelines start drugs and how low they aim, choose among the drug classes by contraindication and comorbidity, follow the IHCI drug ladder used in India, then decide whether a patient with a very high reading has an emergency and how fast the pressure may fall.';
+
+/* ---- work-up ---- */
+const WK = {
+  cbc: ['Haemoglobin / CBC', '<h3>Haemoglobin and haematocrit</h3><p>Part of the standard laboratory work-up (ESH 2023 Table 8). Anaemia is a clue to kidney disease (China 2024 table of renal parenchymal disease). In a suspected emergency, <b>haemoglobin, platelet count, LDH, haptoglobin, fibrinogen and a peripheral smear</b> look for microangiopathic haemolysis (ISH 2020; ESH 2023 Table 23).</p>'],
+  urine: ['Urine routine', '<h3>Urine: dipstick, UACR, microscopy</h3><p>First-voided morning urine: <b>dipstick in all patients</b>, urinary albumin/creatinine ratio, microscopy in selected patients (ESH 2023 Table 8; ISH 2020: dipstick is essential). <b>UACR detects and classifies CKD</b> (ESH 2023). Haematuria and proteinuria point to kidney disease as the cause (China 2024). In an emergency: UACR and microscopy for red cells, leucocytes and casts (ESH 2023 Table 23).</p>'],
+  cr: ['Creatinine, eGFR (BUN)', '<h3>Creatinine and eGFR</h3><p>Kidney damage can be both a cause and a consequence of hypertension, and is assessed with serum creatinine and eGFR plus albuminuria (ISH 2020). <b>Serum creatinine alone is an insensitive marker</b> of impairment (ESH 2023), so eGFR is calculated. HMOD thresholds: eGFR &lt;60 mL/min/1.73 m² or UACR &gt;30 mg/g (ESH 2023). <b>BUN (blood urea):</b> none of the open guidelines used here (ESH 2023, ISH 2020, WHO 2021, China 2024, Hypertension Canada 2025) lists it; they use creatinine with eGFR.</p>'],
+  lytes: ['Sodium, potassium', '<h3>Electrolytes</h3><p>Sodium and potassium are essential tests (ISH 2020; ESH 2023 Table 8). <b>Spontaneous or diuretic-provoked hypokalaemia</b> with muscle weakness or tetany suggests primary aldosteronism (ESH 2023; ISH 2020). Potassium above 5.5 mmol/L is a contraindication to ACE inhibitors, ARBs and MRAs (ESH 2023 Table 15), so the result also guides the drug choice. In an emergency, electrolytes are part of the first tests (ISH 2020).</p>'],
+  uric: ['Uric acid', '<h3>Serum uric acid</h3><p>Listed in the standard laboratory tests (ESH 2023 Table 8). Raised in about 25% of hypertensive patients, to be treated with diet and urate-influencing or urate-lowering drugs if symptomatic (ISH 2020). <b>Thiazide and loop diuretics raise it</b>; ACE inhibitors, ARBs, CCBs and β-blockers do not; ESH 2023 advises diuretics with caution in gout but not avoiding them if needed.</p>'],
+  ecg: ['ECG', '<h3>12-lead ECG</h3><p>Part of the routine evaluation of <b>every</b> hypertensive patient (ESH 2023): it measures heart rate and AV conduction, detects arrhythmias, ischaemia and infarction, and screens for <b>LVH</b>. ISH 2020: detects atrial fibrillation, LVH and ischaemic heart disease. In an emergency the ECG is done with fundoscopy (ISH 2020).</p>']
+};
+const WK_NOTE = 'The basic set for every patient (ISH 2020, "essential"): sodium, potassium, creatinine and eGFR, urine dipstick and a 12-lead ECG, with lipids and fasting glucose if available. ESH 2023 adds haemoglobin, glucose and HbA1c, lipids, uric acid, calcium and UACR. Echocardiography, carotid ultrasound, pulse-wave velocity and fundoscopy are extended tests. WHO 2021 suggests tests for comorbidity and secondary hypertension only when they do not delay starting treatment.';
+
+/* ---- ECG calculator ---- */
+const ECG = {sv1: 14, rv5: 18, sv3: 12, ravl: 6, sex: 'M'};
+const ECG_PRE = {norm: ['Normal voltage', 14, 18, 12, 6], high: ['High voltage', 24, 22, 22, 12], edge: ['Sokolow–Lyon exactly 35', 20, 15, 12, 8]};
+/* ---- kidney calculator ---- */
+const KID = {egfr: 95, uacr: 12};
+const KID_PRE = {ok: ['Normal', 95, 12], alb: ['Albuminuria only', 88, 120], low: ['Low eGFR only', 52, 18], both: ['Both', 44, 340]};
+
+/* ---- lifestyle ---- */
+const LIFE = {
+  wt: ['Weight', '<h3>Weight loss</h3><p>Each kilogram lost lowers systolic and diastolic BP by about <b>1 mmHg</b> (a meta-analysis of RCTs, ESH 2023); in hypertension with obesity a weight-reducing diet lowered BP by a mean of 4.5/3.2 mmHg (Hypertension Canada 2025). Modest weight loss through a low-calorie diet plus exercise is a key recommendation (ESH 2023). China 2024: aim for BMI 18.5–23.9 kg/m² (Chinese cut-offs).</p>'],
+  na: ['Sodium', '<h3>Sodium restriction</h3><p><b>Sodium 2.0 g = 87 mmol = salt (NaCl) 5.0 g</b> (ESH 2023). Aim for under 2 g sodium (about 5 g salt) a day: China 2024; WHO advises under 2 g sodium a day (as quoted by Hypertension Canada 2025). ESH 2023: a network meta-analysis found that limiting sodium to under 100 mmol (5.8 g salt) lowered BP by about 5/2 mmHg in hypertension. Most dietary sodium in a Western diet comes from processed food (Hypertension Canada 2025).</p>'],
+  k: ['Potassium', '<h3>Potassium</h3><p>Adequate potassium intake is desirable and excess should be avoided: the relation with BP is U-shaped (ESH 2023). China 2024 recommends 3500–4700 mg/day. Potassium above 5.5 mmol/L is a contraindication to ACE inhibitors, ARBs and MRAs (ESH 2023), so supplements need care.</p>'],
+  ex: ['Physical activity', '<h3>Activity and exercise</h3><p>At least <b>150 minutes a week</b> of leisure-time activity (ESH 2023); each 10 MET-hours a week lowered the risk of developing hypertension by 6%. Aerobic exercise lowers systolic BP by about 5–8 mmHg in hypertension (ESH 2023); moderate-intensity aerobic exercise 30–60 min/day, 5–7 days/week (China 2024). A daily bout is preferred to limit post-exercise hypotension (ESH 2023).</p>'],
+  alc: ['Alcohol', '<h3>Alcohol</h3><p>The risk of hypertension rises from about one to two drinks (10–20 g alcohol) a day (ESH 2023). Cutting alcohol close to abstinence lowered BP by 3.3/2.0 mmHg, in people drinking three or more drinks a day (ESH 2023). China 2024: men up to 20 g/day, women up to 10 g/day, preferably none, and no binge drinking.</p>'],
+  smk: ['Smoking', '<h3>Smoking</h3><p>Smoking is the single largest preventable cause of death and raises cardiovascular risk; each cigarette brings about 30 minutes of sympathetic activation and BP rise, and smoking can blunt β-blockers (ESH 2023). China 2024: stop smoking completely and avoid passive smoking.</p>'],
+  dash: ['Diet', '<h3>DASH diet</h3><p>The DASH diet (whole grains, fruit, vegetables, low-fat dairy) has the best-established BP-lowering effect among dietary patterns (ESH 2023); it lowered systolic BP by 6 and diastolic by 3 mmHg in people with high-normal BP, without weight change (Wikipedia). The Mediterranean diet also helps (ESH 2023).</p>']
+};
+const LIFE_NOTE = 'Lifestyle measures lower BP, help drugs work and reduce how many are needed, but adherence fades, so follow-up is part of the plan (ESH 2023). Effects are those the named source reports; they are not added together here.';
+
+/* ---- start and target ---- */
+const PLAN = {
+  who: ['WHO 2021', '<h3>WHO 2021: pharmacological treatment of hypertension in adults</h3><ul><li><b>Start</b> drugs at a confirmed ≥140/90; also with existing cardiovascular disease and SBP 130–139 (recommended); suggested at SBP 130–139 with high CV risk, diabetes or CKD.</li><li><b>Target</b> &lt;140/90 without comorbidities; SBP &lt;130 with known CVD (recommended) or in high-risk patients (suggested).</li><li><b>First line</b>: any of thiazide/thiazide-like, ACE inhibitor/ARB, long-acting dihydropyridine CCB; combination preferred, ideally a single pill.</li><li>Follow-up monthly after starting or changing drugs until at target, then every 3–6 months.</li></ul>'],
+  esh: ['ESH 2023', '<h3>ESH 2023</h3><ul><li><b>Start</b>: lifestyle advice <i>plus</i> drug treatment for all hypertensive patients, grade 1 included, whatever the CV risk.</li><li><b>Target</b>: first &lt;140/80 in most patients; then SBP ≤130 if tolerated, and an effort to reach 120–129/70–79 up to age 79 if well tolerated; ≥80 years and not frail: SBP &lt;150 first (130–139 may be considered).</li><li><b>Regimen</b>: a two-drug single pill for most, preferably an RAS blocker with a CCB or a thiazide-like diuretic; monotherapy for very-high-risk high-normal BP, the very old and frail, or low-risk grade 1 with BP only modestly above the treatment threshold.</li></ul>'],
+  esc: ['ESC 2024', '<h3>ESC 2024 (as summarised in open papers)</h3><ul><li><b>Classes</b>: non-elevated, elevated (120–139/70–89) and hypertension (≥140/90).</li><li><b>Start</b>: drugs for hypertension, and for elevated BP with high CVD risk and a confirmed ≥130/80 after 3 months of lifestyle measures.</li><li><b>Target</b>: SBP 120–129 for treated patients.</li><li><b>Regimen</b>: a single-pill double combination initially for most.</li></ul>'],
+  aha: ['ACC/AHA 2025', '<h3>2025 AHA/ACC (as summarised in open papers)</h3><ul><li><b>Start</b>: ≥130/80 with previous CVD, diabetes, CKD or a 10-year CVD risk ≥7.5%; with lower risk, drugs if BP stays ≥130/80 after 3–6 months of lifestyle measures.</li><li><b>Target</b>: &lt;130/80, with encouragement to reach &lt;120/80 for most adults (the 2025 update encourages systolic below 120).</li><li><b>Regimen</b>: two first-line agents as a single pill for stage 2.</li></ul>'],
+  can: ['Hypertension Canada 2025', '<h3>Hypertension Canada 2025</h3><ul><li><b>Definition</b> of hypertension ≥130/80; <b>drugs</b> are started at ≥140/90, and at SBP 130–139 with high cardiovascular risk.</li><li><b>Target</b>: systolic &lt;130 if tolerated.</li><li><b>Regimen</b>: low-dose two-drug combination, ideally a single pill, from ACE inhibitor/ARB, thiazide-like diuretic and long-acting DHP-CCB; a three-drug combination of the three if still above target.</li></ul>']
+};
+const PLAN_ROWS = [
+  ['WHO 2021', '≥140/90', '<140/90; SBP <130 with CVD', 'any of 3 classes; combination preferred'],
+  ['ESH 2023', 'all hypertension (≥140/90), with lifestyle', '<140/80 first; then 120–129/70–79 if tolerated (≤79 y)', 'two-drug single pill'],
+  ['ESC 2024', '≥140/90; elevated BP only with high CVD risk', 'SBP 120–129', 'single-pill double combination'],
+  ['ACC/AHA 2025', '≥130/80 with CVD, diabetes, CKD or risk ≥7.5%', '<130/80; encouraged <120/80', 'single pill for stage 2'],
+  ['Hypertension Canada 2025', '≥140/90; SBP 130–139 if high CV risk', 'SBP <130', 'low-dose two-drug combination']
+];
+const PLAN_NOTE = 'The guidelines differ on the numbers and the page does not pick one: WHO 2021 and ESH 2023 start at 140/90, ACC/AHA 2025 at 130/80 for higher-risk patients. Indian practice: the IHCI protocol below follows the WHO-aligned approach and diagnoses at ≥140/90. ESC 2024 and ACC/AHA 2025 are quoted through open papers about them, not their own texts.';
+
+/* ---- drug classes: key: [label, role, contraindications (ESH 2023 Table 15), notes] ---- */
+const DRUG = {
+  ace: ['ACE inhibitor', 'First-line class (WHO 2021: ACEi/ARB; ESH 2023). Block the conversion of angiotensin I to angiotensin II.', ['Pregnancy', 'Women planning pregnancy', 'Previous angioneurotic oedema', 'Severe hyperkalaemia (K⁺ >5.5 mmol/L)', 'Bilateral renal artery stenosis, or stenosis in a solitary kidney'], 'Common side effects: low BP, cough, hyperkalaemia, headache, dizziness, kidney impairment (Wikipedia); previous angioedema is a contraindication (ESH 2023). <b>Pregnancy:</b> WHO 2021 — drugs acting on the renin–angiotensin system (ACE inhibitors, ARBs, aliskiren) are "contraindicated for use during pregnancy" (serious fetal toxicity); "neither an ACEI or ARB should be given to pregnant women".'],
+  arb: ['ARB', 'First-line class (WHO 2021: ACEi/ARB; ESH 2023). Alternative when an ACE inhibitor causes cough or angioedema (StatPearls).', ['Pregnancy', 'Women planning pregnancy', 'Severe hyperkalaemia (K⁺ >5.5 mmol/L)', 'Bilateral renal artery stenosis, or stenosis in a solitary kidney'], 'Contraindicated in pregnancy and cautious in bilateral renal artery stenosis (StatPearls). Common adverse effects: dizziness, headache, hyperkalaemia (Wikipedia); also hypotension and renal impairment (StatPearls).'],
+  dhp: ['Dihydropyridine CCB', 'First-line class (WHO 2021: long-acting DHP-CCB; ESH 2023). Amlodipine is the first step of the IHCI protocol.', [], 'Cautious use (ESH 2023 Table 15): tachyarrhythmia, heart failure (HFrEF, class III or IV), pre-existing severe leg oedema. Peripheral oedema can occur in up to 70% of people taking a CCB (Wikipedia). In an untreated patient with an urgency, a DHP-CCB is the suggested oral choice (ESH 2023).'],
+  ndhp: ['Non-dihydropyridine CCB (verapamil, diltiazem)', 'Used for specific indications (angina, rate control); ESH 2023: a non-DHP CCB should not be combined with a β-blocker.', ['High-grade sino-atrial or AV block', 'Severe LV dysfunction (LVEF <40%), HFrEF', 'Bradycardia (heart rate <60/min)', 'Co-medication with significant P-gp or CYP3A4 interactions'], 'Cautious use: constipation (ESH 2023). Verapamil with a β-blocker risks severe bradycardia (Wikipedia).'],
+  thz: ['Thiazide / thiazide-like', 'First-line class (WHO 2021; ESH 2023; chlorthalidone in the IHCI protocol). Loop diuretics replace them when eGFR is below 30 (ESH 2023).', ['Hyponatraemia', 'CKD due to obstructive uropathy', 'Sulfonamide allergy'], 'Cautious use: gout, glucose intolerance, pregnancy, hypercalcaemia, hypokalaemia (ESH 2023). Electrolyte disturbances, hyperuricaemia and glucose intolerance are the main adverse effects (StatPearls); diuretics raise serum uric acid (ESH 2023).'],
+  bb: ['β-blocker', 'ESC 2024 (via review): not first-line for uncomplicated hypertension; recommended in combination when there is a compelling indication. ESH 2023 keeps β-blockers among its five major classes, to be used for guideline-directed indications at any step (angina, post-MI, HFrEF, AF, pregnancy hypertension).', ['Severe asthma', 'Any high-grade sino-atrial or AV block', 'Bradycardia (heart rate <60/min)'], 'Cautious use: asthma, glucose intolerance, athletes (ESH 2023). Wikipedia: guidelines advise against non-selective β-blockers in asthma. In phaeochromocytoma give an α-blocker first (ISH 2020).'],
+  mra: ['MRA (spironolactone, eplerenone)', 'Used for true resistant hypertension (ESH 2023) and in HFrEF.', ['Severe hyperkalaemia (K⁺ >5.5 mmol/L)', 'eGFR <30 mL/min/1.73 m²'], 'Eplerenone: cautious use with drugs interacting via P-gp or CYP3A4 (ESH 2023). Steroidal MRAs are the treatment of choice for primary aldosteronism that cannot be operated on (ESH 2023).']
+};
+const DRUG_NOTE = 'Contraindications are quoted from ESH 2023 Table 15 ("compelling contraindications"); the other guidelines named confirm the pregnancy and bilateral renal artery stenosis entries. Learning aid, not a prescribing tool.';
+/* compelling indications (ESH 2023): key: [chip, text] */
+const IND = {
+  ckd: ['CKD or albuminuria', 'RAS blocker (ACEi or ARB) first; with a CCB or thiazide-like diuretic if eGFR ≥45; loop diuretic replaces thiazide-like below 30 (ESH 2023).'],
+  dm: ['Diabetes', 'Treatment should include a RAS blocker, which prevents kidney complications more effectively than other classes; start with a dual combination (ESH 2023).'],
+  cad: ['Angina / coronary disease', 'β-blocker, DHP-CCB or non-DHP CCB are preferred for symptomatic angina; a DHP-CCB with a β-blocker if needed (ESH 2023).'],
+  mi: ['Recent MI', 'β-blocker improves prognosis and should be given unless contraindicated (ESH 2023).'],
+  hf: ['Heart failure (HFrEF)', 'Four classes in combination for HFrEF: ACE inhibitor or ARNI, β-blocker, steroidal MRA and SGLT2 inhibitor; all but SGLT2i also lower BP (ESH 2023).'],
+  af: ['Atrial fibrillation', 'β-blockers are listed for AF prevention, rhythm and rate control (ESH 2023 Table 16).'],
+  preg: ['Pregnancy or planning', '<b>ACE inhibitors and ARBs are contraindicated</b> (ESH 2023, WHO 2021). Severe hypertension in pregnancy needs hospital admission and gradual reduction to <160/105 (ESH 2023); labetalol or urapidil IV if persistent.'],
+  gout: ['Gout', 'Thiazide-like and loop diuretics raise uric acid; use with caution but do not avoid them if needed (ESH 2023).'],
+  old: ['Very old or frail', 'Initial monotherapy is recommended for very old and frail patients (ESH 2023).'],
+  asth: ['Asthma', 'Severe asthma is a contraindication to β-blockers and asthma needs caution (ESH 2023 Table 15).']
+};
+const IND_NONE = 'Tick a feature to see what ESH 2023 says. With none ticked: start with a two-drug single pill, an RAS blocker with a CCB or a thiazide-like diuretic (ESH 2023); WHO 2021 and Hypertension Canada 2025 give the same three classes.';
+
+/* ---- IHCI ---- */
+const IH = {
+  pb: ['Punjab protocol', [['Amlodipine 5 mg', 'start, review 30 d'], ['Amlodipine 10 mg', 'if uncontrolled'], ['+ Telmisartan 40 mg, then 80 mg', 'still uncontrolled'], ['+ Chlorthalidone 12.5 mg, then 25 mg', 'still uncontrolled']],
+    '<p>People diagnosed with hypertension are started on <b>amlodipine 5 mg</b> and reviewed every 30 days; uncontrolled BP → amlodipine 10 mg → add telmisartan 40 mg (then 80 mg) → add chlorthalidone 12.5 mg (then 25 mg). Control was 70% at the first step and 75% (cumulative) after amlodipine 10 mg among 33,450 people followed up in Punjab.</p>'],
+  mh: ['Maharashtra protocol', [['Amlodipine 5 mg', 'start, review 30 d'], ['+ Telmisartan 40 mg', 'if uncontrolled'], ['Telmisartan 80 mg', 'still uncontrolled'], ['Amlodipine 10 mg + chlorthalidone 6.25, 12.5 mg', 'further steps']],
+    '<p>Also starts with <b>amlodipine 5 mg</b>; uncontrolled BP → add telmisartan 40 mg and 80 mg → then amlodipine 10 mg and chlorthalidone 6.25 and 12.5 mg. Control was 76% at the first step and 81% after adding telmisartan 40 mg among 125,842 people followed up in Maharashtra.</p>']
+};
+const IH_NOTE = '<p class="muted">IHCI (India Hypertension Control Initiative, launched 2017 to strengthen the hypertension component of the national NCD programme in primary care; WHO HEARTS-aligned) uses drug- and dose-specific protocols; <b>all protocols start with amlodipine 5 mg except in CKD, where telmisartan is recommended</b>; the protocols include amlodipine, telmisartan (one state chose enalapril) and chlorthalidone or hydrochlorothiazide, and the second step differs by state (a 2024 analysis of Punjab and Maharashtra, 2018–2021). In the 15-state analysis the diagnostic threshold was ≥140/90 but the treatment protocol differed across states (BMJ Open 2025). An official MoHFW/ICMR protocol document was not available open, so the doses are those reported in the 2024 analysis. Baseline 2018–19 in nine districts: hypertension 24.1% of 29,227 adults aged 18–69; among them 52.4% aware, 40.8% treated, 14.5% controlled.</p>';
+
+/* ---- triage ---- */
+const FEAT = {
+  enc: 'Encephalopathy: lethargy, seizures, cortical blindness',
+  str: 'Acute stroke or intracerebral haemorrhage',
+  acs: 'Acute coronary syndrome',
+  pe: 'Acute pulmonary oedema or acute heart failure',
+  dis: 'Aortic dissection',
+  aki: 'Acute kidney injury',
+  mal: 'Malignant hypertension: bilateral retinal haemorrhages, cotton-wool spots, papilloedema',
+  tma: 'Thrombotic microangiopathy: haemolysis, low platelets',
+  ecl: 'Severe pre-eclampsia or eclampsia',
+  sym: 'Phaeochromocytoma or sympathomimetic drug toxicity with organ damage'
+};
+const TR_PRE = {a: ['196/118, no symptoms', 196, 118, []], b: ['220/130, drowsy, seizure', 220, 130, ['enc']], c: ['170/98, tearing chest pain, dissection', 170, 98, ['dis']], d: ['188/108, headache only', 188, 108, []], e: ['180/112, no symptoms', 180, 112, []], f: ['176/106, no symptoms', 176, 106, []]};
+const TR_THR = [['ESH 2023', 'severe (grade 3): ≥180 and/or ≥110, with acute symptomatic organ damage = emergency; without = "urgency"'], ['ISH 2020', 'no specific BP threshold defines an emergency; malignant hypertension is commonly >200/120'], ['2025 AHA/ACC', 'severe hypertension = >180 and/or >120 without acute organ damage ("urgency" term replaced); emergency = severe BP with acute organ injury'], ['China 2024', 'SBP >180 and/or DBP >120: look at once for new or worsening organ damage'], ['ESC 2024', 'only the emergency remains; "urgency" is dropped (as summarised in a 2024 review)']];
+const TR_NOTE = 'Organ damage, not the number, makes an emergency (ESH 2023, ISH 2020, StatPearls, Wikipedia). ESH 2023 adds that stroke, aortic dissection, acute heart failure, acute coronary syndrome and kidney failure are compatible with a relatively modest BP rise, and that the rate of rise matters at least as much as the level. The thresholds above differ by guideline; this tool applies each as quoted.';
+
+/* ---- speed ---- */
+const SP = {
+  mal: ['Malignant hypertension', 'Over several hours: reduce MAP by 20–25%', 'Labetalol, nicardipine, nitroprusside, urapidil', 'ESH 2023 Table 24'],
+  enc: ['Hypertensive encephalopathy', 'Immediately: reduce MAP by 20–25%', 'Labetalol, nicardipine, nitroprusside', 'ESH 2023 Table 24'],
+  acs: ['Acute coronary event', 'Immediately: SBP below 140 mmHg', 'Nitroglycerine, labetalol, urapidil', 'ESH 2023 Table 24'],
+  pe: ['Acute cardiogenic pulmonary oedema', 'Immediately: SBP below 140 mmHg', 'Nitroprusside or nitroglycerine, with a loop diuretic; urapidil (with a loop diuretic)', 'ESH 2023 Table 24'],
+  dis: ['Acute aortic dissection', 'Immediately: SBP below 120 mmHg and heart rate below 60/min (China 2024: SBP 110–120, heart rate below 60)', 'Esmolol AND nitroprusside, nitroglycerine or nicardipine; labetalol or metoprolol', 'ESH 2023 Table 24; China 2024'],
+  ecl: ['Eclampsia, severe pre-eclampsia, HELLP', 'Immediately: SBP below 160 and DBP below 105 mmHg (China 2024 for severe pre-eclampsia, eclampsia and phaeochromocytoma crisis: SBP below 140 in the first hour)', 'Labetalol or nicardipine, with magnesium sulphate; consider delivery', 'ESH 2023 Table 24; China 2024'],
+  stk: ['Acute ischaemic stroke', 'Do not rush: BP up to 220/120 is generally tolerated for certain periods (ISH 2020); ESH 2023: do not start BP-lowering when BP is below 220/120 during the first 72 h; if BP is markedly raised (≥220/120), consider a cautious, slow fall of about 15% over 24 h. If thrombolysis or thrombectomy is given: below 180/105 for at least 24 h; no benefit from SBP below 130 (ESH 2023).', 'Individualised', 'ISH 2020; ESH 2023'],
+  ich: ['Intracerebral haemorrhage', 'Slow, moderate reductions are preferable to intensive targets; with SBP ≥220 a cautious reduction to SBP below 180, possibly intravenous, seems wisest; a fall of more than 60 mmHg was linked to a worse prognosis (ESH 2023).', 'Individualised', 'ESH 2023'],
+  gen: ['General principle (China 2024, citing ACC/AHA 2017)', 'SBP down by no more than 25% in the first hour, then to 160/100 within 2–6 hours, then cautiously to the target over 24–48 hours; not for aortic dissection, severe pre-eclampsia, eclampsia or phaeochromocytoma crisis (China 2024). Chart below.', 'See the intravenous drug table below', 'China 2024, citing the 2017 ACC/AHA guideline'],
+  phe: ['Phaeochromocytoma, sympathomimetic toxicity', 'Phentolamine (α-blocker) first; β-blockers only after α-blockade; benzodiazepines first in amphetamine, sympathomimetic or cocaine toxicity (ISH 2020).', 'Phentolamine; nitroprusside or urapidil; nicardipine or clonidine if more is needed', 'ISH 2020']
+};
+const SP_NOTE = 'The guidelines differ: ESH 2023 sets the targets above by scenario; <b>China 2024</b> (citing the 2017 ACC/AHA guideline) advises that for most emergencies SBP should fall by <b>no more than 25% in the first hour</b>, then to 160/100 within 2–6 hours and cautiously to the target over 24–48 hours, except aortic dissection and severe pre-eclampsia, eclampsia or phaeochromocytoma crisis. Wikipedia gives a fall of the mean arterial pressure by no more than 25% within 8 hours. <b>Rapid uncontrolled lowering is not recommended</b> (ESH 2023): aggressive lowering risks stroke, blindness and kidney failure (Wikipedia). The 2025 AHA/ACC statement that stroke, haemorrhage and pregnancy have their own pathways is quoted through a review; its own numbers are not given here. <b>Urgency (no organ damage):</b> oral drugs, gradual lowering over 24–48 h, no hospital admission usually; a DHP-CCB is suggested in an untreated patient; sublingual nifedipine should be avoided (ESH 2023; Wikipedia).';
+const IV = [
+  ['Esmolol', '1 min', '10–30 min', 'AV block (2nd, 3rd degree), systolic heart failure, asthma, bradycardia'],
+  ['Labetalol (not available in some countries)', '5–10 min', '3–6 h', 'AV block (2nd, 3rd degree), systolic heart failure, asthma, bradycardia'],
+  ['Nicardipine', '5–15 min', '4–6 h', 'liver failure'],
+  ['Clevidipine', '2 min', '10 min', 'headache, reflex tachycardia (adverse effects)'],
+  ['Nitroglycerine', '1–5 min', '5–10 min', 'headache, reflex tachycardia (adverse effects)'],
+  ['Nitroprusside', 'immediate', '1–3 min', 'liver or kidney failure (relative); cyanide intoxication (adverse effect)'],
+  ['Urapidil', '3–5 min', '4–6 h', '—'],
+  ['Phentolamine', '1–2 min', '10–30 min', 'tachyarrhythmia, chest pain (adverse effects)']
+];
+
+/* ---- referral ---- */
+const RF = {
+  sec: ['Suspected secondary hypertension', 'Patients in whom secondary hypertension is suspected (ESH 2023 Table 12); ISH 2020: refer to a specialist centre with the expertise and resources.'],
+  young: ['Under 40 with grade 2–3', 'Young patients (<40 years) with grade 2 or 3 hypertension, to exclude secondary hypertension (ESH 2023).'],
+  sudden: ['Sudden onset or worsening', 'Sudden onset or aggravation of hypertension when BP was previously normal (ESH 2023).'],
+  res: ['Resistant hypertension', 'Treatment-resistant hypertension (ESH 2023): BP ≥140/90 on the maximum tolerated three-drug combination of an RAS blocker, a CCB and a thiazide-like diuretic, confirmed by ABPM or HBPM, after excluding poor adherence and secondary causes; Hypertension Canada 2025: screen for secondary causes and consider specialist care.'],
+  hmod: ['Need for fuller organ-damage assessment', 'More detailed assessment of HMOD that might change treatment (ESH 2023).'],
+  emerg: ['Hypertensive emergency', 'Hypertensive emergencies: inpatient care will usually be needed (ESH 2023); an early follow-up, then at least monthly visits with a hypertension specialist or specialist centre once stable (ESH 2023).'],
+  goal: ['Not at goal on the protocol', 'WHO 2021 (algorithm): "If BP is not at goal, refer to a specialist."']
+};
+const RF_NONE = 'None of the referral triggers ticked: manage in primary care, with monthly follow-up after starting or changing drugs until at target, then every 3–6 months once controlled (WHO 2021).';
+const RF_NOTE = 'ESH 2023 notes that most hypertensive patients are managed in primary care, and that where care happens also depends on the health system of each country.';
+
+const BASED = '<b>Based on:</b> 2023 ESH Guidelines (J Hypertens 2023, open access); 2020 ISH Global Hypertension Practice Guidelines (J Hypertens 2020); WHO Guideline for the pharmacological treatment of hypertension in adults (2021); Hypertension Canada guideline 2025 (CMAJ); China hypertension guideline 2024 (Chin Med J); the 2025 AHA/ACC and 2024 ESC guidelines through open papers about them; India Hypertension Control Initiative analyses (Glob Heart 2024; BMC Public Health 2025; BMJ Open 2025; J Hum Hypertens 2025); StatPearls (abstracts); Wikipedia (current wikitext checked for OpenStax/Lumen/Boundless citations).';
+const MODELS = '<b>Models used:</b> the IHCI ladder and the pressure-time chart are schematic. The chart draws only the China 2024 principle (25% / 160/100 / 24–48 h) for the starting pressure you set; it is not a prescription. The triage tool and the drug and referral lists apply the quoted statements; they are learning aids, not prescribing tools. Doses are shown only where a named guideline gives them (IHCI protocols as reported in 2024).';
+
+/* ===================== CODE ===================== */
+const {$, T} = Med;
+$('lede').innerHTML = LEDE; $('based').innerHTML = BASED; $('models').innerHTML = MODELS;
+$('wk-note').innerHTML = WK_NOTE; $('life-note').innerHTML = LIFE_NOTE; $('plan-note').innerHTML = PLAN_NOTE; $('drug-note').innerHTML = DRUG_NOTE; $('tr-note').innerHTML = TR_NOTE; $('sp-note').innerHTML = SP_NOTE; $('rf-note').innerHTML = RF_NOTE;
+
+/* ---- work-up ---- */
+const WS = {k: 'cbc'};
+Med.toggles('wk-tg', Object.entries(WK).map(([k, v]) => [k, v[0]]), k => { WS.k = k; $('wk-out').innerHTML = WK[k][1]; }, 'cbc'); $('wk-out').innerHTML = WK.cbc[1];
+
+/* ---- ECG calculator ---- */
+function drawEcg() {
+  const sl = ECG.sv1 + ECG.rv5, co = ECG.sv3 + ECG.ravl, lim = ECG.sex === 'M' ? 28 : 20;
+  const f = (ok, txt) => `<span class="flag${ok ? ' hit' : ''}">${ok ? 'met' : 'not met'}</span>${txt}`;
+  $('ecg-out').innerHTML = `<p>${f(sl > 35, ` Sokolow–Lyon S V1 + R V5 = <b>${sl} mm</b> (LVH if &gt;35 mm)`)}</p><p>${f(ECG.ravl >= 11, ` R wave aVL = <b>${ECG.ravl} mm</b> (LVH if ≥11 mm)`)}</p><p>${f(co > lim, ` Cornell S V3 + R aVL = <b>${co} mm</b> (LVH if &gt;${lim} mm in ${ECG.sex === 'M' ? 'men' : 'women'})`)}</p><p class="note">Criteria: ESH 2023 Table 11. Echocardiography is more sensitive than ECG for LVH (ESH 2023).</p>`;
+}
+const ecgSl = {};
+for (const [id, lab, max] of [['sv1', 'S in V1', 40], ['rv5', 'R in V5', 40], ['sv3', 'S in V3', 40], ['ravl', 'R in aVL', 25]])
+  ecgSl[id] = Med.slider('ecg-sl', {id: 'ecg-' + id, label: lab + ' (mm)', min: 0, max, step: 1, value: ECG[id], fmt: v => v + ' mm'}, v => { ECG[id] = v; drawEcg(); });
+Object.values(ecgSl).forEach(s => s.init());
+Med.toggles('ecg-pre', Object.entries(ECG_PRE).map(([k, v]) => [k, v[0]]), k => { const p = ECG_PRE[k]; ['sv1', 'rv5', 'sv3', 'ravl'].forEach((id, i) => { ECG[id] = p[i + 1]; ecgSl[id].set(p[i + 1]); }); }, 'norm');
+Med.toggles('ecg-sex', [['M', 'Man'], ['W', 'Woman']], k => { ECG.sex = k; drawEcg(); }, 'M');
+drawEcg();
+
+/* ---- kidney calculator ---- */
+function drawKid() {
+  const lo = KID.egfr < 60, hi = KID.uacr > 30;
+  $('kid-out').innerHTML = `<span class="verdict${lo || hi ? ' warn' : ''}">${lo || hi ? 'Kidney HMOD' : 'No kidney HMOD'}</span><p><span class="flag${lo ? ' hit' : ''}">${lo ? 'met' : 'not met'}</span> eGFR <b>${KID.egfr}</b> (organ damage if &lt;60 mL/min/1.73 m²)</p><p><span class="flag${hi ? ' hit' : ''}">${hi ? 'met' : 'not met'}</span> UACR <b>${KID.uacr} mg/g</b> (organ damage if &gt;30 mg/g)</p><p class="note">Thresholds: ESH 2023 Table 11. Both tests are in the basic screen for every hypertensive patient (ESH 2023 Table 9).</p>`;
+}
+const kEg = Med.slider('kid-sl', {id: 'egfr', label: 'eGFR', min: 15, max: 120, step: 1, value: KID.egfr, fmt: v => v + ' mL/min/1.73 m²'}, v => { KID.egfr = v; drawKid(); });
+const kUa = Med.slider('kid-sl', {id: 'uacr', label: 'UACR', min: 0, max: 400, step: 1, value: KID.uacr, fmt: v => v + ' mg/g'}, v => { KID.uacr = v; drawKid(); });
+kEg.init(); kUa.init();
+Med.toggles('kid-pre', Object.entries(KID_PRE).map(([k, v]) => [k, v[0]]), k => { const p = KID_PRE[k]; kEg.set(p[1]); kUa.set(p[2]); }, 'ok');
+drawKid();
+
+/* ---- lifestyle ---- */
+Med.toggles('life-tg', Object.entries(LIFE).map(([k, v]) => [k, v[0]]), k => { $('life-out').innerHTML = LIFE[k][1]; }, 'wt'); $('life-out').innerHTML = LIFE.wt[1];
+const saltSl = Med.slider('salt-sl', {id: 'salt', label: 'Salt (NaCl) eaten per day', min: 2, max: 15, step: 0.5, value: 9, fmt: v => v.toFixed(1) + ' g'}, v => {
+  const na = v * 0.4;
+  $('salt-out').innerHTML = `<p><b>${v.toFixed(1)} g salt ≈ ${na.toFixed(1)} g sodium</b> (ESH 2023: sodium 2.0 g = salt 5.0 g, so sodium = 0.4 × salt). ${na < 2 ? 'Under' : na === 2 ? 'At' : 'Above'} the 2 g sodium a day that China 2024 and WHO (as quoted by Hypertension Canada 2025) advise.</p>`;
+});
+saltSl.init(); saltSl.set(9);
+
+/* ---- plan ---- */
+Med.toggles('plan-tg', Object.entries(PLAN).map(([k, v]) => [k, v[0]]), k => { $('plan-out').innerHTML = PLAN[k][1]; }, 'who'); $('plan-out').innerHTML = PLAN.who[1];
+Med.table('plan-table', ['Guideline', 'Start drugs', 'Target', 'First regimen'], PLAN_ROWS);
+
+/* ---- drug classes ---- */
+function showDrug(k) {
+  const [l, role, ci, notes] = DRUG[k];
+  $('drug-out').innerHTML = `<h3>${l}</h3><p>${role}</p><p><b>Contraindications (ESH 2023 Table 15):</b></p>${ci.length ? '<ul>' + ci.map(x => '<li>' + x + '</li>').join('') + '</ul>' : '<p>None listed (ESH 2023 Table 15)</p>'}<p>${notes}</p>`;
+}
+Med.toggles('drug-tg', Object.entries(DRUG).map(([k, v]) => [k, v[0].split(' (')[0]]), showDrug, 'ace'); showDrug('ace');
+const IS = new Set();
+function drawInd() {
+  const box = $('ind-tg');
+  if (!box.children.length) {
+    for (const [k, v] of Object.entries(IND)) {
+      const b = document.createElement('button'); b.className = 'chip'; b.type = 'button'; b.textContent = v[0]; b.setAttribute('aria-pressed', 'false');
+      b.onclick = () => { IS.has(k) ? IS.delete(k) : IS.add(k); b.setAttribute('aria-pressed', String(IS.has(k))); drawInd(); };
+      box.append(b);
+    }
+  }
+  const sel = Object.keys(IND).filter(k => IS.has(k));
+  $('ind-out').innerHTML = sel.length ? '<ul>' + sel.map(k => `<li><b>${IND[k][0]}:</b> ${IND[k][1]}</li>`).join('') + '</ul>' : '<p>' + IND_NONE + '</p>';
+}
+drawInd();
+
+/* ---- IHCI ladder ---- */
+const HS = {k: 'pb', s: 0};
+function drawIh() {
+  const [, steps, txt] = IH[HS.k];
+  let s = Med.DEFS;
+  const bx = i => i % 2 ? 162 : 6, by = i => i < 2 ? 6 : 124, bw = 132, bh = 88;
+  steps.forEach(([d, w], i) => {
+    const x = bx(i), y = by(i), on = i === HS.s;
+    s += `<rect class="${on ? 'nbon' : 'nb'}" x="${x}" y="${y}" width="${bw}" height="${bh}" rx="8"/>`;
+    const words = d.split(' '), lines = []; let cur = '';
+    words.forEach(wd => { if ((cur + ' ' + wd).trim().length > 16) { lines.push(cur); cur = wd; } else cur = (cur + ' ' + wd).trim(); });
+    lines.push(cur);
+    s += T(x + 12, y + 17, 'Step ' + (i + 1), 's', 'start');
+    lines.forEach((ln, j) => s += T(x + bw / 2, y + 36 + j * 15, ln, on ? 'b' : '', 'middle'));
+    s += T(x + bw / 2, y + bh - 8, w, 's', 'middle');
+    if (i === 0 || i === 2) s += `<path class="flow" d="M${x + bw + 2} ${y + bh / 2} L${bx(i + 1) - 4} ${y + bh / 2}"/>`;
+    if (i === 1) s += `<path class="flow" d="M${x + bw / 2} ${y + bh + 2} L${x + bw / 2} ${y + bh + 15} L${bx(2) + bw / 2} ${y + bh + 15} L${bx(2) + bw / 2} ${by(2) - 4}"/>`;
+  });
+  s += T(294, 228, 'review every 30 days; schematic', 's', 'end');
+  $('ih-svg').innerHTML = s;
+  $('ih-find').innerHTML = txt + IH_NOTE;
+}
+Med.toggles('ih-tg', Object.entries(IH).map(([k, v]) => [k, v[0]]), k => { HS.k = k; HS.s = 0; goIh(0); }, 'pb');
+const goIh = Med.stepper('ih-step', ['Step 1', 'Step 2', 'Step 3', 'Step 4'], () => drawIh(), HS);
+
+/* ---- triage ---- */
+const TS = {s: 196, d: 118, f: new Set()};
+function drawTr() {
+  const any = TS.f.size > 0, sev = TS.s > 180 || TS.d > 120, g3 = TS.s >= 180 || TS.d >= 110;
+  let v, w = false, t;
+  if (any) { v = 'Hypertensive emergency'; w = true; t = 'Acute organ damage with a raised BP: admit for monitored, usually intravenous, treatment (ESH 2023, ISH 2020, StatPearls). ' + (g3 ? '' : 'The reading is below the ESH grade 3 line (≥180/110), but ESH 2023 notes that stroke, aortic dissection, acute heart failure, acute coronary syndrome and kidney failure are compatible with a relatively modest BP increase, and ISH 2020 gives no BP threshold. ') + 'Next: pick the scenario below for the speed and the drugs.'; }
+  else if (sev) { v = 'Severe hypertension, no acute organ damage'; t = 'ESH 2023 calls severe (grade 3) hypertension without acute organ damage a hypertensive urgency; ISH 2020: not an emergency, usually oral treatment; 2025 AHA/ACC calls it severe hypertension and ESC 2024 drops the term. Usually not admitted: oral drugs, gradual lowering over 24–48 h (ESH 2023), look for a cause and organ damage, and follow up early. Do not give sublingual nifedipine (ESH 2023).'; }
+  else if (g3) { v = 'Grade 3, no acute organ damage'; t = 'ESH 2023 calls this a hypertensive urgency (severe = grade 3, ≥180 and/or ≥110). It is below the 2025 AHA/ACC and China 2024 severe-hypertension line (>180 and/or >120). Oral drugs, gradual lowering over 24–48 h, look for organ damage, early follow-up (ESH 2023).'; }
+  else { v = 'Below the severe-hypertension lines'; t = 'No acute organ damage and below the ≥180/110 (ESH), >180/>120 (AHA/ACC, China 2024) lines. Classify and manage as on the previous section.'; }
+  $('tr-out').innerHTML = `<span class="verdict${w ? ' warn' : ''}">${v}</span><p><b>${TS.s}/${TS.d}</b> mmHg. ${t}</p>`;
+}
+const trS = Med.slider('tr-sl', {id: 'trs', label: 'Systolic BP', min: 120, max: 260, step: 1, value: TS.s, fmt: v => v + ' mmHg'}, v => { TS.s = v; drawTr(); });
+const trD = Med.slider('tr-sl', {id: 'trd', label: 'Diastolic BP', min: 60, max: 150, step: 1, value: TS.d, fmt: v => v + ' mmHg'}, v => { TS.d = v; drawTr(); });
+trS.init(); trD.init();
+const featBox = $('tr-feat'); featBox.classList.add('chips');
+const featBtn = {};
+for (const [k, l] of Object.entries(FEAT)) {
+  const b = document.createElement('button'); b.className = 'chip'; b.type = 'button'; b.textContent = l; b.setAttribute('aria-pressed', 'false'); featBtn[k] = b;
+  b.onclick = () => { TS.f.has(k) ? TS.f.delete(k) : TS.f.add(k); b.setAttribute('aria-pressed', String(TS.f.has(k))); drawTr(); };
+  featBox.append(b);
+}
+Med.toggles('tr-pre', Object.entries(TR_PRE).map(([k, v]) => [k, v[0]]), k => {
+  const p = TR_PRE[k]; TS.f = new Set(p[3]); for (const [kk, b] of Object.entries(featBtn)) b.setAttribute('aria-pressed', String(TS.f.has(kk)));
+  trS.set(p[1]); trD.set(p[2]);
+}, 'a');
+Med.table('tr-table', ['Guideline', 'What it says'], TR_THR);
+drawTr();
+
+/* ---- speed ---- */
+const SS = {k: 'mal', s: 200};
+function drawSp() {
+  const [l, tgt, first, src] = SP[SS.k];
+  const ch = SS.k === 'gen'; $('sp-chart').hidden = !ch; $('sp-nochart').hidden = ch;
+  $('sp-out').innerHTML = `<h3>${l}</h3><ul><li><b>BP:</b> ${tgt}</li><li><b>Drugs named:</b> ${first}</li></ul><p class="note">${src}. Hospital care, short half-life intravenous drug, continuous monitoring (ESH 2023).</p>`;
+}
+Med.toggles('sp-tg', Object.entries(SP).map(([k, v]) => [k, v[0]]), k => { SS.k = k; drawSp(); }, 'mal'); drawSp();
+/* China 2024 principle chart */
+function drawChart() {
+  const s0 = SS.s, lim = Math.round(s0 * 0.75), x = h => h <= 6 ? 50 + h * 40 : 290 + (h - 6) * 6.2, y = v => 240 - (v - 100) * 200 / 170;
+  let s = '';
+  for (const v of [100, 140, 180, 220, 260]) s += `<path class="grid" d="M50 ${y(v).toFixed(1)} L560 ${y(v).toFixed(1)}"/>` + T(44, y(v) + 4, v, 's', 'end');
+  for (const h of [0, 1, 2, 6, 12, 24, 48]) s += `<path class="axis" d="M${x(h)} 240 L${x(h)} 245"/>` + T(x(h), 258, h + ' h', 's', 'middle');
+  const p2 = Math.max(160, lim);
+  s += `<rect class="band" x="${x(24)}" y="${y(140).toFixed(1)}" width="${x(48) - x(24)}" height="${(y(120) - y(140)).toFixed(1)}"/>` + T(x(48), y(120) + 16, 'target zone (individualised; position schematic)', 's', 'end');
+  s += `<path class="path1" d="M${x(0)} ${y(s0).toFixed(1)} L${x(2)} ${y(p2).toFixed(1)} L${x(6)} ${y(160).toFixed(1)} L${x(24)} ${y(130).toFixed(1)}"/>`;
+  s += `<path class="lim dash" d="M${x(0)} ${y(lim).toFixed(1)} L${x(2)} ${y(lim).toFixed(1)}"/>`;
+  s += `<circle class="pt" cx="${x(0)}" cy="${y(s0).toFixed(1)}" r="6"/>` + T(x(0) + 10, y(s0) + 4, 'start ' + s0, 'm', 'start');
+  s += T(x(2) + 8, y(lim) + (lim < 160 ? 16 : -8), `lowest allowed at 1 h: ${lim}`, 'c', 'start');
+  s += T(x(6) + 8, y(160) - 8, '160/100 by 2–6 h', 's', 'start');
+  s += T(8, 12, 'SBP mmHg', 's', 'start') + T(592, 284, 'hours (scale changes after 6 h; schematic)', 's', 'end');
+  $('sp-svg').innerHTML = s;
+  $('sp-find').innerHTML = `<p>For a starting systolic of <b>${s0}</b> mmHg, the China 2024 principle (citing the 2017 ACC/AHA guideline) allows a fall of no more than 25% in the first hour, i.e. to about <b>${lim}</b> at the lowest; then, if stable, to 160/100 within 2–6 hours; then cautiously to the target over 24–48 hours. The dashed tick marks the lowest value allowed at 1 h: it is a limit, not a rule to aim at (the line does not drop to it), and the target zone is a marker, not a number.</p>`;
+}
+const spSl = Med.slider('sp-sl', {id: 'sps', label: 'Starting systolic BP for the chart', min: 180, max: 260, step: 1, value: SS.s, fmt: v => v + ' mmHg'}, v => { SS.s = v; drawChart(); });
+spSl.init(); drawChart();
+Med.table('iv-table', ['Drug', 'Onset', 'Duration', 'Contraindications / adverse effects (ESH 2023)'], IV);
+
+/* ---- referral ---- */
+const RS = new Set();
+function drawRf() {
+  const box = $('rf-tg');
+  if (!box.children.length) {
+    for (const [k, v] of Object.entries(RF)) {
+      const b = document.createElement('button'); b.className = 'chip'; b.type = 'button'; b.textContent = v[0]; b.setAttribute('aria-pressed', 'false');
+      b.onclick = () => { RS.has(k) ? RS.delete(k) : RS.add(k); b.setAttribute('aria-pressed', String(RS.has(k))); drawRf(); };
+      box.append(b);
+    }
+  }
+  const sel = Object.keys(RF).filter(k => RS.has(k));
+  $('rf-out').innerHTML = sel.length ? '<span class="verdict warn">Refer</span><ul>' + sel.map(k => `<li><b>${RF[k][0]}:</b> ${RF[k][1]}</li>`).join('') + '</ul>' : '<p>' + RF_NONE + '</p>';
+}
+drawRf();
+Med.swipeHints();
+</script>
+</body>
+</html>

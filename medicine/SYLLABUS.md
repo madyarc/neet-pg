@@ -189,24 +189,24 @@ Source notes: Coded GM in the 2024 curriculum (IM in the 2019 one). GM9.8, GM14.
 
 ### 8. Hypertension
 
-- [ ] **GM8.1** Describe and discuss the epidemiology, genetic basis aetiology and the prevalence of primary and secondary hypertension
-- [ ] **GM8.2** Describe and discuss the pathophysiology of hypertension
-- [ ] **GM8.3** Define and classify hypertension
-- [ ] **GM8.4** Describe and discuss the differences between primary and secondary hypertension
-- [ ] **GM8.5** Define, describe and discuss and recognise hypertensive urgency and emergency
-- [ ] **GM8.6** Describe and discuss the clinical manifestations of the various aetiologies of secondary causes of hypertension
-- [ ] **GM8.7** Describe, discuss and identify target organ damage due to Hypertension
+- [~] **GM8.1** Describe and discuss the epidemiology, genetic basis aetiology and the prevalence of primary and secondary hypertension — *epidemiology (world, India: 2025 review, NFHS-5 as it reports it, IHCI 2018–19 baseline) and primary vs secondary shares; the genetic basis is not covered beyond one line on genes and lifestyle: [Hypertension: Classification, Causes and Organ Damage](cardiology/hypertension-classification-causes.html)*
+- [x] **GM8.2** Describe and discuss the pathophysiology of hypertension — *five-mechanism stepper (sympathetic, RAAS, kidney sodium, vessel, endothelium): [Hypertension: Classification, Causes and Organ Damage](cardiology/hypertension-classification-causes.html)*
+- [x] **GM8.3** Define and classify hypertension — *reading classifier by ESH 2023, ESC 2024 and ACC/AHA 2017/2025, office, home and ambulatory thresholds, four BP phenotypes: [Hypertension: Classification, Causes and Organ Damage](cardiology/hypertension-classification-causes.html)*
+- [x] **GM8.4** Describe and discuss the differences between primary and secondary hypertension — *primary vs secondary hypertension, when to suspect a secondary cause: [Hypertension: Classification, Causes and Organ Damage](cardiology/hypertension-classification-causes.html)*
+- [x] **GM8.5** Define, describe and discuss and recognise hypertensive urgency and emergency — *emergency vs urgency triage with the terms each guideline uses: [Hypertension: Work-up, Treatment, Emergencies and Referral](cardiology/hypertension-treatment-emergencies.html)*
+- [x] **GM8.6** Describe and discuss the clinical manifestations of the various aetiologies of secondary causes of hypertension — *clue picker from clinical clue to secondary cause to screening test: [Hypertension: Classification, Causes and Organ Damage](cardiology/hypertension-classification-causes.html)*
+- [x] **GM8.7** Describe, discuss and identify target organ damage due to Hypertension — *target-organ damage map, ECG-voltage and kidney calculators, Keith–Wagener–Barker retinopathy stepper: [Hypertension: Classification, Causes and Organ Damage](cardiology/hypertension-classification-causes.html); tests in [Hypertension: Work-up, Treatment, Emergencies and Referral](cardiology/hypertension-treatment-emergencies.html)*
 - [ ] **GM8.8** Elicit document and present a medical history that includes: duration and levels, symptoms, comorbidities, lifestyle, risk factors, family history, psychosocial and environmental factors, dietary assessment, previous and concomitant therapy *(skill)*
 - [ ] **GM8.10** Generate a differential diagnosis and prioritise based on clinical features that suggest a specific aetiology *(skill)*
-- [ ] **GM8.11** Describe the appropriate diagnostic work up based on the presumed aetiology
-- [ ] **GM8.12** Enumerate the indications for and interpret the results of: CBC, Urine routine, BUN, Cr, Electrolytes, Uric acid, ECG
-- [ ] **GM8.13** Develop an appropriate treatment plan for essential hypertension
-- [ ] **GM8.14** Recognise, prioritise and manage hypertensive emergencies
+- [x] **GM8.11** Describe the appropriate diagnostic work up based on the presumed aetiology — *work-up by presumed cause: screening-test picker in [Hypertension: Classification, Causes and Organ Damage](cardiology/hypertension-classification-causes.html); basic and extended tests in [Hypertension: Work-up, Treatment, Emergencies and Referral](cardiology/hypertension-treatment-emergencies.html)*
+- [~] **GM8.12** Enumerate the indications for and interpret the results of: CBC, Urine routine, BUN, Cr, Electrolytes, Uric acid, ECG — *ECG voltage, haemoglobin, urine and UACR, creatinine and eGFR, electrolytes, glucose, uric acid with calculators; BUN is not covered (none of the open guidelines used lists it; the page says so): [Hypertension: Work-up, Treatment, Emergencies and Referral](cardiology/hypertension-treatment-emergencies.html)*
+- [x] **GM8.13** Develop an appropriate treatment plan for essential hypertension — *lifestyle effects and salt slider, when five guidelines start drugs and how low they aim, drug classes with contraindications, IHCI drug ladder used in India (only IHCI doses shown): [Hypertension: Work-up, Treatment, Emergencies and Referral](cardiology/hypertension-treatment-emergencies.html)*
+- [x] **GM8.14** Recognise, prioritise and manage hypertensive emergencies — *emergency-or-severe tool, speed of lowering by scenario (ESH 2023 Table 24), IV drug properties (no IV doses shown): [Hypertension: Work-up, Treatment, Emergencies and Referral](cardiology/hypertension-treatment-emergencies.html)*
 - [ ] **GM8.15** Develop and communicate to the patient lifestyle modification including weight reduction, moderation of alcohol intake, physical activity and sodium intake *(skill)*
 - [ ] **GM8.16** Perform and interpret a 12 lead ECG *(skill)*
 - [ ] **GM8.17** Counsel a patient and incorporate patient preferences in the management of HTN *(skill)*
 - [ ] **GM8.18** Demonstrate understanding of the impact of Hypertension on quality of life, well being, work and family *(skill)*
-- [ ] **GM8.19** Determine the need for specialist consultation
+- [x] **GM8.19** Determine the need for specialist consultation — *referral checklist: [Hypertension: Work-up, Treatment, Emergencies and Referral](cardiology/hypertension-treatment-emergencies.html)*
 
 ### 9. Anaemia
 
