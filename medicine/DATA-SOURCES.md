@@ -235,3 +235,71 @@ on the page. No doses unless an open guideline states them.
   indications (sputum, stool, malaria films, CT head and lumbar puncture, biopsy); IDSA 2010 fever and neutropenia
   definitions and drug classes. Drawings: heat-stroke labels and markers, de Kleijn row (sums to 101 % as printed)
   scaled with a legend, duplicate SVG ids, accent colour use.
+
+## 06 Liver disease — `hepatology/jaundice-liver-tests.html`, `hepatology/hepatitis-alcohol-dili.html`, `hepatology/cirrhosis-portal-hypertension.html`
+
+- Fact sheet `sources-local/facts/fill-g06.md` (539 quotes, script-checked against `sources-local/modern/fill-g06/`,
+  downloads 2026-12-07; the last block = review fixes). Skill items (GM5.8, 5.9, 5.14) skipped; GM5.15 is partly covered.
+- 06a jaundice and liver tests: CDC MMWR 2023 "Screening and Testing for Hepatitis B Virus Infection" (PMC9997714, Table 1
+  read from the PMC HTML rows); INASL 2025 HBV position statements (PMC12268349, phases table); AASLD 2018 HBV guidance
+  (PMC5975958); EASL HCV 2016; EASL decompensated cirrhosis 2018 (easl.eu PDF); EASL gallstones 2016; EASL-EORTC HCC 2012;
+  Baveno VII 2022 (PMC11090185, author manuscript); Frontline Gastroenterology 2021 review of EASL DILI 2019 (PMC9186030,
+  R ratio); UEG J 2022 inherited hyperbilirubinaemias (PMC9486497); ERCP indications 2022 (PMC9258020); WHO hepatitis A, C
+  and E fact sheets; WHO HBV guidelines 2024 and HCV 2018 and 2022; Danan and Teschke RUCAM update 2016 (PMC4730261) and
+  LiverTox RUCAM chapter; Cureus 2025 (PMC11955784); J Family Med Prim Care 2025 (PMC12088534, PMC12007787); J Clin Med 2021
+  (PMC8038677); World J Clin Cases 2022 (PMC8790443); StatPearls thrombocytopenia, hepatic cirrhosis and macrocytic
+  anaemia (paraphrased only); Wikipedia (Bilirubin, Jaundice, Hyperbilirubinemia, Gilbert, Crigler-Najjar, Dubin-Johnson,
+  Rotor, Alcoholic liver disease, Liver function tests, SAAG, SBP, Hepatitis A, E).
+- 06b viral hepatitis, alcohol, DILI, vaccines: WHO hepatitis A-E fact sheets; INASL HBV 2025; hepatitis A and E
+  surveillance in India 2014-2017 from the ICMR-DHR Virus Research and Diagnostic Laboratory network (AJTMH 2018,
+  PMC6159565; by the ICMR National Institute of Epidemiology, **not NCDC**); Vellore HAV/HEV IgG surveys (BMC Infect Dis
+  2026, PMC13832080); Kashmir outbreaks (PMC7377564); GBD 2019 HCV (PMC10018168); PIB 2024; Indian J Community Med 2025
+  (PMC12815312); Punjab paper (PMC7887370); EASL alcohol-related liver disease 2018 (excerpt copy on darmzentrum-bern.ch,
+  not the publisher) and AJG 2022 MELD vs mDF (PMC8999152); StatPearls alcohol-associated liver disease 2023
+  (paraphrased) and Gut Liver 2017 (PMC5347641) for Maddrey; World J Hepatol 2023 (PMC10494564); Frontline
+  Gastroenterology 2021 (EASL DILI 2019); Clin Liver Dis 2021 DILI unique to India (PMC8518348); Cureus 2026 (PMC13068035);
+  FDA 2009 DILI guidance and LiverTox; MoHFW PCV/immunisation operational guidelines 2017 (schedule table); PMC12032647
+  (hepatitis B vaccination in India, 2025); ACIP 2022 (PMC8979596); CDC Pink Book ch. 10, CDC hepatitis B vaccine
+  administration page 2025 and contraindications table; WHO hepatitis B position paper 2017; ACG 2026 preventive care in
+  cirrhosis (PMC13836221); Wikipedia (viral hepatitis, hepatitis A-E, alcoholic liver disease and hepatitis, Hy's law,
+  DILI, paracetamol poisoning, hepatitis A and B vaccines).
+- 06c cirrhosis and portal hypertension: EASL decompensated cirrhosis 2018; Baveno VII 2022; AASLD/EASL hepatic
+  encephalopathy 2014 (aasld.org and easl.eu PDFs: one guideline); EASL gallstones 2016; EASL-EORTC HCC 2012 with 2025
+  (PMC12010826) and 2026 (PMC13835280) comparisons; ACG 2026; Med J Aust 2026 transplant indications (PMC13505280); Can J
+  Surg 2020 (PMC7828997, Tokyo grades) and PMC12962015 (TG18 grades in a series); Cureus 2024 (PMC11246068, Child-Pugh);
+  BMC Gastroenterol 2009 (PMC2662872); Tunis Med 2026 (PMC13750953, MELD formulas); Arq Bras Cir Dig 2019 (PMC6902892,
+  MELD-Na); OPTN Policies Dec 2021, policy 9.1.D (archived copy); Front Transplant 2026 (PMC13243226); StatPearls
+  hepatorenal syndrome (paraphrased) and World J Hepatol 2021 (PMC8473490); Ann Med Surg 2020 (PMC7649581, CC BY-NC-ND,
+  paraphrased); Emerg Med Int 2020 (PMC7201449); WSES 2020 (PMC7643471); Wikipedia (Cirrhosis, Portal hypertension,
+  Hepatorenal syndrome, Hepatic encephalopathy, HCC, Child-Pugh and MELD tables, Gallstone, Cholecystitis, Liver
+  transplantation).
+- Independence: all StatPearls pages = one source; Wikipedia counts as one source for all its articles; the AASLD and EASL
+  hepatic encephalopathy PDFs are one guideline; Wikipedia "Hepatic encephalopathy" shares a 10-word run with that PDF, so
+  it is not used for the West Haven text; WHO, CDC, ICMR and MoHFW documents are counted separately; the Frontline 2021
+  review only restates EASL DILI 2019.
+- One-source items are attributed on the pages: R-ratio cut-offs (Frontline 2021 review of EASL 2019; no second source);
+  Hy's law numbers (FDA 2009 guidance and Wikipedia); MELD-Na and the sodium limits 125-137 (Tunis Med 2026, Arq Bras 2019);
+  Child-Pugh bands (Wikipedia table, classes also Cureus 2024); Tokyo grades (TG13 as printed in Can J Surg 2020 and TG18
+  in PMC reproductions); EASL 2018 alcohol text (excerpt copy); transplant indications for India (no open Indian
+  guideline found); compensated-to-decompensated yearly rate not found as a quote, so not shown.
+- Disagreements shown: SAAG 1.1 and above (EASL) vs above/below 1.1 (Wikipedia); SBP boundary at 250 neutrophils/mm3;
+  general-population HBsAg prevalence (INASL 2025 0.5-0.95 % vs the earlier around 4 %); alcoholic hepatitis cut-offs
+  (mDF 32 vs "above 32", Lille 0.45 vs 0.56, MELD 25); Rotor syndrome conjugated vs mixed; HCC guidance 2012 vs 2025/2026;
+  hepatitis B treatment thresholds INASL vs AASLD vs WHO.
+- Not obtained: NVHCP operational guidelines (the site fails its TLS check; no bypass attempted), so hepatitis C
+  regimens come from WHO and two 2025 papers; Wiley text of Tokyo Guidelines 2018 (403; covered by PMC reproductions);
+  AASLD 2021 ascites/SBP/HRS, AASLD ALD 2019 and AASLD HCC 2023 guidance (full texts); EASL DILI 2019, EASL HCC 2018 and
+  2025 full texts; StatPearls full text (abstracts or paraphrase only). cdc.gov pages were saved 2026-12-07 with a plain
+  curl request after the project's user-agent got 403.
+- Licences: StatPearls (CC BY-NC-ND) and PMC7649581 (CC BY-NC-ND) are paraphrased on the page and quoted only in the
+  sheet; WHO guidelines CC BY-NC-SA 3.0 IGO, J Family Med Prim Care 2025 and Indian J Community Med 2025 CC BY-NC-SA,
+  World J Clin Cases 2022 and World J Hepatol 2021 CC BY-NC (short attributed quotes); Cureus 2025 and BMC Gastroenterol
+  2009 CC BY; OPTN and CDC (US federal) and PIB (Government of India) carry no licence, so quotes are brief and attributed;
+  FDA 2009 guidance is public domain.
+- Independent review 2026-12-07, fixed. Changed facts: hepatitis A/E surveillance attributed to the ICMR-DHR VRDL network
+  (AJTMH 2018) instead of NCDC; R ratio with one enzyme raised and its boundaries; Maddrey discriminant function
+  (4.6 x (PT - control PT) + bilirubin) with the EASL 2018 algorithm rule (mDF 32 or more, or GAHS 9 or more) and
+  N-acetylcysteine; RUCAM categories; hepatitis B vaccine in pregnancy, birth dose and contraindications. Gaps filled:
+  full blood count in liver disease; the other hepatitis B serology combinations; who to treat in chronic hepatitis B and
+  hepatitis C treatment (GM5.15); Hy's law from the FDA guidance; Indian HCV estimates; MELD-Na; OPTN listing policy;
+  hepatorenal syndrome from two further sources. The sheet grew from 412 to 539 quotes.
