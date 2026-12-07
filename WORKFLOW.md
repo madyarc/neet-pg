@@ -14,7 +14,9 @@ Last updated: 2026-11-23
   SYLLABUS topics in order: §3 pneumonia, §4 fever, §5 liver, §6 HIV, §7 rheumatology, §9 anaemia, §10 AKI/CKD,
   §12 thyroid, then §13–§29. Also finish the partly covered ones from G01–G02 where an open source exists. The other
   subjects' stopped work (P03 build, FM02 build, M01 fixes, F01 whole-module review) waits. Models per task: see that
-  section.
+  section. User 2026-12-07: finish ALL of General Medicine before the other subjects resume.
+  G03 [x] build (Sonnet; 350 quotes; 2 pages medicine/cardiology/hypertension-classification-causes + -treatment-emergencies; ESH 2023, ISH 2020, WHO 2021, China 2024, Canada 2025 open; AHA/ACC 2025 + ESC 2024 via papers; docs texts in fill-g03-scripts/builder-reply-docs.md) [x] review (Opus; 20 findings incl. SAFETY: emergency chart dip, DHP/non-DHP Table 15 columns, ESH urgency definition, stroke 220/120 wording; IHCI "baseline" was NFHS-4; ESH 2023 target <140/80; full list in fill-g03-scripts/review-2026-12-07.md) [x] fixes (Sonnet; 380 quotes; safety fixes re-checked on Opus against esh2023.html) [x] docs [x] committed 2026-12-07.
+  G04 pneumonia (§3) next.
 
 - RESUMED 2026-11-26 02:34 after the terminal tab closed at 02:29 (no crash, no OOM, no core dump; Konsole was flooding
   notifications). New tab had no cap: set 9G/10G again. S01, O01, An01 builders resumed (S01/O01 had ~200 downloads each,
