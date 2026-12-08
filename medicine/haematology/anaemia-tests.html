@@ -1,0 +1,374 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<script>try{if(localStorage.getItem("neetpg-theme")==="dark")document.documentElement.dataset.theme="dark"}catch(e){}</script>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Anaemia Tests: Hemogram and Red Cell Indices, Smear, Iron Studies, B12 and Folate, Haemolysis Tests, Bone Marrow and the Diagnostic Plan</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="../assets/med.css">
+<style>
+/* tokens from med.css with their site meanings: --accent (selection), --mark (selected point), --clin (warning), neutrals for categories. No new tokens. */
+svg.sch .band{stroke:var(--line);stroke-width:1}
+svg.sch .band.a{fill:var(--muted);fill-opacity:.45}
+svg.sch .band.b{fill:var(--line)}
+svg.sch .band.c{fill:var(--bg)}
+svg.sch .band.d{fill:var(--surface)}
+svg.sch .band.on{stroke:var(--accent);stroke-width:2.6}
+svg.sch .cur{stroke:var(--mark);stroke-width:2;stroke-dasharray:4 3;fill:none}
+.ans.warn{border-color:var(--clin)}
+.crit{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:13.5px}
+.crit label{display:flex;gap:8px;align-items:center;cursor:pointer}
+.sel{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;font-size:13.5px}
+.sel label{display:flex;gap:6px;align-items:center;max-width:100%;min-width:0}
+.sel select{font:500 13px var(--f-body);background:var(--surface);color:var(--ink);border:1px solid var(--line);border-radius:6px;padding:4px 6px;max-width:100%;min-width:0;flex:1}
+.sel select:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+</style>
+</head>
+<body>
+<div class="wrap">
+<nav class="back"><a href="../index.html">← General Medicine</a> <span class="muted">· Module 09: Anaemia · <a href="anaemia-classification.html">Classification and causes</a> · <span aria-current="page">Tests and diagnostic plan</span> · <a href="anaemia-treatment-transfusion.html">Treatment, programmes and transfusion</a></span></nav>
+
+<header class="stack">
+  <h1>Anaemia Tests: Hemogram and Red Cell Indices, Smear, Iron Studies, B12 and Folate, Haemolysis Tests, Bone Marrow and the Diagnostic Plan</h1>
+  <p class="lede" id="lede"></p>
+  <nav class="jump" aria-label="On this page"><span class="muted">On this page:</span> <a href="#h-cbc">Hemogram</a> <a href="#h-smear">Smear</a> <a href="#h-iron">Iron studies</a> <a href="#h-b12">B12 and folate</a> <a href="#h-hem">Haemolysis</a> <a href="#h-bm">Bone marrow</a> <a href="#h-plan">Plan</a></nav>
+</header>
+
+<section class="block panel" aria-labelledby="h-cbc">
+  <h2 id="h-cbc">The hemogram: each component and what it adds (GM9.7)</h2>
+  <div class="prose" id="cbc-intro"></div>
+  <div class="chips" id="cbc-chips" aria-label="Component"></div>
+  <div class="ans prose" id="cbc-out" aria-live="polite"></div>
+  <h3>MCV together with RDW</h3>
+  <div class="scroll"><table id="rdw-table"></table></div>
+  <p class="muted" id="cbc-note"></p>
+</section>
+
+<section class="block panel" aria-labelledby="h-smear">
+  <h2 id="h-smear">Peripheral smear: the finding and what it points to (GM9.7)</h2>
+  <div class="prose" id="sm-intro"></div>
+  <div class="chips" id="sm-chips" aria-label="Smear finding"></div>
+  <div class="ans prose" id="sm-out" aria-live="polite"></div>
+  <p class="muted" id="sm-note"></p>
+</section>
+
+<section class="block panel" aria-labelledby="h-iron">
+  <h2 id="h-iron">Iron studies: four microcytic patterns, numeric cut-offs and the Mentzer index (GM9.7)</h2>
+  <div class="prose" id="ir-intro"></div>
+  <div class="crit"><label><input type="checkbox" id="ir-micro" checked> The anaemia is microcytic (MCV below 80 fL)</label></div>
+  <div class="sel">
+    <label>Serum iron <select id="ir-fe" aria-label="Serum iron"></select></label>
+    <label>TIBC <select id="ir-tibc" aria-label="Total iron-binding capacity"></select></label>
+    <label>Ferritin <select id="ir-fer" aria-label="Ferritin"></select></label>
+  </div>
+  <div class="chips" id="ir-pre" aria-label="Presets"></div>
+  <div class="ans prose" id="ir-out" aria-live="polite"></div>
+  <div class="scroll"><table id="ir-table"></table></div>
+  <h3>Numeric cut-offs: ferritin and transferrin saturation</h3>
+  <div class="sliders" id="fe-sl"></div>
+  <div class="schbox"><svg class="fig sch" id="fe-svg" viewBox="0 0 520 130" role="img" aria-label="Ferritin scale from 0 to 150 nanograms per millilitre with the printed cut-offs 15, 30 and 45"></svg></div>
+  <div class="ans prose" id="fe-out" aria-live="polite"></div>
+  <h3>Mentzer index</h3>
+  <div class="sliders" id="mz-sl"></div>
+  <div class="ans prose" id="mz-out" aria-live="polite"></div>
+  <p class="muted" id="ir-note"></p>
+</section>
+
+<section class="block panel" aria-labelledby="h-b12">
+  <h2 id="h-b12">Vitamin B12 and folate tests (GM9.7)</h2>
+  <div class="prose" id="b12-intro"></div>
+  <div class="scroll"><table id="b12-table"></table></div>
+  <div class="sliders" id="b12-sl"></div>
+  <div class="ans prose" id="b12-out" aria-live="polite"></div>
+  <p class="muted" id="b12-note"></p>
+</section>
+
+<section class="block panel" aria-labelledby="h-hem">
+  <h2 id="h-hem">Haemolysis: LDH, bilirubin, haptoglobin, reticulocytes, Coombs and the smear (GM9.7)</h2>
+  <div class="prose" id="hm-intro"></div>
+  <div class="crit">
+    <label><input type="checkbox" id="hm-ldh"> LDH raised</label>
+    <label><input type="checkbox" id="hm-bil"> Indirect (unconjugated) bilirubin raised</label>
+    <label><input type="checkbox" id="hm-hap"> Haptoglobin low or absent</label>
+    <label><input type="checkbox" id="hm-ret"> Reticulocytes raised</label>
+  </div>
+  <div class="sel">
+    <label>Direct antiglobulin (Coombs) test <select id="hm-dat" aria-label="Direct antiglobulin test"></select></label>
+    <label>Smear <select id="hm-sm" aria-label="Smear"></select></label>
+  </div>
+  <div class="chips" id="hm-pre" aria-label="Presets"></div>
+  <div class="ans prose" id="hm-out" aria-live="polite"></div>
+  <div class="scroll"><table id="hm-table"></table></div>
+  <p class="muted" id="hm-note"></p>
+</section>
+
+<section class="block panel" aria-labelledby="h-bm">
+  <h2 id="h-bm">Bone marrow aspiration and biopsy: indications and findings (GM9.8)</h2>
+  <div class="prose" id="bm-intro"></div>
+  <div class="scroll"><table id="bm-table"></table></div>
+  <h3>What the marrow shows</h3>
+  <div class="chips" id="bm-chips" aria-label="Condition"></div>
+  <div class="ans prose" id="bm-out" aria-live="polite"></div>
+  <p class="muted" id="bm-note"></p>
+</section>
+
+<section class="block panel" aria-labelledby="h-plan">
+  <h2 id="h-plan">Diagnostic plan: from "is it anaemia?" to the cause (GM9.9)</h2>
+  <div class="prose" id="pl-intro"></div>
+  <div class="step" id="pl-step"></div>
+  <div class="chips" id="pl-br" aria-label="Branch for step 5"></div>
+  <div class="ans prose" id="pl-out" aria-live="polite"></div>
+  <p class="muted" id="pl-note"></p>
+</section>
+
+<footer>
+  <p id="based"></p>
+  <p id="models"></p>
+</footer>
+<!-- feedback -->
+<p class="feedback" style="margin:18px 0 0;padding:12px 14px;border:1px solid var(--line,#ccd);border-radius:10px;font-size:14px;line-height:1.5;color:var(--muted,#556)">Spotted a mistake, or something unclear? <a href="https://github.com/madyarc/neet-pg/issues/new?template=feedback.yml&amp;title=%5BAnaemia%20Tests%3A%20Hemogram%20and%20Red%20Cell%20Indices%2C%20Smear%2C%20Iron%20Studies%2C%20B12%20and%20Folate%2C%20Haemolysis%20Tests%2C%20Bone%20Marrow%20and%20the%20Diagnostic%20Plan%5D%20&amp;page=https%3A%2F%2Fmadyarc.github.io%2Fneet-pg%2Fmedicine%2Fhaematology%2Fanaemia-tests.html" target="_blank" rel="noopener"><b>Report it</b></a>: a short form on GitHub, with this page already filled in. No GitHub account? Sign up in a few seconds with your Google account. Signing in keeps out spam, and every report is checked against our sources, so your fix helps everyone. Reports are public: please don't include personal details.</p>
+<!-- /feedback -->
+</div>
+<script src="../assets/med.js"></script>
+<script>
+/* ===================== DATA ===================== */
+const LEDE = 'The hemogram and its red cell indices, the smear, iron studies with the Mentzer index, B12 and folate tests, the markers of haemolysis, when the bone marrow is needed and what it shows, and a step-by-step plan that ties them together.';
+const CBC_INTRO = '<p>A complete blood count gives haemoglobin, haematocrit, red cell count, three indices calculated from them (MCV, MCH, MCHC), the red cell distribution width and the white cell and platelet counts (StatPearls). Pick a component.</p>';
+const CBC = {
+ hb: ['Haemoglobin', 'The amount of haemoglobin in whole blood, in g/dL (StatPearls). It defines anaemia; the WHO cut-offs are on the classification page. StatPearls (Anemia) also notes that haemoglobin may look normal early in acute bleeding, before haemodilution over 24 to 72 hours.'],
+ hct: ['Haematocrit', 'The volume percentage of red cells in the blood (Wikipedia, Complete blood count). It is the number used to correct the reticulocyte count and, with the red cell count, gives the MCV.'],
+ rbc: ['Red cell count', 'The number of red cells. With the haematocrit it gives MCV (MCV = haematocrit ÷ red cell count, Wikipedia). StatPearls: in thalassaemia the red cell count is often normal or high despite anaemia, while in iron deficiency it is low (Wikipedia, Mentzer index).'],
+ mcv: ['MCV (mean corpuscular volume)', 'The average red cell volume; normal range 80 to 100 fL (Wikipedia, StatPearls). It sorts anaemia into microcytic, normocytic and macrocytic (see the classification page).'],
+ mch: ['MCH (mean corpuscular haemoglobin)', 'The average amount of haemoglobin per red cell: haemoglobin ÷ red cell count; Wikipedia gives a normal range of 27 to 31 pg per cell. StatPearls adds that MCH and MCHC are also often used for quality control within laboratories.'],
+ mchc: ['MCHC (mean corpuscular haemoglobin concentration)', 'Haemoglobin ÷ haematocrit; Wikipedia gives a normal range of 32 to 36 g/dL. Low values mean hypochromia (StatPearls, microcytic hypochromic anaemia). StatPearls (Chronic Anemia): raised in spherocytosis, low in thalassaemia, iron deficiency and macrocytic anaemia.'],
+ rdw: ['RDW (red cell distribution width)', 'A measure of the variation in red cell size (anisocytosis); higher values mean more variation (Wikipedia, StatPearls). StatPearls: raised in iron deficiency, often normal in thalassaemia trait, a useful but not absolute discriminator. Normal: StatPearls 11.5% to 15% (table below); Wikipedia 11.5% to 15.4% for RDW-CV. Wikipedia: raised in roughly two-thirds of B12 or folate deficiency.'],
+ ret: ['Reticulocyte count', 'Newly released red cells with residual RNA, counted as a percentage of red cells; the normal fraction is usually 0.5% to 2.5% in adults (Wikipedia). In anaemia the percentage must be corrected for the haematocrit (reticulocyte production index; calculator on the classification page).'],
+ wbc: ['White cells and platelets', 'StatPearls: abnormalities in more than one cell line (bicytopenia or pancytopenia) raise concern for marrow disease: aplastic anaemia, myelodysplasia, leukaemia or marrow infiltration. That is when a marrow examination is considered.']
+};
+const RDW_ROWS = [
+ ['Normal RDW (11.5% to 15%)', 'Thalassaemia, anaemia of chronic disease, lead poisoning', 'Anaemia of chronic disease, acute haemorrhage, hereditary spherocytosis, chronic liver disease, chronic lymphocytic and chronic myeloid leukaemia', 'Aplastic anaemia, chronic liver disease, myelodysplastic syndrome, hypothyroidism, alcohol use'],
+ ['Raised RDW (above 15%)', 'Iron deficiency, red cell fragmentation, sideroblastic anaemia', 'Early iron or folate deficiency, mixed deficiency, sickle cell anaemia, sideroblastic anaemia, myelofibrosis', 'Folate deficiency, B12 deficiency, myelodysplastic syndrome, immune haemolytic anaemia, cold agglutinin disease']
+];
+const CBC_NOTE = 'The MCV and RDW table is StatPearls\' (Normal and Abnormal Complete Blood Count, Table 2), shown in full. StatPearls chapters are paraphrased.';
+const SM_INTRO = '<p>StatPearls: always review the smear when the cause is not clear from the first tests; the shape of the cells often directs the work-up better than more serology. Pick a finding.</p>';
+const SM = {
+ hypo: ['Hypochromic microcytes, increased central pallor, pencil cells', 'Iron deficiency: small red cells with a thin rim of haemoglobin and elongated pencil cells (StatPearls).'],
+ target: ['Target cells', 'Haemoglobinopathies, thalassaemia, liver disease or after splenectomy (StatPearls). In thalassaemia the smear also shows uniform microcytosis and basophilic stippling.'],
+ stipp: ['Basophilic stippling', 'Lead poisoning, where it is classic but not sensitive (StatPearls); also seen in thalassaemia (StatPearls).'],
+ macro: ['Macro-ovalocytes and hypersegmented neutrophils', 'Megaloblastic anaemia (B12 or folate deficiency). Wikipedia defines hypersegmentation as any neutrophil with six or more lobes, or more than 3% of neutrophils with at least five lobes; StatPearls (Anemia) words it differently.'],
+ sphero: ['Spherocytes', 'Autoimmune haemolytic anaemia (direct antiglobulin test positive) or hereditary spherocytosis (negative) (StatPearls).'],
+ schisto: ['Schistocytes (fragmented cells)', 'TTP, HUS, DIC, mechanical haemolysis, malignant hypertension or the HELLP syndrome (StatPearls).'],
+ bite: ['Bite cells and blister cells', 'G6PD deficiency, from oxidant injury (StatPearls).'],
+ sickle: ['Sickle cells', 'Sickle cell disease (StatPearls).'],
+ acan: ['Acanthocytes (spur cells)', 'Severe liver disease or abetalipoproteinaemia (StatPearls).'],
+ leuko: ['Leukoerythroblastic picture', 'Nucleated red cells with immature white cells: marrow infiltration (StatPearls).'],
+ para: ['Parasitic inclusions', 'Malaria, babesiosis or bartonellosis (StatPearls).']
+};
+const SM_NOTE = 'Ring sideroblasts are not a smear finding: they are seen on an iron stain of the bone marrow (see the marrow section).';
+const IR_INTRO = '<p>StatPearls (Chronic Anemia) lists four microcytic patterns by serum iron, total iron-binding capacity (TIBC) and ferritin. Pick the three results; the tool names the row that matches exactly, or says there is no pattern. The table applies to microcytic anaemia, so untick the box if the MCV is not below 80 fL.</p>';
+const LH = [['low', 'Low'], ['normal', 'Normal'], ['high', 'High']];
+const IR_ROWS = [
+ ['Iron deficiency anaemia', 'low', 'high', 'low', 'Transferrin saturation markedly decreased; stainable marrow iron reduced to absent.'],
+ ['Anaemia of chronic disease', 'low', 'low', 'high', 'Wikipedia: TIBC low or normal, ferritin normal or high; transferrin saturation commonly 10% to 20%.'],
+ ['Sideroblastic anaemia', 'high', 'normal', 'high', 'Serum iron, ferritin and transferrin saturation high (StatPearls; Wikipedia; Genes 2022 review); TIBC normal in StatPearls, decreased in Wikipedia; ring sideroblasts in the marrow.', ['low'], []],
+ ['Thalassaemia (trait)', 'normal', 'normal', 'normal', 'Normal iron studies with a very low MCV; ferritin normal or slightly raised (StatPearls, two chapters); confirm with haemoglobin A2 on electrophoresis or HPLC.', [], ['high']]
+];
+const IR_PRE = [
+ ['i1', 'Low, high, low', {fe: 'low', tibc: 'high', fer: 'low', m: true}],
+ ['i2', 'Low, low, high', {fe: 'low', tibc: 'low', fer: 'high', m: true}],
+ ['i3', 'High, normal, high', {fe: 'high', tibc: 'normal', fer: 'high', m: true}],
+ ['i4', 'All normal, microcytic', {fe: 'normal', tibc: 'normal', fer: 'normal', m: true}],
+ ['i5', 'All normal, MCV not low', {fe: 'normal', tibc: 'normal', fer: 'normal', m: false}],
+ ['i6', 'Low, normal, low (no row)', {fe: 'low', tibc: 'normal', fer: 'low', m: true}]
+];
+const IR_NOTE = 'Pattern table: StatPearls, "Chronic Anemia", differentiation of microcytic anaemias based on iron studies; Wikipedia (Anemia of chronic disease), StatPearls (Normochromic Normocytic Anemia) and StatPearls (Sideroblastic Anemia) agree on the direction of each entry. Ferritin is an acute-phase reactant, so a normal ferritin does not exclude iron deficiency in inflammation (StatPearls). The cut-offs differ between sources and are shown, not reconciled: ferritin below 15 (StatPearls, microcytic chapter; some guidelines use below 30), below 30 (StatPearls, Anemia), below 45 (AGA, for the gastrointestinal work-up, quoted in StatPearls; ASH 2025 draft: use ferritin and transferrin saturation together in inflammation); WHO 2020 prints 15 ng/mL for people 5 years and over (12 under 5) as quoted by Wikipedia. Transferrin saturation: below 15% (StatPearls, microcytic), 16% or less (StatPearls, Iron-Binding Capacity), below 20% with ferritin below 100 for iron deficiency in inflammation (StatPearls, Anemia). StatPearls (Anemia) also prints ferritin 100 to 300 with transferrin saturation below 20% as suggesting coexisting iron deficiency in inflammation. Mentzer: "less than 13 thalassaemia trait more likely, greater than 13 iron deficiency more likely" (Wikipedia, StatPearls); exactly 13 is not assigned by either. The index tells apart only iron deficiency and beta-thalassaemia trait; it does not replace iron studies or electrophoresis.';
+const FE_LAD = [['<15', 'ferritin below 15 ng/mL (StatPearls microcytic chapter; WHO 2020 for 5 years and over)', v => v < 15], ['<30', 'ferritin below 30 ng/mL (StatPearls, Anemia)', v => v < 30], ['<45', 'ferritin below 45 ng/mL (AGA, quoted by StatPearls, for the gastrointestinal work-up)', v => v < 45]];
+const B12_INTRO = '<p>BSH 2014 (abstract): serum cobalamin is the first-line test, with plasma methylmalonic acid (MMA) as a second-line test; homocysteine is less specific than MMA; serum folate is the first-line test for folate. NICE NG239 (2024) allows total B12 or active B12 (holotranscobalamin) as the first test. Thresholds are StatPearls\'; move the sliders.</p>';
+const B12_ROWS = [
+ ['Serum vitamin B12 (cobalamin)', 'First-line test. Low in B12 deficiency; the borderline zone needs a second test.', 'BSH 2014; NICE NG239 2024'],
+ ['Methylmalonic acid (MMA) and homocysteine', 'Both raised in B12 deficiency; in folate deficiency only homocysteine rises and MMA stays normal.', 'StatPearls'],
+ ['Active B12 (holotranscobalamin)', 'An alternative first test; NICE prefers it in pregnancy.', 'NICE NG239 2024'],
+ ['Serum folate; red cell folate', 'Serum folate is the first-line test (BSH 2014: equivalent to red cell folate); red cell folate reflects long-term status (StatPearls).', 'BSH 2014; StatPearls'],
+ ['Anti-intrinsic factor and parietal cell antibodies', 'Pernicious anaemia is autoimmune; antibodies to intrinsic factor stop B12 absorption in the terminal ileum.', 'StatPearls']
+];
+const B12_NOTE = 'B12 (StatPearls, Vitamin B12 Deficiency): below 200 pg/mL deficient, 200 to 300 borderline, above 300 normal. StatPearls (Anemia) calls 200 to 400 pg/mL the indeterminate range, where MMA is useful: both are shown. Folate (StatPearls, Folic Acid Deficiency): below 2 ng/mL deficiency, 2 to 4 borderline, above 4 normal. BSH 2014 says definitive cut-offs are not possible because of the variety of methods and that local reference ranges should be set, and that treatment should not be delayed if strong clinical features disagree with a result. A test result is one input: the sliders sort a value, they do not diagnose.';
+const HM_INTRO = '<p>StatPearls: when the reticulocyte production index is 2 or more, confirm haemolysis with a raised LDH, raised indirect bilirubin, low or undetectable haptoglobin and a raised reticulocyte count; haptoglobin is the most sensitive marker. Then use the smear and the direct antiglobulin (Coombs) test for the cause. Tick what the patient has.</p>';
+const DAT = [['na', 'Not done'], ['pos', 'Positive'], ['neg', 'Negative']];
+const SMH = [['none', 'No specific finding'], ['sph', 'Spherocytes'], ['sch', 'Schistocytes'], ['bite', 'Bite or blister cells'], ['sick', 'Sickle cells']];
+const HM_PRE = [
+ ['h1', 'All four markers, spherocytes, Coombs positive', {l: 1, b: 1, h: 1, r: 1, d: 'pos', s: 'sph'}],
+ ['h2', 'All four, spherocytes, Coombs negative', {l: 1, b: 1, h: 1, r: 1, d: 'neg', s: 'sph'}],
+ ['h3', 'Haptoglobin low only', {l: 0, b: 0, h: 1, r: 0, d: 'na', s: 'none'}],
+ ['h4', 'LDH raised only', {l: 1, b: 0, h: 0, r: 0, d: 'na', s: 'none'}],
+ ['h5', 'Schistocytes with all four', {l: 1, b: 1, h: 1, r: 1, d: 'neg', s: 'sch'}],
+ ['h6', 'No marker raised', {l: 0, b: 0, h: 0, r: 0, d: 'na', s: 'none'}]
+];
+const HM_ROWS = [
+ ['Extravascular haemolysis', 'Spherocytes on the smear; urine haemoglobin and haemosiderin negative.', 'StatPearls'],
+ ['Intravascular haemolysis', 'Raised plasma free haemoglobin; urine haemoglobin and haemosiderin positive; schistocytes in the microangiopathic causes.', 'StatPearls'],
+ ['Direct antiglobulin (Coombs) test', 'Positive: immune haemolysis (autoimmune haemolytic anaemia). Negative with spherocytes: hereditary spherocytosis, or less commonly DAT-negative autoimmune haemolysis (about 5% to 10% of AIHA).', 'StatPearls'],
+ ['Haptoglobin', 'Falls because free haemoglobin binds it; the most sensitive marker.', 'StatPearls']
+];
+const HM_NOTE = 'StatPearls (Anemia) step 4; StatPearls (Laboratory Evaluation of Immune Hemolytic Anemias) and Wikipedia (Coombs test, Haptoglobin) for the antiglobulin tests and haptoglobin. LDH and raised potassium can also be falsely raised by specimen haemolysis during sampling (StatPearls), so a lone raised LDH is not haemolysis.';
+const BM_INTRO = '<p>StatPearls: bone marrow aspiration and biopsy are done for the definitive diagnosis of blood disorders including leukaemia, myeloma, lymphoma, myelodysplastic syndrome and <b>unexplained anaemia</b>. The aspirate is for cells and stains, the trephine biopsy for architecture.</p>';
+const BM_ROWS = [
+ ['When', 'Unexplained anaemia, pancytopenia or other unexplained cytopenias; suspected aplastic anaemia, myelofibrosis, marrow infiltration or myelodysplasia (StatPearls, Anemia and Bone Marrow Aspiration and Biopsy).'],
+ ['Site', 'The posterior superior iliac crest is usual; the anterior crest if needed; the sternum only for aspiration and only over 12 years of age (StatPearls).'],
+ ['Aspirate against trephine', 'The aspirate allows stains, for example an iron stain that shows ring sideroblasts; a dry tap in myelofibrosis, aplastic anaemia or metastatic infiltration is better seen on the trephine biopsy (StatPearls).'],
+ ['Contraindications', 'Severe bleeding disorders such as severe haemophilia or severe DIC; thrombocytopenia alone is not a contraindication, and platelets can be given first (StatPearls).']
+];
+const BM = {
+ ida: ['Iron deficiency', 'Reduced to absent stainable iron on a Perls (Prussian blue) stain of aspirate particles or macrophages (StatPearls). Marrow is rarely needed now: ferritin-first algorithms have replaced it.'],
+ meg: ['Megaloblastic anaemia', 'Large red cell precursors (megaloblasts) with immature nuclei and giant metamyelocytes (StatPearls). Other conditions can also show red cell dysplasia, including copper deficiency.'],
+ apl: ['Aplastic anaemia', 'A hypocellular marrow with fatty replacement (StatPearls).'],
+ sid: ['Sideroblastic anaemia, myelodysplasia', 'Ring sideroblasts on an iron stain: erythroid precursors with iron-laden mitochondria ringing the nucleus (StatPearls, Wikipedia).'],
+ inf: ['Marrow infiltration, myelofibrosis', 'A dry tap; fibrosis is graded on a reticulin stain of the trephine (StatPearls). The blood film is leukoerythroblastic.'],
+ hem: ['Haemolysis', 'Increased marrow macrophages may be seen in haemolytic anaemias, inflammation or neoplasia (StatPearls); the diagnosis rests on the haemolysis tests, not the marrow.']
+};
+const BM_NOTE = 'StatPearls chapters are paraphrased.';
+const PL_INTRO = '<p>Eight steps, in the order StatPearls (Anemia) and BSG 2021 use. Move with the arrows; at step 5 pick the MCV class.</p>';
+const PL_STEPS = [
+ ['1 Confirm', 'Is it anaemia, and how severe? Compare the haemoglobin with the WHO 2024 cut-off for age, sex and pregnancy (classification page). Look for pallor, tachycardia and a flow murmur (StatPearls). History and examination are skill items (GM9.3 to 9.5) and are not taught here.'],
+ ['2 Count', 'Read the whole CBC: haemoglobin, haematocrit, red cell count, MCV, MCH, MCHC, RDW, white cells and platelets. More than one low cell line suggests marrow disease (StatPearls).'],
+ ['3 Marrow response', 'Correct the reticulocyte count and work out the RPI: below 2 inadequate, 3 or more appropriate, in between by context (StatPearls).'],
+ ['4 Smear', 'Always look at the smear if the cause is unclear (StatPearls): target cells, schistocytes, spherocytes, sickle cells, hypersegmented neutrophils, leukoerythroblastic picture.'],
+ ['5 Targeted tests', 'By MCV class (pick the branch below).'],
+ ['6 Haemolysis', 'If RPI is 2 or more: LDH, indirect bilirubin, haptoglobin, DAT, smear, urine haemoglobin and haemosiderin; flow cytometry for PNH if unexplained (StatPearls).'],
+ ['7 Look for a source', 'Iron deficiency in men and postmenopausal women: gastroscopy and colonoscopy first (BSG 2021); AGA 2020 (via StatPearls) also suggests it in premenopausal women; coeliac serology (tTG or antiendomysial antibody) and H. pylori testing; pelvic ultrasound for heavy periods.'],
+ ['8 Marrow', 'Bone marrow aspiration and biopsy for suspected aplastic anaemia, myelofibrosis, infiltration, unexplained cytopenias or suspected myelodysplasia (StatPearls).']
+];
+const PL_BR = {
+ micro: ['Microcytic (below 80 fL)', 'Iron studies: serum iron, ferritin, TIBC and transferrin saturation. If iron studies are normal or raised, think of thalassaemia: haemoglobin electrophoresis or HPLC (HbA2 above 3.5% in beta-thalassaemia trait); alpha-thalassaemia needs DNA testing. Serum lead if exposure. (StatPearls)'],
+ normo: ['Normocytic (80 to 100 fL)', 'Renal and liver tests, CRP and ESR, protein electrophoresis and free light chains if myeloma is suspected, erythropoietin to separate kidney disease; bone marrow if aplastic anaemia, myelofibrosis, infiltration or unexplained cytopenias are suspected. (StatPearls)'],
+ macro: ['Macrocytic (above 100 fL)', 'Serum B12 and folate first; MMA and homocysteine when the B12 is 200 to 400 pg/mL; thyroid function; GGT and alcohol history; smear for hypersegmented neutrophils; marrow if myelodysplasia is suspected (two of three cell lines low). (StatPearls)']
+};
+const PL_NOTE = 'The plan is StatPearls\' four-step framework (confirm, correct reticulocytes, classify by MCV, evaluate haemolysis) with the BSG 2021 recommendation on the gut and StatPearls\' marrow indications added. It is a teaching sequence for knowledge, not a protocol.';
+const BASED = '<b>Based on:</b> StatPearls (Anemia; Normal and Abnormal Complete Blood Count; Chronic Anemia; Microcytic Hypochromic Anemia; Iron-Binding Capacity; Normochromic Normocytic Anemia; Thalassemia; Sideroblastic Anemia; Vitamin B12 Deficiency; Folic Acid Deficiency; Pernicious Anemia; Bone Marrow Aspiration and Biopsy; Laboratory Evaluation of Bone Marrow; Laboratory Evaluation of Beta Thalassemia; Megaloblastic and Aplastic Anemia); Wikipedia (Sideroblastic anemia, Megaloblastic anemia, Complete blood count, Red blood cell indices, Red blood cell distribution width, Mentzer index, Anemia of chronic disease, Ferritin, Transferrin saturation, Reticulocyte, Bone marrow examination); BSG iron deficiency anaemia guideline 2021 (Gut, PMC8515119); BSH cobalamin and folate guideline 2014 (abstract); NICE NG239 (2024); a 2022 sideroblastic anaemia review (Genes, PMC9498732).';
+const MODELS = '<b>Models used:</b> the ferritin scale is schematic. The interpreters apply printed patterns and cut-offs and are teaching tools, not diagnostic ones. No patient images. Facts are checked against saved sources listed in sources-local/facts/fill-g09.md.';
+
+/* ===================== CODE ===================== */
+const {$, T} = Med;
+$('lede').textContent = LEDE; $('cbc-intro').innerHTML = CBC_INTRO; $('cbc-note').textContent = CBC_NOTE; $('sm-intro').innerHTML = SM_INTRO; $('sm-note').textContent = SM_NOTE;
+$('ir-intro').innerHTML = IR_INTRO; $('ir-note').textContent = IR_NOTE; $('b12-intro').innerHTML = B12_INTRO; $('b12-note').textContent = B12_NOTE;
+$('hm-intro').innerHTML = HM_INTRO; $('hm-note').textContent = HM_NOTE; $('bm-intro').innerHTML = BM_INTRO; $('bm-note').textContent = BM_NOTE; $('pl-intro').innerHTML = PL_INTRO; $('pl-note').textContent = PL_NOTE;
+$('based').innerHTML = BASED; $('models').innerHTML = MODELS;
+const show = (id, D) => k => { const r = D[k]; $(id).innerHTML = `<span class="big">${r[0]}</span><p>${r[1]}</p>`; };
+const sh = (cid, oid, D, start) => { const f = show(oid, D); Med.toggles(cid, Object.entries(D).map(([k, v]) => [k, v[0]]), f, start); f(start); };
+sh('cbc-chips', 'cbc-out', CBC, 'hb'); sh('sm-chips', 'sm-out', SM, 'hypo'); sh('bm-chips', 'bm-out', BM, 'ida');
+Med.table('rdw-table', ['', 'Microcytic (below 80 fL)', 'Normocytic (80 to 100 fL)', 'Macrocytic (above 100 fL)'], RDW_ROWS);
+Med.table('ir-table', ['Anaemia', 'Serum iron', 'TIBC', 'Ferritin', 'Note'], IR_ROWS.map(r => [r[0], r[1], r[2], r[3], r[4]]));
+Med.table('b12-table', ['Test', 'What it tells', 'Source'], B12_ROWS);
+Med.table('hm-table', ['Finding', 'Meaning', 'Source'], HM_ROWS);
+Med.table('bm-table', ['Question', 'Answer'], BM_ROWS);
+
+/* ---- iron pattern ---- */
+const opts = (id, a, v) => { $(id).innerHTML = a.map(([k, l]) => `<option value="${k}">${l}</option>`).join(''); $(id).value = v; };
+opts('ir-fe', LH, 'low'); opts('ir-tibc', LH, 'high'); opts('ir-fer', LH, 'low');
+function drawIr() {
+  const fe = $('ir-fe').value, ti = $('ir-tibc').value, fr = $('ir-fer').value, m = $('ir-micro').checked;
+  let h, warn = false;
+  if (!m) h = '<span class="big">Table not applicable</span><p>The four-pattern table is for microcytic anaemia (MCV below 80 fL). With a normal or high MCV no pattern is drawn here; see the plan below for normocytic and macrocytic work-up.</p>';
+  else {
+    const row = IR_ROWS.find(r => r[1] === fe && (r[2] === ti || (r[5] || []).includes(ti)) && (r[3] === fr || (r[6] || []).includes(fr)));
+    if (row) { warn = row[0] !== 'Thalassaemia (trait)'; h = `<span class="big">Matches: ${row[0]}</span><p>Serum iron ${fe}, TIBC ${ti}, ferritin ${fr} is ${row[2] === ti && row[3] === fr ? 'the StatPearls pattern' : (row[0] === 'Sideroblastic anaemia' ? 'an accepted alternative reading (TIBC decreased in Wikipedia)' : 'an accepted alternative reading (ferritin slightly raised in StatPearls)')} for ${row[0].toLowerCase()}. ${row[4]}</p>`; if (row[0] === 'Anaemia of chronic disease') h += '<p>A low ferritin below about 30 to 50 in inflammation points to coexisting iron deficiency (Wikipedia).</p>'; if (row[0] === 'Thalassaemia (trait)') h += '<p>Normal iron studies in a microcytic anaemia: this is the thalassaemia row. Haemoglobin electrophoresis or HPLC confirms; also consider lead and a mixed picture.</p>'; }
+    else h = `<span class="big">No pattern</span><p>Serum iron ${fe}, TIBC ${ti}, ferritin ${fr} is none of the four rows StatPearls prints. Recheck the results, consider inflammation raising ferritin in true iron deficiency (ferritin is an acute-phase reactant), or a mixed cause.</p>`;
+  }
+  $('ir-out').className = 'ans prose' + (warn ? ' warn' : ''); $('ir-out').innerHTML = h;
+}
+['ir-fe', 'ir-tibc', 'ir-fer', 'ir-micro'].forEach(i => $(i).addEventListener('change', drawIr));
+Med.toggles('ir-pre', IR_PRE.map(p => [p[0], p[1]]), k => { const p = IR_PRE.find(x => x[0] === k)[2]; $('ir-fe').value = p.fe; $('ir-tibc').value = p.tibc; $('ir-fer').value = p.fer; $('ir-micro').checked = p.m; drawIr(); }, '');
+drawIr();
+
+/* ---- ferritin and TSAT ---- */
+const FS = {f: 60, t: 30};
+function drawFe() {
+  const f = FS.f, t = FS.t, x = Med.scale(0, 150, 30, 500); let s = '';
+  s += `<rect class="band a" x="${x(0)}" y="40" width="${x(15) - x(0)}" height="30"/><rect class="band b" x="${x(15)}" y="40" width="${x(30) - x(15)}" height="30"/><rect class="band c" x="${x(30)}" y="40" width="${x(45) - x(30)}" height="30"/><rect class="band d" x="${x(45)}" y="40" width="${x(150) - x(45)}" height="30"/>`;
+  [0, 15, 30, 45].forEach(v => { s += T(x(v), 30, String(v), 's', v === 0 ? 'start' : 'middle'); }); s += T(500, 30, '150 ng/mL', 's', 'end');
+  s += `<path class="cur" d="M${x(Math.min(f, 150)).toFixed(1)} 34 L${x(Math.min(f, 150)).toFixed(1)} 76"/>` + T(x(Math.min(f, 150)), 96, f + ' ng/mL', 'm', f > 130 ? 'end' : f < 20 ? 'start' : 'middle');
+  s += T(30, 120, 'Printed ferritin cut-offs 15, 30 and 45; schematic scale', 's', 'start');
+  $('fe-svg').innerHTML = s;
+  const hits = FE_LAD.filter(r => r[2](f)).map(r => r[1]);
+  let h = `<span class="big">Ferritin ${f} ng/mL, transferrin saturation ${t}%</span>`;
+  h += hits.length ? `<p>Ferritin is below the cut-off in: ${hits.join('; ')}.</p>` : '<p>Ferritin is at or above 45 ng/mL, over every printed cut-off for iron deficiency without inflammation (in inflammation, see below; ferritin rises with inflammation).</p>';
+  const th = []; if (t < 15) th.push('below 15% (StatPearls, microcytic chapter: markedly decreased in IDA)'); if (t <= 16) th.push('16% or less (StatPearls, Iron-Binding Capacity: iron-deficient states)'); if (t < 20) th.push('below 20% (StatPearls, Anemia)');
+  h += th.length ? `<p>Transferrin saturation is ${th.join('; ')}.</p>` : '<p>Transferrin saturation is 20% or more: over every printed low cut-off.</p>';
+  if (f < 100 && t < 20) h += '<p>StatPearls (Anemia): ferritin below 100 ng/mL with transferrin saturation below 20% is suggestive of true iron deficiency in the setting of inflammation.</p>';
+  if (f === 15 || f === 30 || f === 45) h += `<p><b>Exactly ${f}:</b> every cut-off is printed as "below", so ${f} itself is not below it.</p>`;
+  if (t === 16 || t === 15 || t === 20) h += `<p><b>Transferrin saturation exactly ${t}%:</b> ${t === 16 ? '"16% or less" is met, "below 15" and "below 20" are as shown above' : t === 15 ? '"below 15" is not met, but "16% or less" and "below 20" are' : '"below 20" is not met'}.</p>`;
+  $('fe-out').className = 'ans prose' + (hits.length ? ' warn' : ''); $('fe-out').innerHTML = h;
+}
+Med.slider('fe-sl', {id: 'fer', label: 'Ferritin (ng/mL)', min: 0, max: 150, step: 1, value: FS.f, fmt: v => v + ' ng/mL'}, v => { FS.f = v; drawFe(); }).init();
+Med.slider('fe-sl', {id: 'tsat', label: 'Transferrin saturation (%)', min: 0, max: 60, step: 1, value: FS.t, fmt: v => v + '%'}, v => { FS.t = v; drawFe(); }).init(); drawFe();
+
+/* ---- Mentzer ---- */
+const MZ = {m: 62, r: 55};   /* MCV fL; RBC in tenths of million per microlitre */
+function drawMz() {
+  const m = MZ.m, r = MZ.r, rbc = r / 10, q = m / rbc;
+  let h;
+  if (m >= 80) h = `<span class="big">Mentzer index not applicable</span><p>MCV ${m} fL is not microcytic. The index is used for a microcytic picture, to tell iron deficiency from beta-thalassaemia trait; no pattern is drawn.</p>`;
+  else if (m * 10 === 13 * r) h = `<span class="big">Mentzer index exactly 13</span><p>MCV ${m} ÷ red cell count ${rbc.toFixed(1)} = 13.0. Wikipedia and StatPearls print only "less than 13" (thalassaemia trait more likely) and "greater than 13" (iron deficiency more likely); neither assigns exactly 13, so no pattern is drawn. Use iron studies and electrophoresis.</p>`;
+  else if (m * 10 < 13 * r) h = `<span class="big">Mentzer index ${q.toFixed(1)}: below 13</span><p>MCV ${m} ÷ red cell count ${rbc.toFixed(1)}. Beta-thalassaemia trait is said to be more likely than iron deficiency (Wikipedia, StatPearls). Confirm with haemoglobin A2.</p>`;
+  else h = `<span class="big">Mentzer index ${q.toFixed(1)}: above 13</span><p>MCV ${m} ÷ red cell count ${rbc.toFixed(1)}. Iron deficiency is said to be more likely than thalassaemia trait (Wikipedia, StatPearls). Confirm with ferritin.</p>`;
+  $('mz-out').className = 'ans prose'; $('mz-out').innerHTML = h;
+}
+Med.slider('mz-sl', {id: 'mzm', label: 'MCV (fL)', min: 50, max: 100, step: 1, value: MZ.m, fmt: v => v + ' fL'}, v => { MZ.m = v; drawMz(); }).init();
+Med.slider('mz-sl', {id: 'mzr', label: 'Red cell count (million per µL)', min: 20, max: 80, step: 1, value: MZ.r, fmt: v => (v / 10).toFixed(1)}, v => { MZ.r = v; drawMz(); }).init(); drawMz();
+
+/* ---- B12 and folate ---- */
+const BS = {b: 250, f: 5};
+function drawB12() {
+  const b = BS.b, f = BS.f;
+  let h = `<span class="big">B12 ${b} pg/mL, folate ${f.toFixed(1)} ng/mL</span>`;
+  h += `<p><b>B12:</b> ${b < 200 ? 'below 200: deficient (StatPearls, Vitamin B12 Deficiency)' : b <= 300 ? 'between 200 and 300: borderline; further enzymatic testing (MMA) may help' : 'above 300: normal in that chapter'}.`;
+  if (b >= 200 && b <= 400) h += ` StatPearls (Anemia) calls 200 to 400 the indeterminate range, where MMA is useful.`;
+  if (b > 300 && b <= 400) h += ' <b>The two chapters disagree here:</b> normal above 300 in one, indeterminate up to 400 in the other.';
+  h += '</p>';
+  h += `<p><b>Folate:</b> ${f < 2 ? 'below 2: deficiency' : f <= 4 ? 'between 2 and 4: borderline' : 'above 4: normal'} (StatPearls, Folic Acid Deficiency).</p>`;
+  if (b === 200 || b === 300) h += `<p><b>Exactly ${b} pg/mL:</b> "below 200" is deficient and "between 200 and 300" is borderline, so ${b} is borderline.</p>`;
+  if (f === 2 || f === 4) h += `<p><b>Exactly ${f} ng/mL:</b> "less than 2" is deficiency, "2 to 4" borderline and "more than 4" normal, so ${f} is borderline.</p>`;
+  if (b > 400 && f > 4) h += '<p>Both results are above every printed deficiency range: no B12 or folate deficiency pattern from these two numbers.</p>';
+  $('b12-out').className = 'ans prose' + (b < 200 || f < 2 ? ' warn' : ''); $('b12-out').innerHTML = h;
+}
+Med.slider('b12-sl', {id: 'b12', label: 'Serum B12 (pg/mL)', min: 50, max: 800, step: 1, value: BS.b, fmt: v => v + ' pg/mL'}, v => { BS.b = v; drawB12(); }).init();
+Med.slider('b12-sl', {id: 'fol', label: 'Serum folate (ng/mL)', min: 0, max: 20, step: 0.5, value: BS.f, fmt: v => v.toFixed(1) + ' ng/mL'}, v => { BS.f = v; drawB12(); }).init(); drawB12();
+
+/* ---- haemolysis ---- */
+opts('hm-dat', DAT, 'na'); opts('hm-sm', SMH, 'none');
+function drawHm() {
+  const L = $('hm-ldh').checked, B = $('hm-bil').checked, H = $('hm-hap').checked, R = $('hm-ret').checked, d = $('hm-dat').value, sm = $('hm-sm').value, n = L + B + H + R;
+  let h, warn = false;
+  if (n === 0 && sm === 'none' && d !== 'pos') h = '<span class="big">No haemolysis pattern</span><p>None of the four markers is ticked. StatPearls\' panel (raised LDH, raised indirect bilirubin, low haptoglobin, raised reticulocytes) is not met; haemolysis is not supported by these inputs.</p>';
+  else {
+    warn = n >= 3 || d === 'pos';
+    h = `<span class="big">${n === 4 ? 'All four markers: the full haemolysis panel' : n + ' of 4 markers'}</span>`;
+    h += `<p>${n === 4 ? 'This is the full StatPearls haemolysis panel.' : 'StatPearls confirms haemolysis with the whole panel; fewer markers are not conclusive.'} ${H ? '' : 'Haptoglobin is the most sensitive marker, and it is not ticked. '}${(L && !B && !H && !R) ? 'A raised LDH alone is non-specific (specimen haemolysis also raises it).' : ''}</p>`;
+    if (d === 'pos') h += '<p>Positive direct antiglobulin test: immune-mediated haemolysis (autoimmune haemolytic anaemia) (StatPearls).</p>';
+    if (d === 'neg' && sm === 'sph') h += '<p>Spherocytes with a negative DAT: hereditary spherocytosis, or less commonly DAT-negative autoimmune haemolysis (StatPearls).</p>';
+    if (d === 'neg' && sm === 'sch') h += '<p>Schistocytes: TTP, HUS, DIC, mechanical haemolysis, malignant hypertension or HELLP (StatPearls).</p>';
+    if (sm === 'bite') h += '<p>Bite or blister cells: G6PD deficiency (oxidant injury) (StatPearls).</p>';
+    if (sm === 'sick') h += '<p>Sickle cells: sickle cell disease (StatPearls).</p>';
+    if (sm === 'sph' && d === 'na') h += '<p>Spherocytes: the direct antiglobulin test separates autoimmune haemolysis (positive) from hereditary spherocytosis (negative) (StatPearls).</p>';
+  }
+  $('hm-out').className = 'ans prose' + (warn ? ' warn' : ''); $('hm-out').innerHTML = h;
+}
+['hm-ldh', 'hm-bil', 'hm-hap', 'hm-ret', 'hm-dat', 'hm-sm'].forEach(i => $(i).addEventListener('change', drawHm));
+Med.toggles('hm-pre', HM_PRE.map(p => [p[0], p[1]]), k => { const p = HM_PRE.find(x => x[0] === k)[2]; $('hm-ldh').checked = !!p.l; $('hm-bil').checked = !!p.b; $('hm-hap').checked = !!p.h; $('hm-ret').checked = !!p.r; $('hm-dat').value = p.d; $('hm-sm').value = p.s; drawHm(); }, '');
+drawHm();
+
+/* ---- plan ---- */
+const PS = {s: 0, b: 'micro'};
+function drawPl() {
+  const st = PL_STEPS[PS.s]; let h = `<span class="big">${st[0]}</span><p>${st[1]}</p>`;
+  if (PS.s === 4) h += `<p><b>${PL_BR[PS.b][0]}:</b> ${PL_BR[PS.b][1]}</p>`;
+  $('pl-out').className = 'ans prose'; $('pl-out').innerHTML = h;
+}
+Med.stepper('pl-step', PL_STEPS.map(s => s[0]), drawPl, PS);
+Med.toggles('pl-br', Object.entries(PL_BR).map(([k, v]) => [k, v[0]]), k => { PS.b = k; drawPl(); }, PS.b);
+drawPl();
+Med.swipeHints();
+</script>
+</body>
+</html>

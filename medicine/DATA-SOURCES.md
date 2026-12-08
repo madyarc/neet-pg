@@ -433,3 +433,51 @@ on the page. No doses unless an open guideline states them.
   gout consensus, AAO 2016 hydroxychloroquine monitoring through three open descriptions plus RCOphth 2020, ICAP table taken
   for the ANA antigens, the journal correction to the 2010 criteria, and a "Beyond RA, gout and SLE" chooser for GM7.17
   (psoriatic arthritis, axial spondyloarthritis, vasculitis, myositis, systemic sclerosis, Sjögren). The sheet is 501 quotes.
+
+## 09 Anaemia — `haematology/anaemia-classification.html`, `haematology/anaemia-tests.html`, `haematology/anaemia-treatment-transfusion.html`
+
+- Fact sheet `sources-local/facts/fill-g09.md` (527 quotes, script-checked against `sources-local/modern/fill-g09/`,
+  downloads 2026-12-07; the last block = review fixes). Skill items (GM9.3 to 9.6, 9.10, 9.12, 9.13, 9.16) skipped; GM9.2
+  is partly covered (no open source found for Indian anaemia of CKD, myelodysplastic syndromes, lead poisoning or an
+  Indian aplastic anaemia incidence).
+- 09a classification and causes: WHO guideline on haemoglobin cut-offs (2024; Tables 2 and 3, and Table 1 for 2011 values;
+  publisher PDF via who.int/iris), with the AMB Abhiyaan operational guidelines 2026 (MoHFW) printing 2011 against 2024
+  as the second source; StatPearls (Mean Corpuscular Volume, Anemia, Microcytic Hypochromic, Sideroblastic and Megaloblastic
+  Anemia) and Wikipedia for MCV classes, reticulocyte production index (the table was copied from the wikitext) and causes
+  with smear findings; NFHS-5 India report (IIPS and ICF 2021, FR375; tables 10.12, 10.23.1, 10.23.2; the report's
+  adult-anaemia box has the women's cut-offs reversed against its own table, noted on the page); Anaemia in India review
+  (Nutrients 2024) quoting Sarna et al. 2020; BMC Syst Rev 2026; HPLC series eastern India (Asian J Transfus Sci 2016);
+  sickle allele model (Sci Rep 2018). Review fix: CNNS 2016-18 report (MoHFW, UNICEF, Population Council 2019; no open
+  licence, paraphrased) with a Nutrients 2023 analysis (PMC10346745, CC BY 4.0); beta-thalassaemia trait in six Indian
+  cities (Mohanty 2013, PMC3537975, abstract only, copyright Springer, paraphrased) and Delhi and Mumbai schoolchildren
+  (Madan 2010, PMC2927789, CC BY); G6PD deficiency (Mukherjee, PMC4510748, CC BY-NC-SA 3.0; Kumar 2016, ajol.info, no
+  open licence, paraphrased); aplastic anaemia rate in Asia (Thailand 2021, PMC8440252, CC BY 4.0). NFHS-5 men 15-19
+  corrected to "highest of the ages 15 to 49" (50-54: 32.1%). Colours: bars and the ferritin low band neutral; red
+  (--rbc) kept for the severe haemoglobin band.
+- 09b tests and plan: StatPearls (Normal and Abnormal CBC, Anemia, Chronic Anemia, Iron-Binding Capacity, Thalassemia,
+  Vitamin B12 and Folic Acid Deficiency, Bone Marrow Aspiration and Biopsy, Laboratory Evaluation of Bone Marrow,
+  Megaloblastic and Aplastic Anemia); Wikipedia (red cell indices, RDW, Mentzer index, ACD, ferritin); BSG iron deficiency
+  anaemia guideline 2021 (Gut, PMC8515119); BSH cobalamin and folate 2014 (abstract only); NICE NG239 (2024). Review fix:
+  the 45 ng/mL cut-off is the AGA's (GI work-up), not AGA and ASH; hypersegmentation follows Wikipedia; sideroblastic row
+  accepts TIBC normal (StatPearls) or low (Wikipedia; Genes 2022, PMC9498732); thalassaemia-trait row accepts ferritin
+  normal or slightly raised (StatPearls).
+- 09c treatment, programmes, transfusion: doses only as printed in named guidelines (BSG 2021, StatPearls, NICE NG239,
+  BSH 2014 abstract, AMB Abhiyaan 2026, NIPI 2013 from MoHFW). The 2018 AMB doses come from the PIB Lok Sabha reply of 24
+  March 2023 (the 2018 guideline PDF was not obtained). Transfusion: AABB 2023 (abstract only; thresholds also via an open
+  2024 paper, PMC10862255), NICE NG24 (2015, updated 2026), National Institute of Biologicals (MoHFW) Good Blood
+  Transfusion Practices guidance (NBTC site unreachable); StatPearls and Wikipedia for reactions. Review fix: AABB 7.5 and
+  8 g/dL no longer treated as "less than"; AABB children's recommendations 3 and 4; IV iron safety (BSG 2021,
+  StatPearls); hydroxocobalamin schedules (StatPearls, NICE CKS via BOMSS 2020 PMC7583474, BNF via Front Pharmacol 2022
+  PMC9559827); BSH 2014 noted as superseded by NICE NG239; FFP and warfarin (NIB against NICE NG24); platelets,
+  cryoprecipitate and plasma ABO compatibility; adrenaline first in anaphylaxis; AMB 2026 seventh beneficiary
+  (low-birth-weight babies) and IV iron for moderate anaemia only.
+- Not obtained: NICE CKS (403), BSH Wiley full text (403), AABB full text (403), NBTC site (unreachable), WHO 2011 as a
+  separate document (values from the 2024 Table 1 and AMB 2026), Indian prevalence for CKD anaemia, MDS and lead.
+- Independence: all StatPearls chapters = one source; all Wikipedia articles = one source. One-source items are
+  attributed on the pages.
+- Disagreements shown: StatPearls summary of WHO 2024 vs the table; share of anaemia due to iron deficiency (66% / half /
+  25% and 37%); RPI zones and reading; ferritin cut-offs (15/30/45) and transferrin saturation (<15, 16, <20); Mentzer
+  exactly 13 (assigned by neither source); FFP and warfarin (NIB vs NICE NG24).
+- Licences: StatPearls is CC BY-NC-ND (paraphrased only); PMC3537975 and PMC10247658 (copyright Springer) abstract only,
+  paraphrased; CNNS 2016-18 and the ajol.info G6PD paper have no CC licence, paraphrased figures.
+- Independent review 2026-12-07, fixed (see `review-2026-12-07.md` beside the sheet). The sheet is 527 quotes.

@@ -210,23 +210,23 @@ Source notes: Coded GM in the 2024 curriculum (IM in the 2019 one). GM9.8, GM14.
 
 ### 9. Anaemia
 
-- [ ] **GM9.1** Define, describe and classify anemia based on red blood cell sizeandreticulocyte count
-- [ ] **GM9.2** Describe and discuss the morphological characteristics, aetiologyandprevalence ofeachofthe causes ofanemia
+- [x] **GM9.1** Define, describe and classify anemia based on red blood cell sizeandreticulocyte count — *WHO 2024 and 2011 cut-offs and severity by group, MCV classes, corrected reticulocyte count and RPI (formula as printed, the sources' different readings compared): [Anaemia: WHO Haemoglobin Cut-offs, Classification by Red Cell Size and Reticulocyte Response, Causes and Indian Prevalence](haematology/anaemia-classification.html)*
+- [~] **GM9.2** Describe and discuss the morphological characteristics, aetiologyandprevalence ofeachofthe causes ofanemia — *causes by class with smear and aetiology, NFHS-5 prevalence by group, cause split in Indian children and adolescents, CNNS 2016-18 iron, B12 and folate deficiency, Indian beta-thalassaemia trait and G6PD figures, Asian aplastic anaemia rate. Still missing: Indian prevalence of anaemia of chronic kidney disease, myelodysplastic syndromes and lead poisoning, and an Indian aplastic anaemia incidence (no open source found): [Anaemia: WHO Haemoglobin Cut-offs, Classification by Red Cell Size and Reticulocyte Response, Causes and Indian Prevalence](haematology/anaemia-classification.html)*
 - [ ] **GM9.3** Elicit document and present a medical history that includes symptoms, risk factors including GI bleeding, prior history, medications, menstrual history, andfamilyhistory *(skill)*
 - [ ] **GM9.4** Perform generalexamination for pallor, oral examination, DOAP of Hyperdynamic circulation, lymphnode and splenic examination *(skill)*
 - [ ] **GM9.5** Generate a differential diagnosis and prioritise based on Clinical features that suggest a specific aetiology *(skill)*
 - [ ] **GM9.6** Describe the appropriate diagnostic work up based on The presumed aetiology *(skill)*
-- [ ] **GM9.7** Describe and discuss the meaning and utility of components of the hemogram, various tests for iron deficiency, red cell indices, reticulocytecount, ironstudies, peripheral smear, B12 and folate levels
-- [ ] **GM9.8** Describe the indications and interpret the results of a bone marrowaspirations and biopsy
-- [ ] **GM9.9** Describe, develop a diagnostic plan to determine the aetiology Ofanemia
-- [ ] **GM9.10** Prescribe replacement therapy with iron, B12, folate *(skill)*
-- [ ] **GM9.11** Describe the national programs for anemia prevention
+- [x] **GM9.7** Describe and discuss the meaning and utility of components of the hemogram, various tests for iron deficiency, red cell indices, reticulocytecount, ironstudies, peripheral smear, B12 and folate levels — *hemogram, red cell indices, RDW table, reticulocytes, smear, iron studies with ferritin and transferrin saturation cut-offs, Mentzer index, B12 and folate tests, haemolysis tests: [Anaemia Tests: Hemogram and Red Cell Indices, Smear, Iron Studies, B12 and Folate, Haemolysis Tests, Bone Marrow and the Diagnostic Plan](haematology/anaemia-tests.html)*
+- [x] **GM9.8** Describe the indications and interpret the results of a bone marrowaspirations and biopsy — *marrow indications, site, contraindications, findings by disease: [Anaemia Tests: Hemogram and Red Cell Indices, Smear, Iron Studies, B12 and Folate, Haemolysis Tests, Bone Marrow and the Diagnostic Plan](haematology/anaemia-tests.html)*
+- [x] **GM9.9** Describe, develop a diagnostic plan to determine the aetiology Ofanemia — *eight-step diagnostic plan by MCV class: [Anaemia Tests: Hemogram and Red Cell Indices, Smear, Iron Studies, B12 and Folate, Haemolysis Tests, Bone Marrow and the Diagnostic Plan](haematology/anaemia-tests.html)*
+- [ ] **GM9.10** Prescribe replacement therapy with iron, B12, folate *(skill)* — *knowledge only, no ticks for the skill: doses are shown as printed in named guidelines (not orders) on Anaemia Treatment and Transfusion: Iron, B12 and Folate as Printed, Anemia Mukt Bharat, Transfusion Thresholds, Blood Components, Precautions and Reactions*
+- [x] **GM9.11** Describe the national programs for anemia prevention — *NNAPP 1970 to NIPI 2013 to Anemia Mukt Bharat 2018 (6x6x6) and Abhiyaan 2026 (7x7x7), dose by group, Test-Treat-Talk-Track: [Anaemia Treatment and Transfusion: Iron, B12 and Folate as Printed, Anemia Mukt Bharat, Transfusion Thresholds, Blood Components, Precautions and Reactions](haematology/anaemia-treatment-transfusion.html)*
 - [ ] **GM9.12** Communicate the diagnosis and treatment appropriately to patients *(skill)*
 - [ ] **GM9.13** Incorporatepatientpreferencesinthemanagementofanemia *(skill)*
-- [ ] **GM9.14** Describe the indications for blood transfusion and the Appropriate use of blood components
-- [ ] **GM9.15** Describe the precautions required necessary when performing A blood transfusion
+- [x] **GM9.14** Describe the indications for blood transfusion and the Appropriate use of blood components — *RBC thresholds (AABB 2023 including children, NICE NG24, NIB), components and indications, red cell and plasma ABO compatibility: [Anaemia Treatment and Transfusion: Iron, B12 and Folate as Printed, Anemia Mukt Bharat, Transfusion Thresholds, Blood Components, Precautions and Reactions](haematology/anaemia-treatment-transfusion.html)*
+- [x] **GM9.15** Describe the precautions required necessary when performing A blood transfusion — *consent, identification, bedside check, rate, monitoring, documentation, reactions by onset with NIB management: [Anaemia Treatment and Transfusion: Iron, B12 and Folate as Printed, Anemia Mukt Bharat, Transfusion Thresholds, Blood Components, Precautions and Reactions](haematology/anaemia-treatment-transfusion.html)*
 - [ ] **GM9.16** Communicate and counsel patients with methods to prevent nutritional Anemia *(skill)*
-- [ ] **GM9.17** Determine the need fors pecialist consultation
+- [x] **GM9.17** Determine the need fors pecialist consultation — *referral lists (StatPearls, BSG 2021, AMB 2026): [Anaemia Treatment and Transfusion: Iron, B12 and Folate as Printed, Anemia Mukt Bharat, Transfusion Thresholds, Blood Components, Precautions and Reactions](haematology/anaemia-treatment-transfusion.html)*
 
 ### 10. Acute Kidney Injury and Chronic renal failure
 

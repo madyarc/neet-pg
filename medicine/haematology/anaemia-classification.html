@@ -1,0 +1,334 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<script>try{if(localStorage.getItem("neetpg-theme")==="dark")document.documentElement.dataset.theme="dark"}catch(e){}</script>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Anaemia: WHO Haemoglobin Cut-offs, Classification by Red Cell Size and Reticulocyte Response, Causes and Indian Prevalence</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="../assets/med.css">
+<style>
+/* tokens from med.css with their site meanings: --accent (selection), --mark (the selected point), --clin (warning), --rbc (red cells / haemoglobin: the severe band only), neutrals for categories. No new tokens. */
+svg.sch .band{stroke:var(--line);stroke-width:1}
+svg.sch .band.no{fill:var(--surface)}
+svg.sch .band.mi{fill:var(--bg)}
+svg.sch .band.mo{fill:var(--line)}
+svg.sch .band.se{fill:var(--rbc);fill-opacity:.35}
+svg.sch .band.on{stroke:var(--accent);stroke-width:2.6}
+svg.sch .cur{stroke:var(--mark);stroke-width:2;stroke-dasharray:4 3;fill:none}
+svg.sch .bar{fill:var(--muted);fill-opacity:.55;stroke:var(--muted);stroke-width:1}
+svg.sch .bar.m{fill:var(--line);stroke:var(--muted)}
+svg.sch .bar.on{stroke:var(--accent);stroke-width:2.6}
+.ans.warn{border-color:var(--clin)}
+.sel{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;font-size:13.5px}
+.sel label{display:flex;gap:6px;align-items:center;max-width:100%;min-width:0}
+.sel select{font:500 13px var(--f-body);background:var(--surface);color:var(--ink);border:1px solid var(--line);border-radius:6px;padding:4px 6px;max-width:100%;min-width:0;flex:1}
+.sel select:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.sel input[type=number]{font:500 13px var(--f-mono);width:6.5em;background:var(--surface);color:var(--ink);border:1px solid var(--line);border-radius:6px;padding:4px 6px}
+table.t tr.hit td{background:var(--bg);box-shadow:inset 3px 0 0 var(--accent)}
+</style>
+</head>
+<body>
+<div class="wrap">
+<nav class="back"><a href="../index.html">← General Medicine</a> <span class="muted">· Module 09: Anaemia · <span aria-current="page">Classification and causes</span> · <a href="anaemia-tests.html">Tests and diagnostic plan</a> · <a href="anaemia-treatment-transfusion.html">Treatment, programmes and transfusion</a></span></nav>
+
+<header class="stack">
+  <h1>Anaemia: WHO Haemoglobin Cut-offs, Classification by Red Cell Size and Reticulocyte Response, Causes and Indian Prevalence</h1>
+  <p class="lede" id="lede"></p>
+  <nav class="jump" aria-label="On this page"><span class="muted">On this page:</span> <a href="#h-def">Definition and cut-offs</a> <a href="#h-cls">MCV and reticulocytes</a> <a href="#h-cause">Causes</a> <a href="#h-india">India</a> <a href="#h-tool">Classifier</a></nav>
+</header>
+
+<section class="block panel" aria-labelledby="h-def">
+  <h2 id="h-def">What counts as anaemia: WHO 2024 against 2011, and the severity grades (GM9.1)</h2>
+  <div class="prose" id="def-intro"></div>
+  <div class="sel">
+    <label>Group <select id="wh-grp" aria-label="Population group"></select></label>
+  </div>
+  <div class="sliders" id="wh-sl"></div>
+  <div class="schbox"><svg class="fig sch" id="wh-svg" viewBox="0 0 520 170" role="img" aria-label="Haemoglobin scale from 40 to 180 g/L with the WHO 2024 bands severe, moderate, mild and not anaemic for the chosen group and a marker at the chosen haemoglobin"></svg></div>
+  <div class="key" id="wh-key"></div>
+  <div class="ans prose" id="wh-out" aria-live="polite"></div>
+  <div class="scroll"><table id="wh-table"></table></div>
+  <p class="muted" id="wh-note"></p>
+</section>
+
+<section class="block panel" aria-labelledby="h-cls">
+  <h2 id="h-cls">Classification by red cell size (MCV) and by reticulocyte response (GM9.1)</h2>
+  <div class="prose" id="cls-intro"></div>
+  <div class="sliders" id="mcv-sl"></div>
+  <div class="schbox"><svg class="fig sch" id="mcv-svg" viewBox="0 0 520 110" role="img" aria-label="Scale of mean corpuscular volume from 50 to 130 femtolitres with the microcytic, normocytic and macrocytic ranges"></svg></div>
+  <div class="ans prose" id="mcv-out" aria-live="polite"></div>
+  <h3>Corrected reticulocyte count and reticulocyte production index</h3>
+  <div class="prose" id="rpi-intro"></div>
+  <div class="sel">
+    <label>Reticulocytes (%) <input type="number" id="rp-ret" min="0" max="40" step="0.1" value="5" aria-label="Reticulocyte percentage"></label>
+    <label>Patient haematocrit (%) <input type="number" id="rp-hct" min="5" max="45" step="1" value="25" aria-label="Haematocrit percent"></label>
+    <label>Normal haematocrit <select id="rp-sex" aria-label="Normal haematocrit used"></select></label>
+  </div>
+  <div class="ans prose" id="rpi-out" aria-live="polite"></div>
+  <p class="muted" id="rpi-note"></p>
+</section>
+
+<section class="block panel" aria-labelledby="h-cause">
+  <h2 id="h-cause">Causes by class: morphology and aetiology (GM9.2)</h2>
+  <div class="prose" id="cause-intro"></div>
+  <div class="chips" id="cause-chips" aria-label="Class of anaemia"></div>
+  <div class="scroll"><table id="cause-table"></table></div>
+  <p class="muted" id="cause-note"></p>
+</section>
+
+<section class="block panel" aria-labelledby="h-india">
+  <h2 id="h-india">How common is anaemia in India? NFHS-5 (2019–21) and what lies behind it (GM9.2)</h2>
+  <div class="prose" id="in-intro"></div>
+  <div class="schbox"><svg class="fig sch" id="in-svg" viewBox="0 0 520 250" role="img" aria-label="Bar chart of the percentage with anaemia in NFHS-5 by group: children 6 to 59 months, breastfeeding women, women 15 to 19 years, all women 15 to 49 years, pregnant women, men 15 to 19 years and men 15 to 49 years"></svg></div>
+  <div class="chips" id="in-chips" aria-label="Group"></div>
+  <div class="ans prose" id="in-out" aria-live="polite"></div>
+  <h3>What kind of anaemia? Children and adolescents, one 2020 Indian study</h3>
+  <div class="scroll"><table id="in-table"></table></div>
+  <p class="muted" id="in-note"></p>
+</section>
+
+<section class="block panel" aria-labelledby="h-tool">
+  <h2 id="h-tool">Classifier: haemoglobin, MCV and reticulocyte response to a class and causes to consider</h2>
+  <div class="prose" id="tl-intro"></div>
+  <div class="sel"><label>Group <select id="tl-grp" aria-label="Population group"></select></label></div>
+  <div class="sliders" id="tl-sl"></div>
+  <div class="chips" id="tl-pre" aria-label="Presets"></div>
+  <div class="ans prose" id="tl-out" aria-live="polite"></div>
+  <p class="muted" id="tl-note"></p>
+</section>
+
+<footer>
+  <p id="based"></p>
+  <p id="models"></p>
+</footer>
+<!-- feedback -->
+<p class="feedback" style="margin:18px 0 0;padding:12px 14px;border:1px solid var(--line,#ccd);border-radius:10px;font-size:14px;line-height:1.5;color:var(--muted,#556)">Spotted a mistake, or something unclear? <a href="https://github.com/madyarc/neet-pg/issues/new?template=feedback.yml&amp;title=%5BAnaemia%3A%20WHO%20Haemoglobin%20Cut-offs%2C%20Classification%20by%20Red%20Cell%20Size%20and%20Reticulocyte%20Response%2C%20Causes%20and%20Indian%20Prevalence%5D%20&amp;page=https%3A%2F%2Fmadyarc.github.io%2Fneet-pg%2Fmedicine%2Fhaematology%2Fanaemia-classification.html" target="_blank" rel="noopener"><b>Report it</b></a>: a short form on GitHub, with this page already filled in. No GitHub account? Sign up in a few seconds with your Google account. Signing in keeps out spam, and every report is checked against our sources, so your fix helps everyone. Reports are public: please don't include personal details.</p>
+<!-- /feedback -->
+</div>
+<script src="../assets/med.js"></script>
+<script>
+/* ===================== DATA ===================== */
+const LEDE = 'Anaemia is defined by a haemoglobin below a cut-off that depends on age, sex and pregnancy. The cut-offs below are the WHO 2024 ones, shown beside the 2011 ones they replace. Then the two ways every anaemia is classified, by red cell size and by reticulocyte response, the causes in each class with their smear findings, and how common anaemia is in India.';
+const DEF_INTRO = '<p>StatPearls describes anaemia as a reduction in circulating red cell mass, shown by a low haemoglobin, haematocrit or red cell count. The 2024 WHO guideline on haemoglobin cut-offs gives one table of cut-offs for individuals and populations (concentrations in g/L; the slider below is in g/L, shown also in g/dL). Pick a group, move the slider, and the bands show where this haemoglobin falls under WHO 2024 and, in the table, under the 2011 values the 2024 guideline printed as the "previous" ones.</p>';
+/* [key, label, cut, mildLow, moderateLow] g/L: Hb < cut = anaemia; mildLow<=Hb<cut mild; moderateLow<=Hb<mildLow moderate; Hb<moderateLow severe (WHO 2024 Table 3) */
+const G24 = [
+ ['c623', 'Child 6 to 23 months', 105, 95, 70],
+ ['c2459', 'Child 24 to 59 months', 110, 100, 70],
+ ['c511', 'Child 5 to 11 years', 115, 110, 80],
+ ['g1214', 'Girl 12 to 14 years (not pregnant)', 120, 110, 80],
+ ['b1214', 'Boy 12 to 14 years', 120, 110, 80],
+ ['w', 'Woman 15 to 65 years, not pregnant', 120, 110, 80],
+ ['m', 'Man 15 to 65 years', 130, 110, 80],
+ ['p1', 'Pregnancy, first trimester', 110, 100, 70],
+ ['p2', 'Pregnancy, second trimester', 105, 95, 70],
+ ['p3', 'Pregnancy, third trimester', 110, 100, 70]
+];
+/* WHO 2011 values as printed in Table 1 of the 2024 guideline ("previous haemoglobin levels"): cut, mildLow, moderateLow */
+const G11 = {c623: [110, 100, 70], c2459: [110, 100, 70], c511: [115, 110, 80], g1214: [120, 110, 80], b1214: [120, 110, 80], w: [120, 110, 80], m: [130, 110, 80], p1: [110, 100, 70], p2: [110, 100, 70], p3: [110, 100, 70]};
+const SEV = ['Severe anaemia', 'Moderate anaemia', 'Mild anaemia', 'Not anaemic'];
+const WH_NOTE = 'WHO 2024 Table 2 (cut-offs, "<" means anaemia) and Table 3 (severity); the 2011 column is the guideline\'s own Table 1, from WHO 2011. All are for sea level and for non-smokers: the guideline also gives haemoglobin adjustments for elevation (for example 8 g/L from 1000 to 1499 m) and for smoking (3 to 6 g/L), which this tool does not apply. The table lists adults 15 to 65 years; no cut-off for adults over 65 is printed in the table. The 2011 table has a single value for the whole of pregnancy and one for children 6 to 59 months. StatPearls (Anemia, 2026) summarises the 2024 values slightly differently: children "2 to 11 years" below 11.0 g/dL, where the WHO table has 24 to 59 months below 11.0 and 5 to 11 years below 11.5; the WHO table is followed here.';
+const CLS_INTRO = '<p>Every anaemia is classified twice. <b>Red cell size</b> comes from the mean corpuscular volume (MCV): below 80 fL is microcytic, 80 to 100 fL normocytic, above 100 fL macrocytic (StatPearls; Wikipedia says the same). <b>Marrow response</b> comes from the reticulocyte count corrected for the degree of anaemia. Slide the MCV; then try the reticulocyte calculator.</p>';
+const RPI_INTRO = '<p>StatPearls prints the formula as: corrected reticulocyte count (%) = reticulocyte count (%) × (patient haematocrit ÷ normal haematocrit); reticulocyte production index (RPI) = corrected count ÷ maturation factor. Wikipedia prints the same two steps and calls the RPI also the corrected reticulocyte count. The two sources give the maturation factor differently: StatPearls lists it at four haematocrits (1.0 at 45%, 1.5 at 35%, 2.0 at 25%, 2.5 at 15%); Wikipedia gives ranges (haematocrit 36 to 45: 1.0; 26 to 35: 1.5; 16 to 25: 2.0; 15 and below: 2.5). The calculator uses the ranges and agrees with StatPearls at its four points. Normal haematocrit: StatPearls uses 45% for men and 40% for women; Wikipedia uses 45% for males.</p>';
+const RPI_NOTE = 'How to read the RPI is where the sources differ. StatPearls (Etiology): below 2 suggests an inadequate marrow response, above 3 an appropriate one, the values between should be interpreted in the clinical context; the same chapter\'s Evaluation step 2 says 2 or greater is appropriate and its heading for hyperproliferative anaemia says 3 or more. Wikipedia reads the reticulocyte index (not the RPI scale above) as: normal 0.5% to 2.5%, below 0.5% with anaemia an inadequate response, above 2.5% with anaemia an increased compensatory production. This page uses StatPearls\' three zones: below 2, 2 to below 3, 3 or more. Wikipedia\'s worked example (retic 5%, haematocrit 25%, normal 45%) gives 1.4, which the calculator reproduces with the 45% setting.';
+const CAUSE_INTRO = '<p>Pick a class. Anaemias with a low production index (hypoproliferative) are split by MCV; those with a high index (hyperproliferative) are haemolysis and acute blood loss. The smear column is the picture that points to the cause.</p>';
+const CLASSES = [['micro', 'Microcytic (MCV below 80 fL)'], ['normo', 'Normocytic (80 to 100 fL)'], ['macro', 'Macrocytic (above 100 fL)'], ['hyper', 'High reticulocyte response (haemolysis, blood loss)']];
+/* class -> rows [cause, smear/morphology, aetiology and hallmark, India] */
+const CAUSES = {
+ micro: [
+  ['Iron deficiency', 'Small red cells with increased central pallor, a thin rim of haemoglobin and pencil cells (elongated cells).', 'Low dietary iron, malabsorption (coeliac disease, gastrectomy, inflammatory bowel disease), increased demand (pregnancy, growth) or chronic and occult blood loss. The share of anaemia that iron deficiency explains is stated differently: StatPearls about 66% of cases worldwide, Wikipedia about half, and a 2024 review quoting Petry et al. only 25% in children and 37% in women across 23 countries.', 'In a 2020 Indian study iron deficiency was 36.5% of anaemia at 1 to 4 years, 15.6% at 5 to 9 years and 21.3% in adolescents (table below). CNNS 2016–18 (MoHFW): iron deficiency (low ferritin) in 32% of pre-schoolers, 17% of school-age children and 22% of adolescents (31% of girls, 12% of boys).'],
+  ['Thalassaemia (trait and disease)', 'Target cells, basophilic stippling and uniform microcytosis; the red cell count is often normal or high.', 'Inherited loss of globin chain synthesis: alpha from HBA gene deletions, beta from HBB mutations.', 'Beta-thalassaemia trait: 2.78% overall (1.48% to 3.64% by state) in a six-city ICMR screening of 56,780 people (2013); 4.05% in schoolchildren from Delhi and Mumbai (2010). One eastern Indian centre, 10 years of HPLC: beta-thalassaemia trait was the commonest abnormality, 4.60% of 119,336 samples (a referred population, not a community survey).'],
+  ['Anaemia of chronic disease (inflammation)', 'Normocytic or microcytic, with a normal-sized or small red cell.', 'Hepcidin raised by inflammation (interleukin 6) traps iron in macrophages and blocks gut absorption, so iron is "functionally" deficient while stores are adequate.', 'The same 2020 study found inflammation behind 6.5%, 5.4% and 3.4% of anaemia in the three age groups, and a mixed (dimorphic) picture in 13.5%, 10.7% and 18.2% (table below).'],
+  ['Sideroblastic anaemia', 'Ring sideroblasts in the marrow; the smear may show a mixed population of small and large cells (dimorphic).', 'Congenital or acquired defect of haem synthesis; iron levels are normal to high, unlike iron deficiency.', 'No Indian prevalence figure was found in the saved sources.'],
+  ['Lead poisoning', 'Basophilic stippling.', 'Lead blocks enzymes of haem synthesis; consider it when there is occupational or environmental exposure.', 'No Indian prevalence figure was found in the saved sources.']
+ ],
+ normo: [
+  ['Anaemia of inflammation or chronic disease', 'Normocytic red cells.', 'StatPearls: the most common cause of normocytic anaemia in hospitalised patients.', 'See the 2020 Indian table below.'],
+  ['Anaemia of chronic kidney disease', 'Normocytic.', 'Too little erythropoietin from diseased kidneys, uraemic inhibition of the marrow and a shorter red cell life.', 'Not covered by the saved Indian sources.'],
+  ['Aplastic anaemia', 'Pancytopenia; a hypocellular marrow.', 'Immune destruction of haematopoietic stem cells.', 'No Indian incidence figure was found; in Asia it is 2 to 3 times the Western rate (about 3.0 to 7.5 per million a year against 1.5 to 2.3; Thai study, 2021).'],
+  ['Pure red cell aplasia', 'Anaemia with failure of red cell precursors only.', 'Associated with thymoma, parvovirus B19 and certain drugs.', 'Not covered by the saved Indian sources.'],
+  ['Marrow infiltration (myelophthisic), myeloma', 'A leukoerythroblastic picture: nucleated red cells and immature white cells.', 'Replacement of the marrow by fibrosis, granulomas or metastatic tumour; myeloma also suppresses red cell production.', 'Not covered by the saved Indian sources.'],
+  ['Two deficiencies together', 'A normal MCV with a raised red cell distribution width (RDW).', 'Iron and vitamin B12 deficiency together: the analyser averages small and large cells to a normal MCV.', 'Not covered by the saved Indian sources.']
+ ],
+ macro: [
+  ['Vitamin B12 deficiency (megaloblastic)', 'Oval macrocytes (macro-ovalocytes) and hypersegmented neutrophils.', 'Pernicious anaemia, diet (vegan or vegetarian), ileal disease or resection, metformin and proton pump inhibitors. Impaired DNA synthesis.', 'A 2024 review: the usual mainly vegetarian Indian diet contains no vitamin B12, and B12 or folate deficiency was about a quarter of anaemia in 5 to 9 year olds and adolescents (table below). CNNS 2016–18: B12 deficiency 14%, 17% and 31%; folate deficiency 23%, 28% and 37% in pre-school, school-age children and adolescents (a 2023 CNNS analysis gives 13.8/17.3/31% and 22.8/27.6/35.6%).'],
+  ['Folate deficiency (megaloblastic)', 'The same megaloblastic picture as B12 deficiency.', 'Poor intake, alcohol use disorder, drugs (methotrexate, trimethoprim, phenytoin), increased demand (pregnancy, haemolysis) and malabsorption.', 'Counted together with B12 in the 2020 Indian study (table below).'],
+  ['Myelodysplastic syndromes', 'Macrocytosis with dysplastic cells; two of three cell lines low should raise the suspicion.', 'Clonal stem cell disorders (called myelodysplastic neoplasms since the 2022 WHO classification).', 'Not covered by the saved Indian sources.'],
+  ['Alcohol, hypothyroidism, drugs', 'Macrocytic without megaloblastic change in most.', 'Alcohol toxicity to erythroid precursors; underactive thyroid; hydroxyurea, azathioprine, zidovudine, valproate and others.', 'Not covered by the saved Indian sources.']
+ ],
+ hyper: [
+  ['Hereditary spherocytosis and autoimmune haemolysis', 'Spherocytes; the direct antiglobulin test is positive in autoimmune haemolysis and negative in hereditary spherocytosis.', 'Membrane defect (spectrin, ankyrin, band 3) or IgG or IgM autoantibody; red cells are destroyed in the spleen (extravascular).', 'Not covered by the saved Indian sources.'],
+  ['G6PD deficiency', 'Bite cells and blister cells (oxidant injury).', 'An enzyme defect; oxidant triggers include fava beans and drugs such as primaquine and dapsone.', 'About 8% (7.7% in a review of tribal populations; 8.5% in a 2016 meta-analysis), varying widely between communities.'],
+  ['Sickle cell disease', 'Sickle cells.', 'Haemoglobin S; haemolysis with vaso-occlusion.', 'A 2018 model of the sickle allele: highest predicted frequency, up to 10%, in a belt across central India from south-east Gujarat to south-west Odisha.'],
+  ['Microangiopathic and mechanical haemolysis', 'Schistocytes (fragmented cells).', 'TTP, HUS, DIC, prosthetic valves, malignant hypertension.', 'Not covered by the saved Indian sources.'],
+  ['Acute blood loss', 'Normocytic; haemoglobin may look normal at first.', 'Haemorrhage; the fall in haemoglobin shows only after fluid shifts over 24 to 72 hours.', 'Not covered by the saved Indian sources.']
+ ]
+};
+const CAUSE_NOTE = 'StatPearls chapters are paraphrased. Where only StatPearls states a morphology detail it is attributed to StatPearls on this page; Wikipedia and the other chapters confirm the main points (size classes, iron deficiency as the commonest cause, hepcidin, megaloblastic smear).';
+const IN_INTRO = '<p>NFHS-5 (National Family Health Survey 2019–21, produced by the International Institute for Population Sciences) measured haemoglobin in the household (adults from a finger-prick capillary sample). Tap a bar group to read its row. In the report children are anaemic below 11.0 g/dL; women 15 to 49 below 12.0 g/dL (11.0 for pregnant women); men below 13.0 g/dL (all adjusted for altitude, and for smoking in adults).</p>';
+/* [key, label, short label, percent, note] */
+const IND = [
+ ['ch', 'Children 6 to 59 months', 'Children 6–59 mo', 67.1, 'Children 6 to 59 months, any anaemia (below 11.0 g/dL): 67.1%, up from 58.4% in NFHS-4 (2015-16) in the report\'s table; the report text says it rose from 59 to 67 percent.'],
+ ['bf', 'Breastfeeding women', 'Breastfeeding', 60.6, 'Women 15 to 49 who are breastfeeding: 60.6% (the report text rounds it to 61 percent).'],
+ ['w1519', 'Women 15 to 19 years', 'Women 15–19 y', 59.1, 'Women aged 15 to 19: 59.1%, the highest of the age groups in the table.'],
+ ['w', 'All women 15 to 49 years', 'Women 15–49 y', 57.0, 'All women 15 to 49: 57.0%, up from 53.1% in NFHS-4 (2015-16).'],
+ ['pw', 'Pregnant women 15 to 49', 'Pregnant', 52.2, 'Pregnant women: 52.2% (their cut-off in WHO and in the report is 11.0 g/dL).'],
+ ['m1519', 'Men 15 to 19 years', 'Men 15–19 y', 31.1, 'Men aged 15 to 19: 31.1%, the highest of the age groups from 15 to 49 (men 50 to 54, also in the table: 32.1%).'],
+ ['m', 'All men 15 to 49 years', 'Men 15–49 y', 25.1, 'All men 15 to 49: 25.1% (the report text says 25 percent).']
+];
+const IN_TABLE = [
+ ['1 to 4 years', '40.5', '36.5', '18.9', '13.5', '6.5', '24.5'],
+ ['5 to 9 years', '23.4', '15.6', '24.6', '10.7', '5.4', '43.6'],
+ ['Adolescents', '28.4', '21.3', '25.6', '18.2', '3.4', '31.4']
+];
+const IN_NOTE = 'NFHS-5 figures are the survey\'s own, from its India report (IIPS and ICF 2021). One printing slip to know: the report\'s adult-anaemia box prints "non-pregnant women <11.0" and "pregnant women <12.0", the wrong way round; its own Table 10.23.1 uses "any anaemia <12.0 g/dl" for women, with the pregnant values in the footnotes (mild 10.0 to 10.9), which agrees with WHO. The cause table is from a 2024 narrative review (Nutrients) that reproduces a 2020 study of 26,765 children aged 1 to 9 years and 14,669 adolescents (Sarna et al.); its "dimorphic" column is a mixed picture, and the four causes plus "other" make 100% of the anaemia, not of the population. A 2026 systematic review (BMC Syst Rev) of 68 Indian studies also found nutritional anaemia the commonest cause, with little evidence on megaloblastic, haemolytic and inflammatory anaemia. The CNNS 2016–18 figures (MoHFW, UNICEF and Population Council 2019) and the ICMR, Delhi and Mumbai thalassaemia figures are the surveys\' own, paraphrased; no open source gave an Indian prevalence for anaemia of chronic kidney disease, myelodysplastic syndromes or lead poisoning.';
+const TL_INTRO = '<p>Enter the haemoglobin, the MCV and the reticulocyte production index. The tool first checks the WHO 2024 cut-off for the group. If the haemoglobin is at or above it, there is no anaemia to classify. If it is below, it names the severity, the MCV class, the marrow response and the causes the saved sources list for that combination. It is a teaching tool for sorting causes, not a diagnosis.</p>';
+const TL_NOTE = 'Zones: MCV below 80, 80 to 100 and above 100 fL (a value of exactly 80 or 100 is normocytic: the sources say "below 80" and "above 100"). RPI below 2 hypoproliferative, 2 to below 3 intermediate (StatPearls: interpret in context; haemolysis tests when 2 or more), 3 or more hyperproliferative. Cause lists are those in the "Causes by class" table above.';
+const TL_PRE = [
+ ['t1', 'Woman: Hb 8.5, MCV 68, low RPI', {g: 'w', hb: 85, mcv: 68, rpi: 0.8}],
+ ['t2', 'Man: Hb 12.0, MCV 112, low RPI', {g: 'm', hb: 120, mcv: 112, rpi: 0.9}],
+ ['t3', 'Woman: Hb 7.0, MCV 90, high RPI', {g: 'w', hb: 70, mcv: 90, rpi: 4.2}],
+ ['t4', 'Edge: woman Hb exactly 12.0', {g: 'w', hb: 120, mcv: 90, rpi: 1}],
+ ['t5', 'Edge: woman Hb 11.9, MCV 80, RPI 2', {g: 'w', hb: 119, mcv: 80, rpi: 2}],
+ ['t6', 'Edge: man Hb 12.9, MCV 100, RPI 3', {g: 'm', hb: 129, mcv: 100, rpi: 3}],
+ ['t7', 'Normal: man Hb 15.0, MCV 90', {g: 'm', hb: 150, mcv: 90, rpi: 1}]
+];
+
+const BASED = '<b>Based on:</b> WHO, <i>Guideline on haemoglobin cutoffs to define anaemia in individuals and populations</i> (2024) and its Table 1 reproducing WHO 2011; StatPearls (Anemia, Mean Corpuscular Volume, Thalassemia, Microcytic Hypochromic Anemia, Sideroblastic Anemia, Histology of Reticulocytes); Wikipedia (Anemia, Mean corpuscular volume, Reticulocyte production index, Reticulocyte); IIPS and ICF, <i>National Family Health Survey (NFHS-5) India report</i> 2019–21; Anaemia in India review (Nutrients 2024, PMC11174870) and Prevalence of anaemia by causes in India (BMC Syst Rev 2026, PMC13811141); Indian HPLC thalassaemia series (Asian J Transfus Sci 2016, PMC4782486); Comprehensive National Nutrition Survey 2016–18 report (MoHFW, UNICEF, Population Council 2019) and its B12 and folate analysis (Nutrients 2023, PMC10346745); ICMR six-city haemoglobinopathy study (Mohanty et al. 2013, PMC3537975, abstract); schoolchildren beta-thalassaemia trait (Madan et al. 2010, PMC2927789); G6PD deficiency in tribal populations (Mukherjee et al., PMC4510748) and an Indian meta-analysis (Kumar et al. 2016, Egypt J Med Hum Genet); adult aplastic anaemia in Thailand (2021, PMC8440252); sickle allele model (Sci Rep 2018, PMC6283872).';
+const MODELS = '<b>Models used:</b> the haemoglobin and MCV scales are schematic and to scale only within each band; the bar chart reproduces printed survey percentages. The calculators apply printed cut-offs and a printed formula and are teaching tools, not diagnostic ones. No patient images. Facts are checked against saved sources listed in sources-local/facts/fill-g09.md.';
+
+/* ===================== CODE ===================== */
+const {$, T} = Med;
+$('lede').textContent = LEDE; $('def-intro').innerHTML = DEF_INTRO; $('wh-note').textContent = WH_NOTE; $('cls-intro').innerHTML = CLS_INTRO;
+$('rpi-intro').innerHTML = RPI_INTRO; $('rpi-note').textContent = RPI_NOTE; $('cause-intro').innerHTML = CAUSE_INTRO; $('cause-note').textContent = CAUSE_NOTE;
+$('in-intro').innerHTML = IN_INTRO; $('in-note').textContent = IN_NOTE; $('tl-intro').innerHTML = TL_INTRO; $('tl-note').textContent = TL_NOTE;
+$('based').innerHTML = BASED; $('models').innerHTML = MODELS;
+const fmtHb = v => (v / 10).toFixed(1) + ' g/dL (' + v + ' g/L)';
+const grpOpts = id => { $(id).innerHTML = G24.map(g => `<option value="${g[0]}">${g[1]}</option>`).join(''); };
+const g24 = k => G24.find(g => g[0] === k);
+function sevOf(hb, c) { return hb < c[2] ? 0 : hb < c[1] ? 1 : hb < c[0] ? 2 : 3; }   /* c = [cut, mildLow, moderateLow] */
+
+/* ---- WHO cut-offs ---- */
+const WS = {g: 'w', hb: 125};
+Med.table('wh-table', ['Group', 'WHO 2024: anaemia below (g/L)', 'Mild / moderate / severe (2024)', 'WHO 2011: anaemia below (g/L)', 'Mild / moderate / severe (2011)'],
+  G24.map(g => { const o = G11[g[0]]; return [g[1], String(g[2]), `${g[3]}–${g[2] - 1} / ${g[4]}–${g[3] - 1} / below ${g[4]}`, String(o[0]), `${o[1]}–${o[0] - 1} / ${o[2]}–${o[1] - 1} / below ${o[2]}`]; }));
+function drawWh() {
+  const g = g24(WS.g), c24 = [g[2], g[3], g[4]], c11 = G11[WS.g], hb = WS.hb;
+  const s24 = sevOf(hb, c24), s11 = sevOf(hb, c11);
+  const x = Med.scale(40, 180, 30, 500), bands = [[40, c24[2], 'se', 'Severe'], [c24[2], c24[1], 'mo', 'Moderate'], [c24[1], c24[0], 'mi', 'Mild'], [c24[0], 180, 'no', 'Not anaemic']];
+  let s = '';
+  bands.forEach(([a, z, k, l], i) => { s += `<rect class="band ${k}${i === s24 ? ' on' : ''}" x="${x(a).toFixed(1)}" y="50" width="${(x(z) - x(a)).toFixed(1)}" height="40"/>`; });
+  [[c24[2]], [c24[1]], [c24[0]]].forEach(([v]) => { s += T(x(v), 108, String(v), 'm', 'middle'); });
+  s += T(30, 40, '40', 's', 'start') + T(500, 40, '180 g/L', 's', 'end');
+  const bx = [[40, c24[2]], [c24[2], c24[1]], [c24[1], c24[0]], [c24[0], 180]];
+  const nm = ['Severe', 'Moderate', 'Mild', 'Not anaemic'];
+  bx.forEach(([a, z], i) => { const w = x(z) - x(a); if (w > 70) s += T((x(a) + x(z)) / 2, 74, nm[i], 'b', 'middle'); });
+  s += `<path class="cur" d="M${x(hb).toFixed(1)} 44 L${x(hb).toFixed(1)} 96"/>` + T(x(hb), 130, hb + ' g/L', 'm', x(hb) > 460 ? 'end' : x(hb) < 70 ? 'start' : 'middle');
+  s += T(30, 158, 'WHO 2024 bands for the chosen group (Table 3); schematic scale', 's', 'start');
+  $('wh-svg').innerHTML = s;
+  let h = `<span class="big">${fmtHb(hb)}: ${s24 === 3 ? 'not anaemic' : SEV[s24].toLowerCase()} (WHO 2024)</span>`;
+  h += `<p>${g[1]}: WHO 2024 calls anaemia below ${g[2]} g/L (${(g[2] / 10).toFixed(1)} g/dL). ${s24 === 3 ? 'This haemoglobin is at or above it.' : 'Bands: ' + ['severe below ' + g[4], 'moderate ' + g[4] + ' to ' + (g[3] - 1), 'mild ' + g[3] + ' to ' + (g[2] - 1)].join('; ') + ' g/L.'}</p>`;
+  h += `<p>Under WHO 2011 (previous values): ${s11 === 3 ? 'not anaemic' : SEV[s11].toLowerCase()}.${s11 !== s24 ? ' <b>The two systems differ here.</b>' : ' The two systems agree here.'}</p>`;
+  if (hb === g[2]) h += `<p><b>Exactly ${g[2]} g/L:</b> the cut-off is printed as "&lt;${g[2]}", so a value equal to it is not anaemia.</p>`;
+  if (hb === g[3] || hb === g[4]) h += `<p><b>Exactly ${hb} g/L</b> is the lowest value of the ${hb === g[3] ? 'mild' : 'moderate'} band in WHO Table 3 (${hb === g[3] ? 'mild' : 'moderate'} anaemia is printed as ${hb} to ${hb === g[3] ? g[2] - 1 : g[3] - 1}).</p>`;
+  $('wh-out').className = 'ans prose' + (s24 < 3 ? ' warn' : ''); $('wh-out').innerHTML = h;
+}
+Med.key('wh-key', [['--rbc', 'Severe', 'opacity:.35'], ['--line', 'Moderate'], ['--bg', 'Mild'], ['--surface', 'Not anaemic']]);
+grpOpts('wh-grp'); $('wh-grp').value = WS.g; $('wh-grp').onchange = () => { WS.g = $('wh-grp').value; drawWh(); };
+Med.slider('wh-sl', {id: 'hb', label: 'Haemoglobin', min: 40, max: 180, step: 1, value: WS.hb, fmt: fmtHb}, v => { WS.hb = v; drawWh(); }).init(); drawWh();
+
+/* ---- MCV ---- */
+const MS = {v: 90};
+function drawMcv() {
+  const v = MS.v, x = Med.scale(50, 130, 30, 500), k = v < 80 ? 0 : v <= 100 ? 1 : 2;
+  const seg = [[50, 80, 'Microcytic'], [80, 100, 'Normocytic'], [100, 130, 'Macrocytic']];
+  let s = '';
+  seg.forEach(([a, z, l], i) => { s += `<rect class="band ${['mo', 'no', 'mi'][i]}${i === k ? ' on' : ''}" x="${x(a).toFixed(1)}" y="40" width="${(x(z) - x(a)).toFixed(1)}" height="30"/>` + T((x(a) + x(z)) / 2, 60, l, 'b', 'middle'); });
+  s += T(x(50), 30, '50', 's', 'start') + T(x(80), 30, '80', 's', 'middle') + T(x(100), 30, '100', 's', 'middle') + T(x(130), 30, '130 fL', 's', 'end');
+  s += `<path class="cur" d="M${x(v).toFixed(1)} 34 L${x(v).toFixed(1)} 76"/>` + T(x(v), 94, v + ' fL', 'm', x(v) > 470 ? 'end' : x(v) < 60 ? 'start' : 'middle');
+  $('mcv-svg').innerHTML = s;
+  let h = `<span class="big">MCV ${v} fL: ${['microcytic', 'normocytic', 'macrocytic'][k]}</span>`;
+  h += `<p>${['StatPearls: below 80 fL; the usual causes are iron deficiency, thalassaemia, anaemia of chronic disease, sideroblastic anaemia and lead.', 'StatPearls and Wikipedia: normal MCV is 80 to 100 fL. Normocytic anaemia has a broad list: inflammation, kidney disease, marrow failure and infiltration, mixed deficiencies.', 'StatPearls: above 100 fL; megaloblastic (B12, folate) and non-megaloblastic causes (myelodysplasia, alcohol, hypothyroidism, drugs).'][k]}</p>`;
+  if (v === 80 || v === 100) h += `<p><b>Exactly ${v} fL</b> is inside the normal range (80 to 100 fL): the sources define microcytic as below 80 and macrocytic as above 100.</p>`;
+  $('mcv-out').className = 'ans prose'; $('mcv-out').innerHTML = h;
+}
+Med.slider('mcv-sl', {id: 'mcv', label: 'MCV (fL)', min: 50, max: 130, step: 1, value: MS.v, fmt: v => v + ' fL'}, v => { MS.v = v; drawMcv(); }).init(); drawMcv();
+
+/* ---- RPI ---- */
+function matf(h) { return h <= 15 ? 2.5 : h <= 25 ? 2.0 : h <= 35 ? 1.5 : 1.0; }
+$('rp-sex').innerHTML = '<option value="45">45% (men; StatPearls and Wikipedia)</option><option value="40">40% (women; StatPearls)</option>';
+function drawRpi() {
+  const r = parseFloat($('rp-ret').value), h = parseFloat($('rp-hct').value), n = parseFloat($('rp-sex').value);
+  if (!Number.isInteger(h) && h > 0) { $('rpi-out').className = 'ans prose'; $('rpi-out').innerHTML = '<span class="big">Enter a whole-number haematocrit</span><p>The maturation table is printed in whole-number ranges (for example 26 to 35), so a value such as 35.5 falls between them and no index is calculated.</p>'; return; }
+  if (!(r >= 0) || !(h > 0)) { $('rpi-out').className = 'ans prose'; $('rpi-out').innerHTML = '<span class="big">Enter a reticulocyte percentage and a haematocrit</span>'; return; }
+  if (h > n) { $('rpi-out').className = 'ans prose'; $('rpi-out').innerHTML = `<span class="big">Haematocrit above the normal value used (${n}%)</span><p>The correction is for anaemic patients; the sources print the maturation factor for haematocrits of 45% and below. No index is calculated.</p>`; return; }
+  const cor = r * h / n, f = matf(h), rpi = cor / f;
+  const z = rpi < 2 ? 0 : rpi < 3 ? 1 : 2;
+  let t = `<span class="big">RPI ${rpi.toFixed(1)}: ${['below 2: inadequate marrow response (hypoproliferative)', '2 to below 3: intermediate, interpret in context', '3 or more: appropriate response (hyperproliferative)'][z]}</span>`;
+  t += `<p>Corrected count = ${r} × ${h} ÷ ${n} = ${cor.toFixed(2)}%; maturation factor for haematocrit ${h}% is ${f.toFixed(1)}; RPI = ${cor.toFixed(2)} ÷ ${f.toFixed(1)} = ${rpi.toFixed(2)}.</p>`;
+  t += `<p>${['StatPearls: this pattern points to nutritional deficiency, marrow failure, kidney disease or inflammation; classify then by MCV.', 'StatPearls Evaluation: with an RPI of 2 or more, look for haemolysis (LDH, indirect bilirubin, haptoglobin) and blood loss; the Etiology section keeps the middle values for clinical judgement.', 'StatPearls: typical of haemolysis or acute blood loss; confirm haemolysis with LDH, indirect bilirubin, haptoglobin and the smear.'][z]}</p>`;
+  if (rpi === 2 || rpi === 3) t += `<p><b>Exactly ${rpi}:</b> StatPearls\' Evaluation step says "2 or greater" is appropriate but its Etiology section says "less than 2" inadequate and "greater than 3" appropriate; this page puts ${rpi} in the ${rpi === 2 ? 'intermediate' : 'hyperproliferative (3 or more, as StatPearls\' hyperproliferative heading prints it)'} zone.</p>`;
+  $('rpi-out').className = 'ans prose' + (z === 2 ? ' warn' : ''); $('rpi-out').innerHTML = t;
+}
+['rp-ret', 'rp-hct', 'rp-sex'].forEach(i => $(i).addEventListener('input', drawRpi)); drawRpi();
+
+/* ---- causes ---- */
+function showCause(k) { Med.table('cause-table', ['Cause', 'Smear and morphology', 'Aetiology and hallmark', 'India'], CAUSES[k]); }
+Med.toggles('cause-chips', CLASSES, showCause, 'micro'); showCause('micro');
+
+/* ---- India ---- */
+const IS = {k: 'w'};
+function drawIn() {
+  const x = Med.scale(0, 100, 150, 500), rowH = 30; let s = '';
+  s += T(150, 20, '0', 's', 'middle') + T(x(50), 20, '50', 's', 'middle') + T(500, 20, '100%', 's', 'end');
+  [0, 50, 100].forEach(v => { s += `<path class="grid" d="M${x(v)} 26 L${x(v)} ${30 + IND.length * rowH}"/>`; });
+  IND.forEach((r, i) => {
+    const y = 34 + i * rowH, on = r[0] === IS.k, mcls = r[0][0] === 'm';
+    s += T(140, y + 16, r[2], on ? 'b' : '', 'end') + `<rect class="bar${mcls ? ' m' : ''}${on ? ' on' : ''}" x="150" y="${y}" width="${(x(r[3]) - 150).toFixed(1)}" height="22" rx="3"/>` + T(x(r[3]) + 6, y + 16, r[3].toFixed(1) + '%', 'm', 'start');
+  });
+  $('in-svg').innerHTML = s;
+  const r = IND.find(q => q[0] === IS.k);
+  $('in-out').className = 'ans prose'; $('in-out').innerHTML = `<span class="big">${r[1]}: ${r[3].toFixed(1)}% have anaemia</span><p>${r[4]}</p>`;
+}
+Med.toggles('in-chips', IND.map(r => [r[0], r[2]]), k => { IS.k = k; drawIn(); }, IS.k); drawIn();
+Med.table('in-table', ['Age group', 'Anaemia prevalence (%)', 'Iron deficiency (% of anaemia)', 'Folate or B12 (%)', 'Dimorphic (%)', 'Inflammation (%)', 'Other causes (%)'], IN_TABLE);
+
+/* ---- classifier ---- */
+const TS = {g: 'w', hb: 125, mcv: 90, rpi: 1};
+const LISTS = {
+ micro: 'iron deficiency (the commonest), thalassaemia, anaemia of chronic disease, sideroblastic anaemia, lead poisoning',
+ normo: 'inflammation or chronic disease, chronic kidney disease, aplastic anaemia, pure red cell aplasia, marrow infiltration or myeloma, a mixed deficiency (normal MCV with a raised RDW)',
+ macro: 'vitamin B12 or folate deficiency (megaloblastic), myelodysplastic syndromes, alcohol, hypothyroidism, drugs',
+ hyper: 'haemolysis (spherocytosis, autoimmune, G6PD deficiency, sickle cell disease, microangiopathic, PNH, malaria) or acute blood loss'
+};
+function drawTl() {
+  const g = g24(TS.g), hb = TS.hb, sv = sevOf(hb, [g[2], g[3], g[4]]);
+  let h, warn = false;
+  if (sv === 3) {
+    h = `<span class="big">Not anaemic by WHO 2024</span><p>${g[1]}: haemoglobin ${fmtHb(hb)} is at or above the cut-off (${g[2]} g/L). No anaemia class to assign. No pattern from the MCV or reticulocyte inputs is drawn when the haemoglobin is normal.</p>`;
+  } else {
+    warn = true;
+    const k = TS.mcv < 80 ? 'micro' : TS.mcv <= 100 ? 'normo' : 'macro', z = TS.rpi < 2 ? 0 : TS.rpi < 3 ? 1 : 2;
+    h = `<span class="big">${SEV[sv]}, ${['microcytic', 'normocytic', 'macrocytic'][['micro', 'normo', 'macro'].indexOf(k)]}, ${['hypoproliferative', 'intermediate response', 'hyperproliferative'][z]}</span>`;
+    h += `<p>${g[1]}: haemoglobin ${fmtHb(hb)} is below the WHO 2024 cut-off of ${g[2]} g/L; MCV ${TS.mcv} fL; RPI ${TS.rpi.toFixed(1)}.</p>`;
+    if (z === 0) h += `<p><b>Causes to consider (MCV class):</b> ${LISTS[k]}.</p>`;
+    if (z === 2) h += `<p><b>Causes to consider (high response):</b> ${LISTS.hyper}.</p>`;
+    if (z === 1) h += `<p><b>Intermediate response:</b> StatPearls leaves the middle RPI values to clinical judgement. Consider the haemolysis and blood-loss list (${LISTS.hyper}) and the ${['microcytic', 'normocytic', 'macrocytic'][['micro', 'normo', 'macro'].indexOf(k)]} list (${LISTS[k]}).</p>`;
+    if (TS.mcv >= 80 && TS.mcv <= 100) h += `<p>A normal MCV does not exclude a mixed deficiency: StatPearls notes iron plus B12 deficiency can give a normal MCV with a raised RDW.</p>`;
+  }
+  $('tl-out').className = 'ans prose' + (warn ? ' warn' : ''); $('tl-out').innerHTML = h;
+}
+grpOpts('tl-grp'); $('tl-grp').value = TS.g; $('tl-grp').onchange = () => { TS.g = $('tl-grp').value; drawTl(); };
+const slHb = Med.slider('tl-sl', {id: 'thb', label: 'Haemoglobin', min: 40, max: 180, step: 1, value: TS.hb, fmt: fmtHb}, v => { TS.hb = v; drawTl(); });
+const slMcv = Med.slider('tl-sl', {id: 'tmcv', label: 'MCV (fL)', min: 50, max: 130, step: 1, value: TS.mcv, fmt: v => v + ' fL'}, v => { TS.mcv = v; drawTl(); });
+const slRpi = Med.slider('tl-sl', {id: 'trpi', label: 'Reticulocyte production index', min: 0, max: 6, step: 0.1, value: TS.rpi, fmt: v => v.toFixed(1)}, v => { TS.rpi = v; drawTl(); });
+slHb.init(); slMcv.init(); slRpi.init();
+Med.toggles('tl-pre', TL_PRE.map(p => [p[0], p[1]]), k => {
+  const p = TL_PRE.find(x => x[0] === k)[2]; TS.g = p.g; $('tl-grp').value = p.g; slHb.set(p.hb); slMcv.set(p.mcv); slRpi.set(p.rpi);
+}, '');
+drawTl();
+Med.swipeHints();
+</script>
+</body>
+</html>
