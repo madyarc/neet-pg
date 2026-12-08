@@ -27,26 +27,28 @@ on the page. No doses unless an open guideline states them.
 
 ## 02 Diabetes mellitus — `endocrine/diabetes-types-pathogenesis.html`, `endocrine/complications-emergencies.html`, `endocrine/diabetes-treatment.html`
 
-- Fact sheet `sources-local/facts/fill-g02.md` (454 quotes, script-checked against `sources-local/modern/fill-g02/`,
-  downloads 2026-11-26; Part D = review fixes).
-- Guidelines (open): ADA Standards of Care 2026 (PMC HTML); 2024 ADA/EASD/JBDS/AACE/DTS hyperglycaemic crises consensus
-  (PMC11272983 = PMC11343900, one source); 2009 ADA consensus (PMC2699725); JBDS 2023 HHS (PMC10107355); KDIGO 2024 CKD
-  and KDIGO 2022 diabetes-in-CKD (kdigo.org PDFs, facts quoted only). ADA 2026 Table 16.1 is adapted from the 2024
-  consensus and is not counted as independent.
-- Edition changes shown: DKA glucose >250 → ≥200 or known diabetes; β-hydroxybutyrate ≥3.0; HHS effective osmolality
-  >320 → >300; insulin held until K >3.3 (2009) → >3.5 (2024); bicarbonate if pH <6.9 → <7.0; pH 7.25 mild (2009) →
-  moderate (2024), the 2009 gap at 7.24 counted as moderate (stated). Doses are the consensus reports' adult doses,
-  attributed; paediatric management not covered.
-- Contested, shown: UACR at 300 (KDIGO A2 vs ADA ≥300); NPH peak; twin concordance; pioglitazone hypoglycaemia; 2009 HHS
-  bicarbonate; Somogyi effect ("contested"); necrobiosis lipoidica association.
-- Not covered (not open or not sourced): India prevalence and economic burden (ICMR-INDIAB); Wagner/SINBAD foot grades;
-  Mogensen stages; most drug interactions.
+- Fact sheet `sources-local/facts/fill-g02.md` (588 quotes, script-checked against `sources-local/modern/fill-g02/`;
+  downloads 2026-11-26; Part D = review fixes 2026-11-26; ADA-REPLACE sections R-A, R-B, R-C and R-D = the 2026-12-08 replacement and its review fixes).
+- **ADA Standards of Care in Diabetes—2026 removed on 2026-12-08** (owner decision): its PMC pages forbid text and data mining and machine learning. All its files and quotes are deleted; the pages use open sources only. ADA statements appear only "as reported by" an open source (StatPearls, Wikipedia, 2026 papers).
+- Guidelines and sources (open), with licence:
+  - RSSDI-ESI Clinical Practice Recommendations for T2DM 2020 (PMC7328526): CC BY-NC-SA 4.0. WHO *Classification of diabetes mellitus* 2019 (iris.who.int, handle 10665/325182): CC BY-NC-SA 3.0 IGO; WHO 2006 and 2011 reports (quoted).
+  - KDIGO 2024 CKD and KDIGO 2022 diabetes-in-CKD (kdigo.org PDFs): CC BY-NC-ND, facts quoted only. AIOS diabetic retinopathy screening guidelines India 2021 (PMC7942107): CC BY-NC-SA 4.0.
+  - 2024 hyperglycaemic crises consensus (ADA/EASD/JBDS/AACE/DTS): quoted from the Diabetologia copy PMC11343900 (CC BY 4.0). The Diabetes Care copy PMC11272983 (licence: "educational and not for profit, and the work is not altered") was deleted and its 46 quotes re-keyed to the Diabetologia copy.
+  - ADA/EASD consensus on type 1 diabetes 2026, Diabetologia (PMC13830583): CC BY 4.0 (hypoglycaemia treatment, glucagon, AID). Diabetology International 2025 HHS cohort study (PMC12532513): CC BY 4.0; it quotes the 2024 criteria (effective osmolality >300 or total >320 mOsm/kg; mixed DKA/HHS with glucose ≥600), which the 2024 report prints only in a figure. Front Immunol 2019 DPP-4 inhibitor and bullous pemphigoid review (PMC6593303): CC BY.
+  - 2009 ADA hyperglycaemic crises consensus (PMC2699725): CC BY-NC-ND. JBDS 2023 HHS guideline (PMC10107355): CC BY-NC. Open reviews (CC BY or CC BY-NC): PMC13284666, PMC12547648, PMC13331110, PMC13730651, PMC10887081, PMC13741813, PMC11374140; PMC12639725: CC BY-NC-ND. StatPearls (NCBI Bookshelf; no licence line in the saved chapter texts; short quotes and facts only).
+  - **Diabetes Care copies with the wording "Readers may use this article as long as the work is properly cited, the use is educational and not for profit, and the work is not altered"** (no text-mining or machine-learning line; short quotes of facts only): ADA 2017 neuropathy position statement (PMC6977405), international consensus on time in range 2019 (PMC6973648), ADA/KDIGO 2022 consensus on diabetes in CKD (PMC9870667).
+  - **ADA/EASD 2022 consensus on hyperglycaemia in type 2 diabetes (Diabetologia, PMC9510507): no longer used.** Its PMC licence is not Creative Commons (© ADA and EASD; PMC Open Access Subset permission "granted for the duration of the World Health Organization (WHO) declaration of COVID-19 as a global pandemic"). On 2026-12-08 every statement it supported was re-keyed to RSSDI-ESI 2020, KDIGO 2022/2024, StatPearls or CC BY papers, or dropped (efficacy rankings, glargine/degludec CV safety, linagliptin albuminuria, "under 40 combination", and the HbA1c >10% insulin threshold; RSSDI's >9% stays). The saved copy is deleted.
+- Edition changes shown: DKA glucose >250 → ≥200 or known diabetes; β-hydroxybutyrate ≥3.0; HHS effective osmolality >320 → >300 or total >320 (2024 criteria as quoted by a 2025 study, PMC12532513; the page has no urea input and applies 300 to the effective value); insulin held until K >3.3 (2009) → >3.5 (2024); bicarbonate if pH <6.9 → <7.0; pH 7.25 mild (2009) → moderate (2024), the 2009 gap at 7.24 counted as moderate (stated). Doses are the consensus reports' adult doses, attributed; paediatric management not covered.
+- Contested, shown: HHS osmolality (effective >300 vs total >320 vs JBDS ≥320); hypoglycaemia carbohydrate 15 g (2026 consensus) vs 15–20 g (RSSDI-ESI 2020); insulin start HbA1c >10% (2022 consensus) vs >9% (RSSDI-ESI 2020); pancreatitis with GLP-1 RA (KDIGO 2022 meta-analysis: no increase; KDIGO 2022 contraindication with a history); metformin eGFR steps (KDIGO vs RSSDI); sulfonylurea CV risk; UACR at 300 (KDIGO A2, RSSDI macroalbuminuria above 300); NPH peak (4–10 h across sources); twin concordance; pioglitazone hypoglycaemia; 2009 HHS bicarbonate; Somogyi effect ("contested"); necrobiosis lipoidica association; LADA (ADA type 1 vs WHO hybrid).
+- Safety statements restored 2026-12-08 from open sources after the independent review: glucagon for people who cannot take food by mouth (IM, SC or intranasal), ready-to-inject or nasal preference, calling emergency services, AID 5–10 g, reviewing the plan after level 2/3 episodes, prescribing glucagon; SGLT2 inhibitor continued below eGFR 20 (KDIGO 2022, 2024); DPP-4 inhibitor not with a GLP-1 RA (KDIGO 2022), saxagliptin and alogliptin and heart failure, bullous pemphigoid; metformin eGFR monitoring and dose steps (KDIGO 2022); ABI and claudication history (RSSDI-ESI 2020); statin intensity table as printed (RSSDI-ESI 2020); kidney screening at diagnosis and yearly, ACR two-of-three confirmation (RSSDI-ESI 2020); ACEi/ARB "highest approved dose that is tolerated" (KDIGO 2022).
+- Still left out (no saved open source): aspirin dose, LDL goals below 100 mg/dL (<70, <55), DRS vision-loss percentages, adrenergic threshold of 70 mg/dL, "type 1 screening from 5 years" for kidney, DQB1*0602, teplizumab trial detail, C-peptide testing rules and the 200–600 reading, glargine and degludec CV-safety trials, insulin or other efficacy rankings from the 2022 consensus (replaced by StatPearls, KDIGO 2022 and RSSDI-ESI 2020 statements).
+- Not covered (not open or not sourced): India prevalence and economic burden (ICMR-INDIAB); Wagner/SINBAD foot grades; Mogensen stages; most drug interactions.
 - Existing med.css tokens only. Calculators hand-checked (4 presets × 2 editions), severity boundaries in both editions,
   all 512 drug-picker combinations free of contradictions.
 - Independent review 2026-11-26, fixed: garbled criteria note; severity per edition; drug-picker HF/kidney conflicts;
-  ADA recs 9.6, 9.10 caveat, 9.11, 9.12, 9.18; tirzepatide row; metformin eGFR thresholds (ADA + KDIGO); adult-dose
-  labels; UACR 300; hypoglycaemia alert value; anion-gap wording; added LDL goals, teplizumab, GLP-1 RA aspiration,
-  skin lesions, dawn vs Somogyi.
+  tirzepatide row; metformin eGFR thresholds; adult-dose labels; UACR 300; hypoglycaemia alert value; anion-gap wording;
+  added GLP-1 RA aspiration, skin lesions, dawn vs Somogyi (the ADA-based LDL goals, teplizumab and ADA recommendation items of that review were removed on 2026-12-08 with ADA 2026).
+- Independent review 2026-12-08 (ADA-REPLACE), fixed: HHS effective osmolality cut-off; dropped safety statements restored (above); licences of PMC9510507, the Diabetes Care copies and the CC sources described exactly; leftover ADA mentions removed.
 
 ## 03 Hypertension — `cardiology/hypertension-classification-causes.html`, `cardiology/hypertension-treatment-emergencies.html`
 
@@ -662,7 +664,7 @@ on the page. No doses unless an open guideline states them.
 | ADA Standards of Care 2026, section 8 | PMC licence line forbids text and data mining and machine learning without ADA permission | not used, file deleted |
 
   - ND and All-rights-reserved sources (StatPearls, WHO 2008 report, NFHS-5 report): facts, numbers and short attributed quotes only; never labelled CC BY.
-  - ADA Standards of Care 2026 was deliberately not used for this module, because its licence forbids text and data mining and machine learning. Earlier modules used other ADA 2026 sections with the same licence line; replacing them with open sources is scheduled next (WORKFLOW, ADA-REPLACE).
+  - ADA Standards of Care 2026 was not used for this module, because its licence forbids text and data mining and machine learning. Modules that used other sections (diabetes, carbohydrates) were rewritten without it on 2026-12-08.
   - NICE, Government of India and NMC documents carry no licence statement in the saved copies; short attributed quotes only.
 - Searched for and not obtained:
   - ICMR-NIN Dietary Guidelines for Indians 2024: nin.res.in PDF 404 at three paths, main.icmr.nic.in no connection; the IJMR 2025 comparison review (PMC12550444) was used for salt and sugar.

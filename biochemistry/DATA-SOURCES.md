@@ -23,11 +23,14 @@ PMC/NCBI, Wikipedia (wikitext checked). Two independent sources per fact, or the
 
 ## 02 Carbohydrate chemistry and metabolism — `carbohydrates/carb-chemistry-glycolysis.html`, `carbohydrates/tca-gluconeogenesis-glycogen.html`, `carbohydrates/minor-pathways-glucose.html`
 
-- Fact sheet `sources-local/facts/fill-b02.md` (602 quotes, script-checked against `sources-local/modern/fill-b02/`,
+- Fact sheet `sources-local/facts/fill-b02.md` (615 quotes, script-checked against `sources-local/modern/fill-b02/`,
   downloads 2026-11-26; Part D lists the review fixes).
-- Official documents: ADA Standards of Care in Diabetes—2026, Section 2 (PMC12690183); WHO/IDF 2006 diagnosis report;
+- Official documents: WHO *Classification of diabetes mellitus* (2019; WHO IRIS, CC BY-NC-SA 3.0 IGO); WHO/IDF 2006 diagnosis report;
   WHO 2011 HbA1c report; CPIC expanded G6PD guideline 2023 (PMC10281211); IUBMB entries for 57 enzymes; IUPAC-IUBMB
   2-Carb-36 (1996). GeneReviews abstracts (GSD I–VI and IX, galactosaemia, HFI, PDC deficiency).
+- **ADA Standards of Care in Diabetes—2026 removed on 2026-12-08** (owner decision): its PMC licence line forbids text and data mining and machine learning; all its files and quotes are deleted. "ADA criteria" on the lab classifier are only what open sources report: Wikipedia *Prediabetes* (lists "ADA criteria"; CC BY-SA), PMC13661364 (Front Endocrinol 2026, CC BY 4.0), PMC13543477 (EJIFCC 2026, CC BY-NC 4.0), PMC13781151 (Indian J Endocrinol Metab 2026, CC BY-NC-ND 4.0), PMC13631967 (Biochem Med 2026, CC BY 4.0).
+- Removed (no open source found): the ADA rule that two different tests, even from one sample, confirm diabetes, and that the test above the cut point is repeated when two tests disagree. The page now says: ADA needs confirmatory testing without unequivocal hyperglycaemia (a 2026 paper); whether a second, different test counts is not stated in the open sources used; WHO 2019: repeat, preferably the same test, on a later day.
+- Restored 2026-12-08 after the independent review: HbA1c pitfalls in pregnancy and end-stage kidney failure (Wikipedia, Prediabetes), chronic renal failure, erythropoietin, antiretrovirals, ribavirin and dapsone (WHO 2011 Annex 1), and "use fasting or OGTT glucose when HbA1c cannot be done" (Wikipedia, Glycated hemoglobin). HIV and dialysis are not named by those sources and are not on the page.
 - Primary study: Katz & Tayek 1998 (PMID 9725823): gluconeogenesis supplied 41/71/92% of glucose production at
   12/20/40 h (the Cori cycle 18/35/36%). Wikipedia gives 41/71/92% as the Cori share; the page shows the study's figures
   and notes the difference.
@@ -37,9 +40,9 @@ PMC/NCBI, Wikipedia (wikitext checked). Two independent sources per fact, or the
 - Not independent: Wikipedia Fructolysis ≈ PMC5409695 (aldolase B); Wikipedia Glucose tolerance test ≈ StatPearls
   (OGTT); StatPearls reproduces CPIC.
 - Contested, shown: gluconeogenesis rate-limiting enzyme; ATP per glucose 30–38; PK deficiency ranking; WHO 110 vs ADA
-  100 IFG cut-off; Katz & Tayek vs Wikipedia.
+  100 IFG cut-off (as reported by Wikipedia); HbA1c normal ≤5.7 / prediabetes 5.8–6.4 in PMC13543477 against 5.7–6.4 elsewhere (page uses 5.7–6.4); Katz & Tayek vs Wikipedia.
 - No new colour tokens.
-- Independent review 2026-11-26, fixed: Katz & Tayek figures; WHO joint categories; ADA confirmation and discordance
-  wording; preset chips; GSD IX second source and missing quotes; colour meanings; PFK-1 verdict removed; glycerol
+- Independent review 2026-11-26, fixed: Katz & Tayek figures; WHO joint categories; confirmation and discordance
+  wording (the ADA-based rule was removed on 2026-12-08); preset chips; GSD IX second source and missing quotes; colour meanings; PFK-1 verdict removed; glycerol
   wording; SVG collisions; CPIC year and primaquine dose nuance; red-cell ATP drawing; added GSD 0 and VII,
   galactosaemia III, TPP enzymes, glycolysis inhibitors and shuttles (attributed).
