@@ -481,3 +481,55 @@ on the page. No doses unless an open guideline states them.
 - Licences: StatPearls is CC BY-NC-ND (paraphrased only); PMC3537975 and PMC10247658 (copyright Springer) abstract only,
   paraphrased; CNNS 2016-18 and the ajol.info G6PD paper have no CC licence, paraphrased figures.
 - Independent review 2026-12-07, fixed (see `review-2026-12-07.md` beside the sheet). The sheet is 527 quotes.
+
+## 10 Acute kidney injury and chronic kidney disease — `nephrology/acute-kidney-injury.html`, `nephrology/ckd-staging-tests.html`, `nephrology/ckd-complications-management.html`
+
+- Fact sheet `sources-local/facts/fill-g10.md` (558 quotes, script-checked, 0 bad; the last 58 were added after the
+  independent review, in the ADDENDUM section), downloads `sources-local/modern/fill-g10/` (2026-12-07), scripts
+  `fill-g10-scripts/`. Skill items (GM10.9, 10.10, 10.16, 10.17, 10.24) skipped; GM10.11, 10.12, 10.14, 10.15, 10.18, 10.21,
+  10.22 and 10.23 are partly covered (see SYLLABUS).
+- 10a AKI: KDIGO 2012 AKI guideline (kdigo.org PDF; staging Table 2, and the RIFLE/AKIN Table 3 difference at exactly 2.0 and
+  3.0 shown); KDIGO 2027 AKI/AKD public-review DRAFT (March 2026, summary only, called "proposed"); NICE NG148 (2019,
+  updated Oct 2024); Renal Association / UKKA hyperkalaemia guideline (final June 2020; the file is the July 2022
+  re-issue; steps and doses "as printed, not an order"; calcium gluconate pitfalls from the guideline text and Table 11);
+  StatPearls (AKI, ATN, prerenal, hemodialysis, hyperkalemia, potassium, obstructive uropathy); Wikipedia (AKI, ATN,
+  hyperkalemia); the AEIOU mnemonic and the "absolute indications" table from J Clin Med 2024 (PMC11084889, CC BY) and
+  PMC7121551 (Geriatric Trauma and Acute Care Surgery 2017); Indian community-acquired AKI, PMC6668316 (one centre). The
+  4.0 mg/dL stage 3 rule follows the KDIGO 2012 rationale (needs a creatinine criterion first). The JMIR 2025 net-zero paper
+  (PMC12501530) is not used.
+- 10b CKD staging and tests: KDIGO 2024 CKD guideline (tables; the Figure 13 grid was read from the rendered page); NICE
+  NG203; CKD-EPI 2021 equations from PMC9869851 (the NEJM original, PMC8822996, is not open), with StatPearls and
+  Wikipedia differences shown; Cockcroft-Gault (StatPearls, Wikipedia); Indian data: SEEK (PMC3848478), ICKD (PMC8757418),
+  PMC4446915, GBD India (PMC13289620), Uddanam (PMC6409405), PMC10831392, PMC5710086; StatPearls chapters for proteinuria,
+  osmolality, anion gap, FENa/FEUrea and urinalysis; Wikipedia (osmol gap, anion gap, FENa, urinary cast, renal
+  ultrasonography, BUN), the FENa table and anion-gap lines saved as small extracts (`mlp_wikitext_*`).
+- 10c complications and management: KDIGO 2024 CKD, 2022 Diabetes in CKD (metformin Figure 27, PP 4.1.3-4.1.4), 2021 BP in
+  CKD, 2017 CKD-MBD (4.1.7, 4.2.5), 2012 Anemia in CKD (3.6, 3.3, 2.3, 2.4) and 2013 Lipids in CKD (2.2, 2.4); NICE NG203
+  (including iron limits); UKKA 2020; StatPearls (uremia, anaemia of CKD, CKD-MBD, secondary hyperparathyroidism, dialysis,
+  transplant); Operational Guidelines for PMNDP (NHSRC, MoHFW, 2026 file); PIB 11 Feb 2022; The Transplantation of Human
+  Organs (Amendment) Act 2011 (gazette text from aangdaan.delhi.gov.in; penalties not stated because the old and new text
+  are printed together); Kidney360 2026 (PMC13134797); renal diet energy 25-35 kcal/kg/day (KDOQI 2020) as quoted in
+  Nutrients 2021 (PMC8467342, CC BY 4.0) and Front Med 2021 (PMC8267004, CC BY). The Telangana dialysis paper (PMC13053693,
+  CC BY-NC-ND) was saved but is not used.
+- Excluded: Wikipedia "Hypertensive nephropathy" (OpenStax text). No OpenStax, Lumen or Boundless text in any kept file.
+- Not obtained (searched): an open source for a renal fluid allowance (Europe PMC, 2026-12-07; GM10.18 left partial);
+  the 2011 Act penalty figures (indiacode timed out, casemine 403, NOTTO and jeevandan timed out; Europe PMC found no open
+  paper that gives them); the original PMNDP guideline (nhm.gov.in URLs return a 404 page; pmndp.mohfw.gov.in and
+  main.mohfw.gov.in unreachable; the NHSRC 2026 file and PIB used instead); the UKKA PDF at guessed ukkidney.org paths
+  (404; the link came from an Internet Archive snapshot of the guideline page); a CKD registry of India (nothing open);
+  AEIOU not in StatPearls or Wikipedia (found by Europe PMC full-text search); MedlinePlus FENa cut-offs (cited by
+  Wikipedia, not fetched); Wikipedia has no useful article for fractional excretion of urea, anemia of CKD, CKD of unknown
+  etiology or PMNDP.
+- Independence: all StatPearls chapters = one source; all Wikipedia articles = one source. One-source items are
+  attributed on the pages.
+- Disagreements shown: KDIGO AKI Table 2 against RIFLE/AKIN Table 3 at creatinine ratio exactly 2.0 and 3.0; hyperkalaemia
+  thresholds (J Clin Med pH <=7.15 and K >=6 against StatPearls pH <7.2 and K >6.5); KDIGO 2024 Table 3 against Figure 13
+  for ACR exactly 300 (A2 or A3); CKD-EPI 2021 as printed in PMC9869851 against StatPearls and Wikipedia; BP targets
+  of KDIGO against NICE.
+- Licences: StatPearls is CC BY-NC-ND (paraphrased only); J Clin Med 2024, Nutrients 2021 and Front Med 2021 are CC BY, so
+  short quotes only; the gazette, PIB and MoHFW/NHSRC texts are government documents (short quotes). Colours: page-local
+  tokens `--rk0` to `--rk4` on 10b are the KDIGO risk colours (light and dark sets checked for label contrast; below the
+  colour-distance targets against some site colours, kept because they are the guideline's colours and every cell carries
+  a text label).
+- Independent review 2026-12-07, fixed, safety items re-checked (see `review-2026-12-07.md` beside the sheet). The sheet is
+  558 quotes.

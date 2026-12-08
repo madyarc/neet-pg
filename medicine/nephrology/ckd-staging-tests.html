@@ -1,0 +1,441 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<script>try{if(localStorage.getItem("neetpg-theme")==="dark")document.documentElement.dataset.theme="dark"}catch(e){}</script>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>CKD Staging and Tests: KDIGO Heat Map and Calculator, eGFR, Causes with Indian Data, Proteinuria, Osmolality, Anion Gap, FENa and Urine Tests</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="../assets/med.css">
+<style>
+/* tokens from med.css with their site meanings. New page-local tokens --rk0..--rk4 = the KDIGO CKD risk colours (green low, yellow moderately increased, orange high, red very high, deep red = the 4+ per year cells of Figure 13). Every cell also carries its text label, so colour is never the only cue. */
+:root{--rk0:#86c47e;--rk1:#f1dc6a;--rk2:#f0a63e;--rk3:#e0645a;--rk4:#a8202c}
+:root[data-theme="dark"]{--rk0:#58a060;--rk1:#b39b2e;--rk2:#c47f23;--rk3:#e06a5f;--rk4:#8f1d28}
+svg.sch .rk0{fill:var(--rk0)} svg.sch .rk1{fill:var(--rk1)} svg.sch .rk2{fill:var(--rk2)} svg.sch .rk3{fill:var(--rk3)} svg.sch .rk4{fill:var(--rk4)}
+svg.sch .cellon{fill:none;stroke:var(--ink);stroke-width:3.2}
+svg.sch text.cl{fill:#1a2130;paint-order:normal;stroke:none;font-weight:600}
+svg.sch text.cl.lt{fill:#ffffff}
+svg.sch .band{stroke:var(--line);stroke-width:1}
+svg.sch .bar{fill:var(--muted);fill-opacity:.55}
+svg.sch .cur{stroke:var(--mark);stroke-width:2;stroke-dasharray:4 3;fill:none}
+.ans.warn{border-color:var(--clin)}
+.crit{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:13.5px}
+.crit label{display:flex;gap:8px;align-items:center;cursor:pointer}
+.sel{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;font-size:13.5px}
+.sel label{display:flex;gap:6px;align-items:center;max-width:100%;min-width:0}
+.sel select,.sel input[type=number]{font:500 13px var(--f-body);background:var(--surface);color:var(--ink);border:1px solid var(--line);border-radius:6px;padding:4px 6px;max-width:100%;min-width:0}
+.sel input[type=number]{width:6.5em}
+.sel select:focus-visible,.sel input:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+</style>
+</head>
+<body>
+<div class="wrap">
+<nav class="back"><a href="../index.html">← General Medicine</a> <span class="muted">· Module 10: Acute kidney injury and chronic kidney disease · <a href="acute-kidney-injury.html">Acute kidney injury</a> · <span aria-current="page">CKD staging and tests</span> · <a href="ckd-complications-management.html">CKD complications and management</a></span></nav>
+
+<header class="stack">
+  <h1>CKD Staging and Tests: KDIGO Heat Map and Calculator, eGFR, Causes with Indian Data, Proteinuria, Osmolality, Anion Gap, FENa and Urine Tests</h1>
+  <p class="lede" id="lede"></p>
+  <nav class="jump" aria-label="On this page"><span class="muted">On this page:</span> <a href="#h-grid">Heat map</a> <a href="#h-egfr">eGFR</a> <a href="#h-cause">Causes</a> <a href="#h-prot">Proteinuria</a> <a href="#h-rf">Renal function</a> <a href="#h-os">Osmolality</a> <a href="#h-ag">Anion gap</a> <a href="#h-fe">FENa</a> <a href="#h-ua">Urine and ultrasound</a> <a href="#h-abg">Blood gas</a></nav>
+</header>
+
+<section class="block panel" aria-labelledby="h-grid">
+  <h2 id="h-grid">CKD definition and the KDIGO 2024 grid: place a patient (GM10.4)</h2>
+  <div class="prose" id="g-intro"></div>
+  <div class="sel">
+    <label>eGFR <input type="number" id="g-gfr" min="0" max="200" step="0.1" aria-label="eGFR in millilitres per minute per 1.73 square metres"> mL/min/1.73 m²</label>
+    <label>Urine ACR <input type="number" id="g-acr" min="0" step="0.1" aria-label="Urine albumin to creatinine ratio"></label>
+  </div>
+  <div class="chips" id="g-u" aria-label="ACR unit"></div>
+  <div class="chips" id="g-pre" aria-label="Presets"></div>
+  <div class="schbox"><svg class="fig sch" id="g-svg" viewBox="0 0 520 300" role="img" aria-label="Grid of GFR categories G1 to G5 against albuminuria categories A1 to A3 coloured by KDIGO risk, each cell labelled with the monitoring frequency, the chosen cell outlined"></svg></div>
+  <div class="ans prose" id="g-out" aria-live="polite"></div>
+  <div class="key" id="g-key"></div>
+  <div class="scroll"><table id="g-table"></table></div>
+  <p class="muted" id="g-note"></p>
+</section>
+
+<section class="block panel" aria-labelledby="h-egfr">
+  <h2 id="h-egfr">Estimating GFR: CKD-EPI 2021 creatinine equation and Cockcroft-Gault (GM10.13)</h2>
+  <div class="prose" id="e-intro"></div>
+  <div class="sel">
+    <label>Sex <select id="e-sex" aria-label="Sex"><option value="m">male</option><option value="f">female</option></select></label>
+    <label>Age <input type="number" id="e-age" min="18" max="120" step="1" aria-label="Age in years"> years</label>
+    <label>Serum creatinine <input type="number" id="e-cr" min="0.1" step="0.01" aria-label="Serum creatinine"> <select id="e-cu" aria-label="Creatinine unit"><option value="mg">mg/dL</option><option value="umol">µmol/L</option></select></label>
+    <label>Weight (Cockcroft-Gault) <input type="number" id="e-wt" min="20" max="250" step="1" aria-label="Weight in kilograms"> kg</label>
+  </div>
+  <div class="ans prose" id="e-out" aria-live="polite"></div>
+  <div class="scroll"><table id="e-table"></table></div>
+  <p class="muted" id="e-note"></p>
+</section>
+
+<section class="block panel" aria-labelledby="h-cause">
+  <h2 id="h-cause">Causes of CKD, with Indian data (GM10.4)</h2>
+  <div class="prose" id="c-intro"></div>
+  <div class="chips" id="c-chips" aria-label="Data set"></div>
+  <div class="schbox"><svg class="fig sch" id="c-svg" viewBox="0 0 520 220" role="img" aria-label="Bar chart of the published shares for the chosen data set"></svg></div>
+  <div class="ans prose" id="c-out" aria-live="polite"></div>
+  <p class="muted" id="c-note"></p>
+</section>
+
+<section class="block panel" aria-labelledby="h-prot">
+  <h2 id="h-prot">Proteinuria: classification and significance (GM10.6)</h2>
+  <div class="prose" id="p-intro"></div>
+  <div class="chips" id="p-chips" aria-label="Type of proteinuria"></div>
+  <div class="ans prose" id="p-out" aria-live="polite"></div>
+  <div class="scroll"><table id="p-table"></table></div>
+  <p class="muted" id="p-note"></p>
+</section>
+
+<section class="block panel" aria-labelledby="h-rf">
+  <h2 id="h-rf">Renal function tests and electrolytes (GM10.13)</h2>
+  <div class="prose" id="r-intro"></div>
+  <div class="scroll"><table id="r-table"></table></div>
+  <p class="muted" id="r-note"></p>
+</section>
+
+<section class="block panel" aria-labelledby="h-os">
+  <h2 id="h-os">Osmolality: the calculated value and the osmolal gap (GM10.13)</h2>
+  <div class="prose" id="o-intro"></div>
+  <div class="sel">
+    <label>Sodium <input type="number" id="o-na" min="90" max="190" step="1" aria-label="Sodium in millimoles per litre"> mmol/L</label>
+    <label>Glucose <input type="number" id="o-glu" min="20" max="2000" step="1" aria-label="Glucose in milligrams per decilitre"> mg/dL</label>
+    <label>BUN <input type="number" id="o-bun" min="1" max="300" step="1" aria-label="Blood urea nitrogen in milligrams per decilitre"> mg/dL</label>
+    <label>Measured osmolality (optional) <input type="number" id="o-meas" min="200" max="450" step="1" aria-label="Measured osmolality"> mOsm/kg</label>
+  </div>
+  <div class="ans prose" id="o-out" aria-live="polite"></div>
+  <p class="muted" id="o-note"></p>
+</section>
+
+<section class="block panel" aria-labelledby="h-ag">
+  <h2 id="h-ag">Anion gap: formula, ranges as printed and the albumin correction (GM10.13)</h2>
+  <div class="prose" id="ag-intro"></div>
+  <div class="sel">
+    <label>Na <input type="number" id="ag-na" min="90" max="190" step="1" aria-label="Sodium"> mmol/L</label>
+    <label>K <input type="number" id="ag-k" min="1" max="10" step="0.1" aria-label="Potassium (optional)"> mmol/L (optional)</label>
+    <label>Cl <input type="number" id="ag-cl" min="60" max="150" step="1" aria-label="Chloride"> mmol/L</label>
+    <label>HCO₃ <input type="number" id="ag-hc" min="2" max="45" step="1" aria-label="Bicarbonate"> mmol/L</label>
+    <label>Albumin <input type="number" id="ag-alb" min="0.5" max="6" step="0.1" aria-label="Albumin in grams per decilitre (optional)"> g/dL (optional)</label>
+    <label>Normal albumin used <select id="ag-ref" aria-label="Normal albumin used for the correction"><option value="4">4.0 g/dL (StatPearls formula)</option><option value="4.4">4.4 g/dL (Wikipedia worked example)</option></select></label>
+  </div>
+  <div class="chips" id="ag-pre" aria-label="Presets"></div>
+  <div class="ans prose" id="ag-out" aria-live="polite"></div>
+  <p class="muted" id="ag-note"></p>
+</section>
+
+<section class="block panel" aria-labelledby="h-fe">
+  <h2 id="h-fe">FENa and FEUrea: pre-renal or intrinsic (GM10.13)</h2>
+  <div class="prose" id="f-intro"></div>
+  <div class="sel">
+    <label>Urine Na <input type="number" id="f-una" min="0" step="1" aria-label="Urine sodium"> mmol/L</label>
+    <label>Plasma Na <input type="number" id="f-pna" min="1" step="1" aria-label="Plasma sodium"> mmol/L</label>
+    <label>Urine creatinine <input type="number" id="f-ucr" min="1" step="1" aria-label="Urine creatinine"></label>
+    <label>Plasma creatinine <input type="number" id="f-pcr" min="0.1" step="0.1" aria-label="Plasma creatinine"> (same unit)</label>
+  </div>
+  <div class="sel">
+    <label>Urine urea <input type="number" id="f-uur" min="0" step="1" aria-label="Urine urea (optional)"> (optional)</label>
+    <label>Plasma urea <input type="number" id="f-pur" min="1" step="1" aria-label="Plasma urea (optional)"> (same unit)</label>
+    <span class="crit"><label><input type="checkbox" id="f-diu"> Patient is on a diuretic</label></span>
+  </div>
+  <div class="chips" id="f-pre" aria-label="Presets"></div>
+  <div class="schbox"><svg class="fig sch" id="f-svg" viewBox="0 0 520 118" role="img" aria-label="Scale of FENa from 0 to 4 percent with the 1 percent and 2 percent cut-offs printed by StatPearls and the chosen value marked"></svg></div>
+  <div class="ans prose" id="f-out" aria-live="polite"></div>
+  <p class="muted" id="f-note"></p>
+</section>
+
+<section class="block panel" aria-labelledby="h-ua">
+  <h2 id="h-ua">Urinalysis, casts and renal ultrasound (GM10.13)</h2>
+  <div class="prose" id="u-intro"></div>
+  <div class="chips" id="u-chips" aria-label="Cast or finding"></div>
+  <div class="ans prose" id="u-out" aria-live="polite"></div>
+  <h3>Renal ultrasound</h3>
+  <div class="scroll"><table id="us-table"></table></div>
+  <p class="muted" id="u-note"></p>
+</section>
+
+<section class="block panel" aria-labelledby="h-abg">
+  <h2 id="h-abg">Blood gas and acid-base in kidney disease (GM10.15, knowledge part)</h2>
+  <div class="prose" id="b-intro"></div>
+  <div class="sel">
+    <label>Bicarbonate <input type="number" id="w-hc" min="2" max="40" step="1" aria-label="Bicarbonate"> mmol/L</label>
+    <label>Measured PaCO₂ (optional) <input type="number" id="w-pco" min="10" max="80" step="1" aria-label="Measured PaCO2"> mmHg</label>
+  </div>
+  <div class="ans prose" id="w-out" aria-live="polite"></div>
+  <p class="muted" id="b-note"></p>
+</section>
+
+<footer>
+  <p id="based"></p>
+  <p id="models"></p>
+</footer>
+<!-- feedback -->
+<p class="feedback" style="margin:18px 0 0;padding:12px 14px;border:1px solid var(--line,#ccd);border-radius:10px;font-size:14px;line-height:1.5;color:var(--muted,#556)">Spotted a mistake, or something unclear? <a href="https://github.com/madyarc/neet-pg/issues/new?template=feedback.yml&amp;title=%5BCKD%20Staging%20and%20Tests%3A%20KDIGO%20Heat%20Map%20and%20Calculator%2C%20eGFR%2C%20Causes%20with%20Indian%20Data%2C%20Proteinuria%2C%20Osmolality%2C%20Anion%20Gap%2C%20FENa%20and%20Urine%20Tests%5D%20&amp;page=https%3A%2F%2Fmadyarc.github.io%2Fneet-pg%2Fmedicine%2Fnephrology%2Fckd-staging-tests.html" target="_blank" rel="noopener"><b>Report it</b></a>: a short form on GitHub, with this page already filled in. No GitHub account? Sign up in a few seconds with your Google account. Signing in keeps out spam, and every report is checked against our sources, so your fix helps everyone. Reports are public: please don't include personal details.</p>
+<!-- /feedback -->
+</div>
+<script src="../assets/med.js"></script>
+<script>
+/* ===================== DATA ===================== */
+const LEDE = 'Place a patient on the KDIGO 2024 G1–G5 by A1–A3 grid with exact boundaries and the monitoring frequency, calculate eGFR (CKD-EPI 2021 as printed) and creatinine clearance, compare causes of CKD with the Indian studies, classify proteinuria, then work the laboratory tools: osmolality, anion gap, FENa and FEUrea, casts and ultrasound. AKI staging and the hyperkalaemia emergency are on the <a href="acute-kidney-injury.html">AKI page</a>; the diabetic kidney grid is on the <a href="../endocrine/complications-emergencies.html#h-neph">diabetes complications page</a>.';
+const G_INTRO = '<p><b>CKD</b> is abnormalities of kidney structure or function, present for a minimum of 3 months, with implications for health (KDIGO 2024). It is classified by <b>C</b>ause, <b>G</b>FR category (G1–G5) and <b>A</b>lbuminuria category (A1–A3): "CGA". The markers (any one, for 3 months): albuminuria (ACR ≥30 mg/g [≥3 mg/mmol]), urine sediment abnormalities, persistent haematuria, tubular electrolyte abnormalities, abnormalities on histology or imaging, a history of kidney transplantation, or GFR below 60 (G3a–G5). <b>In the absence of kidney damage, neither G1 nor G2 fulfils the criteria for CKD.</b> Enter an eGFR and an ACR (choose the unit).</p>';
+const G_CAT = [['G1', 'Normal or high', '≥90'], ['G2', 'Mildly decreased', '60–89'], ['G3a', 'Mildly to moderately decreased', '45–59'], ['G3b', 'Moderately to severely decreased', '30–44'], ['G4', 'Severely decreased', '15–29'], ['G5', 'Kidney failure', '<15']];
+const A_CAT = [['A1', 'Normal to mildly increased', '<30 mg/g · <3 mg/mmol'], ['A2', 'Moderately increased', '30–300 mg/g · 3–30 mg/mmol'], ['A3', 'Severely increased', '>300 mg/g · >30 mg/mmol']];
+/* Figure 13 of KDIGO 2024 (read from the rendered page and the text layer): [label, times per year, risk colour 0 green 1 yellow 2 orange 3 red 4 deep red] */
+const GRID = [
+ [['Screen', '1', 0], ['Treat', '1', 1], ['Treat', '3', 2]],
+ [['Screen', '1', 0], ['Treat', '1', 1], ['Treat', '3', 2]],
+ [['Treat', '1', 1], ['Treat', '2', 2], ['Treat', '3', 3]],
+ [['Treat', '2', 2], ['Treat', '3', 3], ['Treat', '3', 3]],
+ [['Treat*', '3', 3], ['Treat*', '3', 3], ['Treat', '4+', 4]],
+ [['Treat', '4+', 4], ['Treat', '4+', 4], ['Treat', '4+', 4]]
+];
+const RISK = ['Low risk (if no other markers of kidney disease, no CKD)', 'Moderately increased risk', 'High risk', 'Very high risk', 'Very high risk (deep red: 4 or more checks a year)'];
+const G_PRE = [
+ ['nl', 'Normal: eGFR 100, ACR 10', {u: 'g', g: 100, a: 10}],
+ ['g90', 'eGFR exactly 90', {u: 'g', g: 90, a: 10}],
+ ['g60', 'eGFR exactly 60, ACR 10', {u: 'g', g: 60, a: 10}],
+ ['g45', 'eGFR exactly 45', {u: 'g', g: 45, a: 10}],
+ ['g30', 'eGFR exactly 30', {u: 'g', g: 30, a: 10}],
+ ['g15', 'eGFR exactly 15', {u: 'g', g: 15, a: 10}],
+ ['a30', 'ACR exactly 30 mg/g', {u: 'g', g: 95, a: 30}],
+ ['a300', 'ACR exactly 300 mg/g', {u: 'g', g: 95, a: 300}],
+ ['m3', 'ACR exactly 3 mg/mmol', {u: 'mmol', g: 95, a: 3}],
+ ['m30', 'ACR exactly 30 mg/mmol', {u: 'mmol', g: 95, a: 30}],
+ ['mix', 'eGFR 38, ACR 120', {u: 'g', g: 38, a: 120}]
+];
+const G_NOTE = '<b>Where the wording does not settle a value.</b> (1) <b>ACR of exactly 300 mg/g</b> (30 mg/mmol): KDIGO 2024 Table 3 and the prognosis heat map print A2 as "30–300" and A3 as ">300"; Figure 13 (monitoring frequency) prints A2 as "30–299 mg/g (3–29 mg/mmol)" and A3 as "≥300 mg/g (≥30 mg/mmol)". The tool follows Table 3 and shows the Figure 13 cell as well at exactly 300 (30). NICE NG203 (2021, updated) prints A2 as "3 to 30 mg/mmol" and A3 as "over 30". (2) ACR exactly 30 mg/g: A2 (A1 is "<30"; Table 1 lists "ACR ≥30 mg/g" as a CKD marker). (3) eGFR is not an integer in practice: 89.5 is G2 (G1 is "≥90"), 59.9 is G3a. (4) Figure 13 prints "Treat*" in the G4 A1 and A2 cells; the figure does not explain the asterisk, so the page does not either. (5) The numbers are "a guide to the frequency of monitoring (number of times per year)". (6) The table colours: the prognosis heat map has four risk colours (green, yellow, orange, red); Figure 13 adds a deep red for the 4+ cells. CKD needs the abnormality for 3 months: one reading does not make CKD (KDIGO: repeat tests to confirm).';
+const E_INTRO = '<p>The <b>CKD-EPI 2021 creatinine equation</b> (race-free), as printed in a 2023 Nephrol Dial Transplant paper and in Wikipedia: male, creatinine ≤0.9 mg/dL: 142 × (Scr/0.9)<sup>−0.302</sup> × 0.9938<sup>age</sup>; male, >0.9: 142 × (Scr/0.9)<sup>−1.200</sup> × 0.9938<sup>age</sup>; female, ≤0.7: 143 × (Scr/0.7)<sup>−0.241</sup> × 0.9938<sup>age</sup>; female, >0.7: 143 × (Scr/0.7)<sup>−1.200</sup> × 0.9938<sup>age</sup>. Creatinine in mg/dL; µmol/L is divided by 88.4 (KDIGO). <b>Cockcroft-Gault</b> (StatPearls; Wikipedia): CrCl = (140 − age) × weight (kg) × 0.85 if female ÷ (72 × creatinine in mg/dL), in mL/min. Adults only (the tool does not run below age 18). KDIGO 2024 recommends using creatinine plus an estimating equation for the first assessment of GFR.</p>';
+const E_ROWS = [
+ ['CKD-EPI 2021 (NDT 2023, Wikipedia separate forms)', 'α = −0.241 (female) / −0.302 (male) below the knee; exponent −1.200 above the knee; 0.9938<sup>age</sup>; women: 142 × 1.012 = 143.7 in the combined form (StatPearls, Wikipedia); NDT 2023 rounds this to 143 in its separate forms (about 0.5% lower)'],
+ ['StatPearls (Renal Function Tests)', 'prints the exponent −1.200 but α = −0.329 (female) and −0.411 (male) with κ 0.7 / 0.9: these α values are not those of the 2021 paper above'],
+ ['Wikipedia (GFR), one summary line', 'prints the exponent as −1.209 in the combined form but −1.2 in its separate forms'],
+ ['Cockcroft-Gault', 'assumes stable creatinine; the estimate is strongly age-dependent; StatPearls (creatinine clearance) and Wikipedia print it']
+];
+const E_NOTE = 'The page uses the four separate forms of the 2023 paper, which agree with Wikipedia\'s separate forms. The original 2021 NEJM paper is not open access, so it could not be quoted; the disagreement between the sources is shown above rather than resolved. StatPearls also says creatinine overestimates GFR by around 10% to 20% because of tubular secretion. Results are learning aids, not clinical tools.';
+const C_INTRO = '<p>Pick a data set. Bars show only the values the source prints (other causes are not drawn). Schematic bar lengths.</p>';
+const C_SETS = {
+ sp: ['StatPearls (US-type CKD)', 'StatPearls, CKD: etiology as printed', [['Type 2 diabetes (30–50%)', 40, '30%–50%: bar at the mid-point'], ['Type 1 diabetes', 3.9, '3.9%'], ['Hypertension', 27.2, '27.2%'], ['Primary glomerulonephritis', 8.2, '8.2%'], ['Secondary GN or vasculitis', 2.1, '2.1%']], 'StatPearls prints type 2 diabetes as "30%–50%"; the bar is drawn at 40 and marked as a range. Other causes it lists: polycystic kidney disease as the most common chronic tubulointerstitial disease, nephrocalcinosis, sarcoidosis, Sjögren syndrome, reflux nephropathy.'],
+ seek: ['India: SEEK 2005–07 (prevalence)', 'SEEK (BMC Nephrol 2013): 6120 Indian adults screened at 13 centres; prevalence of CKD 17.2% (5588 analysed); stages 1 to 5: 7%, 4.3%, 4.3%, 0.8%, 0.8%; 79.5% of those with CKD had proteinuria', [['Stage 1', 7, '7%'], ['Stage 2', 4.3, '4.3%'], ['Stage 3', 4.3, '4.3%'], ['Stage 4', 0.8, '0.8%'], ['Stage 5', 0.8, '0.8%']], 'A screened convenience cohort from 13 centres (not a random national sample). The authors say only about 10% of Indian ESRD patients receive any renal replacement therapy. An editorial (Indian J Nephrol 2015) says diabetes and hypertension account for 40–60% of CKD in India.'],
+ ickd: ['India: ICKD cohort (causes)', 'Indian CKD (ICKD) study baseline (Clin Kidney J 2022): 4056 patients with eGFR 15–60 (or >60 with proteinuria), two-thirds rural', [['Diabetic kidney disease', 24.9, '24.9%'], ['Chronic interstitial nephritis', 23.2, '23.2%'], ['Cause unknown (CKDu)', 19.5, '19.5%']], 'Only the three leading causes are quoted from the source. 87% were hypertensive, 37% diabetic, 6.7% had a past history of AKI and 23% reported prior use of alternative drugs. In rural participants chronic interstitial nephritis and unknown causes led.'],
+ udd: ['India: Uddanam (CKDu)', 'Uddanam, Andhra Pradesh (Kidney Int Rep 2019): 2210 adults sampled in an agricultural area; CKD (low eGFR with proteinuria) in 18.23%', [['CKD (eGFR <60 and proteinuria)', 18.23, '18.23%'], ['Low eGFR alone', 13.98, '13.98%'], ['CKD without diabetes, long-standing hypertension or significant proteinuria', 73, '73% of those with CKD']], 'The 73% bar is a share of the CKD group, the other two of the whole sample: different denominators. A 2024 verbal-autopsy study of 2419 adults found CKD responsible for 45% of 133 deaths. Hypotheses listed (WHO Bulletin 2017): silica in water, dehydration, heat stress, NSAIDs, pesticides, heavy metals, gene mutations; none explains the disease.']
+};
+const C_NOTE = 'Indian burden (GBD 2023 estimates, Indian J Med Res 2026): across Indian States in 2023 the age-standardised CKD incidence ranged from 226.4 to 316.4 per 100,000 and prevalence from 10,452 to 12,539 per 100,000. A "CKD registry of India" (the Indian Society of Nephrology) was searched for and no open report with cause percentages was found; the ICKD cohort is the nearest. KDIGO 2024 also stresses that establishing the cause matters for individualising management.';
+const P_TYPES = {
+ tr: ['Transient / orthostatic', 'Transient proteinuria; orthostatic proteinuria (after prolonged upright posture, absent in early-morning urine) is rare in patients over 30 years (StatPearls).'],
+ gl: ['Persistent: glomerular', 'Glomerular disease (such as glomerulonephritis): the primary disturbance is in the kidney filter (StatPearls).'],
+ tu: ['Persistent: tubular', 'Tubular proteinuria (StatPearls).'],
+ ov: ['Persistent: overflow', 'Overflow proteinuria: StatPearls lists it with the persistent types (for example light chains in myeloma).'],
+ ne: ['Nephrotic range', 'More than 3.5 g in 24 hours or a protein:creatinine ratio above 350 mg/mmol (StatPearls). A nephrotic pattern usually has nephrotic-range proteinuria with a bland urine sediment (StatPearls, CKD).']
+};
+const P_INTRO = '<p>Proteinuria is the presence of protein in the urine (albumin, globulin, Bence-Jones protein, mucoprotein); it is also used with eGFR to classify CKD (StatPearls). Pick a type. In KDIGO 2024 the albuminuria categories A1–A3 are the grid\'s columns; NICE NG203 says to use ACR rather than PCR because it is more sensitive at low levels, and PCR can be an alternative when ACR is 70 mg/mmol or more.</p>';
+const P_ROWS = [
+ ['A1', '<30 mg/24 h AER; ACR <30 mg/g (<3 mg/mmol)', 'Normal to mildly increased (KDIGO 2024 Table 3)'],
+ ['A2', '30–300 mg/24 h; ACR 30–300 mg/g (3–30 mg/mmol)', 'Moderately increased'],
+ ['A3', '>300 mg/24 h; ACR >300 mg/g (>30 mg/mmol)', 'Severely increased'],
+ ['NICE NG203', 'Confirmed ACR of 3 mg/mmol or more is clinically important proteinuria; if the first ACR is 3 to 70 mg/mmol, confirm on an early-morning sample', '(repeat not needed at 70 mg/mmol or more)'],
+ ['Significance', 'Persistent albuminuria is a CKD marker and a risk marker: microalbuminuria links to a high rate of atherosclerotic cardiovascular events (StatPearls); a doubling of ACR on repeat testing warrants review (KDIGO 2024)', '']
+];
+const P_NOTE = 'StatPearls (Microalbuminuria) defines microalbuminuria as urine albumin above normal but below what a dipstick detects, 30 to 300 mg/day (the same numbers as KDIGO A2), and also prints a UACR range "2 to 20 mg/g" for it, which does not match KDIGO and NICE; the page uses KDIGO and NICE.';
+const R_INTRO = '<p>Serum creatinine and urea (BUN) are the basic tests of kidney function; GFR is estimated from creatinine (see above). Creatinine is made from muscle creatine phosphate at a constant rate, so its level depends on muscle mass and ranges differ between men and women (StatPearls).</p>';
+const R_ROWS = [
+ ['Serum creatinine', 'Basis of eGFR; by-product of creatine phosphate in muscle, cleared almost entirely by the kidney (StatPearls). Rises with falling GFR (KDIGO 2012 AKI: 0.3 mg/dL rise in 48 h is AKI). In SI units divide µmol/L by 88.4 for mg/dL (KDIGO).'],
+ ['BUN / urea', 'Normal adult blood urea nitrogen 7 to 18 mg/dL (Wikipedia). Raised in kidney failure, hypovolaemia, high-protein diet, GI bleeding and others (Wikipedia). Molar concentrations of urea and urea nitrogen are equal (Wikipedia). BUN is reported in mg/dL in some countries and urea in mmol/L elsewhere.'],
+ ['BUN : creatinine', 'Pre-renal: above 20:1 (StatPearls, three chapters; Wikipedia, pre-renal azotaemia: greater than 20). Intrinsic: the StatPearls chapters differ: about 15:1 in ATN (Prerenal Kidney Failure chapter; typical ratio 10:1), closer to 10:1 (Renal Function Tests) or less than 10:1 (Renal Failure chapter). The BUN and creatinine pattern is also on the <a href="../cardiology/hypertension-treatment-emergencies.html#h-work">hypertension treatment page</a>.'],
+ ['Potassium', 'Normal serum potassium about 3.5 to 5.0 mEq/L (StatPearls); hyperkalaemia is above the upper limit, typically 5.0 to 5.5 (StatPearls). Severity bands and the emergency steps: <a href="acute-kidney-injury.html#h-hk">AKI page</a>.'],
+ ['Before RAAS blockers', 'Renal Association 2020: check urea and electrolytes before starting an ACE inhibitor or ARB, 1–2 weeks after starting and after every dose change.'],
+ ['Cystatin C', 'A protein made by all nucleated cells, freely filtered; levels correlate inversely with GFR (StatPearls).']
+];
+const R_NOTE = 'No reference range for serum creatinine is quoted because the sources used print it only as dependent on muscle mass; use the reporting laboratory\'s range.';
+const O_INTRO = '<p>Serum osmolality is measured (normal 275 to 295 mOsm/kg, StatPearls) or calculated. <b>Two printed formulas:</b> (1) Wikipedia: calculated osmolality = 2 [Na⁺] + glucose/18 + BUN/2.8 (Na in mmol/L, glucose and BUN in mg/dL; the 18 and 2.8 convert mg/dL to mmol/L); (2) StatPearls (Dorwart and Chalmers): 1.86 (Na) + glucose/18 + BUN/2.8 + 9. The <b>osmolal gap</b> is measured minus calculated; Wikipedia: a normal osmol gap is below 10 mOsm/kg, and a raised gap points to an unmeasured osmotically active substance such as a toxic alcohol.</p>';
+const O_NOTE = 'Wikipedia adds an ethanol term (ethanol/3.7, mg/dL) that is not included here. The upper normal "275 to 295" is StatPearls only; the normal gap "<10" is Wikipedia only. Laboratory ranges vary.';
+const AG_INTRO = '<p><b>Formula as printed:</b> Wikipedia: anion gap = Na⁺ − (Cl⁻ + HCO₃⁻) (the "without potassium" version); StatPearls: (Na⁺ + K⁺) − (Cl⁻ + HCO₃⁻). <b>Ranges as printed (different formulas and eras):</b> 3–11 mEq/L for modern ion-selective analysers (Wikipedia; a normal gap is "<11" and a high gap "anything above 11"); 8–12 without K⁺ and 12–16 with K⁺ (StatPearls, Anion Gap and Non-Anion Gap Metabolic Acidosis, the chapter whose formula includes potassium); 4–12 mmol/L (StatPearls, Biochemistry: Anion Gap, which includes K⁺ or not depending on the institution); 8–16 mEq/L without K⁺ in older methods (Wikipedia). Wikipedia says each laboratory\'s own reference range must be used. <b>Albumin correction as printed:</b> corrected gap = measured gap + 2.5 × (normal albumin − measured albumin, g/dL) (StatPearls formula uses 4.0; its text says the normal is 4.5; Wikipedia\'s worked example uses 4.4).</p>';
+const AG_PRE = [
+ ['nl', 'Normal: Na 140, Cl 104, HCO₃ 24', {na: 140, k: '', cl: 104, hc: 24, alb: ''}],
+ ['hi', 'High gap: Na 140, Cl 100, HCO₃ 12', {na: 140, k: '', cl: 100, hc: 12, alb: ''}],
+ ['e11', 'Exactly 11 (Na 139, Cl 104, HCO₃ 24)', {na: 139, k: '', cl: 104, hc: 24, alb: ''}],
+ ['e12', 'Gap 12 without K, 16 with K 4.0', {na: 140, k: 4, cl: 104, hc: 24, alb: ''}],
+ ['alb', 'Low albumin masks a gap (Wikipedia worked example, albumin 0.6)', {na: 137, k: '', cl: 102, hc: 24, alb: 0.6}]
+];
+const AG_NOTE = 'Not settled: which range applies depends on the analyser and on whether potassium is in the formula; the tool shows every printed range rather than choosing. With the albumin correction the "normal albumin" is 4.0, 4.4 or 4.5 depending on the source, and the correction is 2.5 (Wikipedia: 2.3 to 2.5) per g/dL; another StatPearls chapter says 0.25 per g/L. Metabolic acidosis with a normal gap (hyperchloraemic) comes from bicarbonate loss or chloride gain, mainly diarrhoea and renal tubular acidosis (StatPearls); renal insufficiency can cause either type.';
+const F_INTRO = '<p><b>FENa = 100 × (urine Na × plasma creatinine) ÷ (plasma Na × urine creatinine)</b> (StatPearls). <b>StatPearls:</b> below 1% points to a pre-renal cause and above 2% to intrinsic (ATN); spot urine sodium below 20 mmol/L indicates pre-renal AKI, and above 40 to 50 mEq/L ATN. <b>FEUrea</b> is calculated the same way with urea: below 35% suggests pre-renal injury (StatPearls), and above 50% intrinsic AKI (StatPearls, pre-renal chapter). FEUrea is the better test in patients on diuretics, whose FENa is falsely raised (StatPearls). Use the same unit for urine and plasma creatinine, and for urine and plasma urea.</p>';
+const F_PRE = [
+ ['pre', 'Pre-renal pattern', {una: 10, pna: 140, ucr: 100, pcr: 2, uur: '', pur: '', diu: false}],
+ ['atn', 'ATN pattern', {una: 60, pna: 140, ucr: 50, pcr: 3, uur: '', pur: '', diu: false}],
+ ['f1', 'FENa exactly 1%', {una: 98, pna: 140, ucr: 70, pcr: 1, uur: '', pur: '', diu: false}],
+ ['f2', 'FENa exactly 2%', {una: 196, pna: 140, ucr: 70, pcr: 1, uur: '', pur: '', diu: false}],
+ ['fu35', 'FEUrea exactly 35%', {una: 98, pna: 140, ucr: 100, pcr: 1, uur: 1400, pur: 40, diu: true}],
+ ['fu50', 'FEUrea exactly 50%', {una: 98, pna: 140, ucr: 100, pcr: 1, uur: 2000, pur: 40, diu: true}]
+];
+const F_NOTE = '<b>Not settled by the wording.</b> StatPearls (renal function tests and ATN chapters) says "less than 1%" is pre-renal and "greater than 2%" is intrinsic: exactly 1% and exactly 2% fall in neither, and values between are not assigned. Wikipedia\'s table says "below 1%" pre-renal, "above 2% or 3%" ATN or other kidney damage, "intermediate" either (and a Wikipedia ATN page uses >3%): the two sources differ on 2% against 3%. For FEUrea the sources print "<35%" (pre-renal) and ">50%" (intrinsic), so 35 to 50 inclusive is not assigned. Limits (StatPearls, Wikipedia): FENa can be below 1% in heart failure, cirrhosis, hepatorenal syndrome, acute glomerulonephritis, vasculitis and contrast nephropathy, and occasionally in ATN or obstruction; diuretics raise FENa. In obstruction values may be higher or lower than 1% (Wikipedia). Pre-existing renal disease undermines these tests (StatPearls). Urine osmolality above 500 mOsm/kg favours pre-renal; below 450 favours ATN (StatPearls).';
+const U_INTRO = '<p>Casts are cylindrical structures formed from Tamm-Horsfall mucoprotein in the distal tubule and collecting ducts that preserve the tubule\'s shape (Wikipedia; StatPearls). Pick a finding.</p>';
+const U_CASTS = {
+ hy: ['Hyaline', 'The most common cast; solidified Tamm-Horsfall mucoprotein (Wikipedia). Up to two per low-power field is considered physiological in intact renal function (Wikipedia); StatPearls says up to 5 per low-power field. Normal or near-normal urine, which may contain hyaline or granular casts, fits pre-renal AKI (StatPearls).'],
+ gr: ['Granular; muddy brown', 'The second most common cast, from breakdown of cellular casts or aggregated plasma proteins (Wikipedia). In ATN, muddy brown casts or renal tubular epithelial cells are typical (StatPearls).'],
+ wa: ['Waxy', 'Wikipedia: the end product of cast evolution; they suggest very low urine flow associated with severe, longstanding kidney disease such as kidney failure; waxy casts are broad casts seen in chronic kidney failure.'],
+ rb: ['Red cell', 'Always pathological; strongly suggest a glomerular lesion: granulomatosis with polyangiitis, SLE, post-streptococcal glomerulonephritis or Goodpasture syndrome (Wikipedia).'],
+ wb: ['White cell', 'Inflammation or infection; strongly suggest pyelonephritis, also seen in acute allergic interstitial nephritis (Wikipedia).'],
+ fa: ['Fatty', 'Hyaline casts with fat globules; seen in nephrotic states (Wikipedia).']
+};
+const US_ROWS = [
+ ['Normal kidney', 'Adult kidney length normally 10–12 cm, the right often slightly longer than the left; cortical thickness generally 7–10 mm (Wikipedia, Renal ultrasonography)'],
+ ['Chronic kidney disease', 'Glomerular sclerosis, tubular atrophy, interstitial fibrosis or inflammation often give increased cortical echogenicity (Wikipedia). Small kidneys with reduced cortical thickness, increased echogenicity, scarring or multiple cysts suggest a chronic process (StatPearls, CKD).'],
+ ['Obstruction', 'Hydronephrosis shows as an anechoic enlargement of the collecting system; the usual cause is urinary obstruction (Wikipedia). NICE NG148 (AKI): urgent ultrasound within 24 hours when no cause is found or obstruction is a risk; immediate ultrasound (within 6 hours) if pyonephrosis is suspected.']
+];
+const U_NOTE = 'Urinalysis also includes the dipstick and cells; StatPearls (Urinalysis) lists microscopic examination as the detection of casts, cells, crystals and microorganisms. The two sources differ on the normal hyaline cast count (2 against 5 per low-power field), so the count is not used as a cut-off.';
+const B_INTRO = '<p>Blood gas analysis is covered on the <a href="../respiratory/pneumonia-tests.html#h-abg">pneumonia tests page</a> (pH, PaCO₂ and HCO₃ interpreter). In kidney disease: <b>anion-gap and non-anion-gap metabolic acidosis</b> (calculator above); <b>renal tubular acidosis</b> is a cause of normal-gap acidosis (StatPearls); in AKI, refractory or symptomatic acidosis is an indication for dialysis; three printed treatment thresholds in CKD: KDIGO 2024 Practice Point 3.10.1 consider treatment to prevent bicarbonate falling below 18 mmol/L; NICE NG203 consider oral sodium bicarbonate when GFR is below 30 and bicarbonate below 20 mmol/L; the Renal Association 2020 hyperkalaemia guideline (Guideline 6.1) recommends sodium bicarbonate for CKD patients with bicarbonate below 22 mmol/L. Metabolic acidosis causes compensatory hyperventilation within 12 to 24 hours, which can be calculated with <b>Winter\'s formula: PaCO₂ = (1.5 × HCO₃ + 8) ± 2</b> (StatPearls). Enter bicarbonate (StatPearls: venous bicarbonate is generally 2 to 4 mEq/L higher than arterial).</p>';
+const B_NOTE = 'Only the expected PaCO₂ is calculated; interpretation of pH and mixed disorders is on the linked page. When potassium must be measured fast in an emergency, a blood gas analyser sample is recommended (Renal Association 2020).';
+const BASED = '<b>Based on:</b> KDIGO 2024 Clinical Practice Guideline for the Evaluation and Management of CKD (Kidney Int 2024;105(4S)); KDIGO 2012 AKI guideline (unit conversion); NICE NG203, <i>Chronic kidney disease: assessment and management</i> (2021, updated) and NG148 (ultrasound); Renal Association / UK Kidney Association hyperkalaemia guideline (2020); StatPearls (Chronic Kidney Disease; Renal Function Tests; Creatinine Clearance; Proteinuria; Microalbuminuria; Serum Osmolality; Physiology, Plasma Osmolality; Biochemistry, Anion Gap; Anion Gap and Non-Anion Gap Metabolic Acidosis; Prerenal Kidney Failure; Acute Renal Tubular Necrosis; Urinalysis; Potassium; Hyperkalemia); Wikipedia (Glomerular filtration rate; Serum osmolality; Osmol gap; Anion gap; Fractional excretion of sodium; Urinary cast; Renal ultrasonography; Blood urea nitrogen; Prerenal azotemia); Nephrol Dial Transplant 2023 (CKD-EPI 2021 equations); SEEK (BMC Nephrol 2013); ICKD (Clin Kidney J 2022); Uddanam studies (Kidney Int Rep 2019, 2024; WHO Bulletin 2017); Indian J Nephrol 2015; Indian J Med Res 2026 (GBD India).';
+const MODELS = '<b>Models used:</b> the grid colours are the KDIGO risk colours with a text label in every cell; the bar charts and scales are schematic. The calculators apply printed formulas and cut-offs to the numbers you enter; they are learning aids, not clinical tools, and where sources differ the page shows both. No patient images. Facts are checked against saved sources listed in sources-local/facts/fill-g10.md.';
+
+/* ===================== CODE ===================== */
+const $ = Med.$, T = Med.T;
+$('lede').innerHTML = LEDE; $('g-intro').innerHTML = G_INTRO; $('g-note').innerHTML = G_NOTE; $('e-intro').innerHTML = E_INTRO; $('e-note').textContent = E_NOTE; $('c-intro').innerHTML = C_INTRO; $('c-note').textContent = C_NOTE;
+$('p-intro').innerHTML = P_INTRO; $('p-note').textContent = P_NOTE; $('r-intro').innerHTML = R_INTRO; $('r-note').textContent = R_NOTE; $('o-intro').innerHTML = O_INTRO; $('o-note').textContent = O_NOTE;
+$('ag-intro').innerHTML = AG_INTRO; $('ag-note').textContent = AG_NOTE; $('f-intro').innerHTML = F_INTRO; $('f-note').innerHTML = F_NOTE; $('u-intro').innerHTML = U_INTRO; $('u-note').textContent = U_NOTE; $('b-intro').innerHTML = B_INTRO; $('b-note').textContent = B_NOTE; $('based').innerHTML = BASED; $('models').innerHTML = MODELS;
+const rd = (x, n) => Math.round(x * Math.pow(10, n)) / Math.pow(10, n);
+const num = id => { const v = parseFloat($(id).value); return isNaN(v) ? null : v; };
+
+/* ---- grid ---- */
+const GS = {u: 'g'};
+function gCat(g) { return g >= 90 ? 0 : g >= 60 ? 1 : g >= 45 ? 2 : g >= 30 ? 3 : g >= 15 ? 4 : 5; }
+function aCat(a, u) { const lo = u === 'g' ? 30 : 3, hi = u === 'g' ? 300 : 30; return a < lo ? 0 : a <= hi ? 1 : 2; }
+function aCat13(a, u) { const lo = u === 'g' ? 30 : 3, hi = u === 'g' ? 300 : 30; return a < lo ? 0 : a < hi ? 1 : 2; }
+function drawGrid() {
+  const g = num('g-gfr'), a = num('g-acr'); let s = '';
+  const x0 = 175, w = 112, y0 = 50, h = 38;
+  A_CAT.forEach((c, j) => { s += T(x0 + j * w + w / 2, 18, c[0], 'b', 'middle') + T(x0 + j * w + w / 2, 34, c[1].replace('Normal to mildly increased', 'Normal-mild').replace('Moderately increased', 'Moderate').replace('Severely increased', 'Severe'), 's', 'middle'); });
+  const have = g !== null && a !== null && g >= 0 && a >= 0, gi = have ? gCat(g) : -1, ai = have ? aCat(a, GS.u) : -1, a13 = have ? aCat13(a, GS.u) : -1;
+  G_CAT.forEach((c, i) => {
+    s += T(10, y0 + i * h + 18, c[0], 'b', 'start') + T(48, y0 + i * h + 18, c[2], 'm', 'start') + T(10, y0 + i * h + 33, c[1].replace('Mildly to moderately decreased', 'Mild-moderate').replace('Moderately to severely decreased', 'Moderate-severe'), 's', 'start');
+    GRID[i].forEach((c2, j) => { s += `<rect class="rk${c2[2]}" x="${x0 + j * w + 2}" y="${y0 + i * h + 2}" width="${w - 4}" height="${h - 4}" rx="4"/>` + T(x0 + j * w + w / 2, y0 + i * h + 25, c2[0] + ' ' + c2[1] + '/yr', 'cl' + (c2[2] === 4 ? ' lt' : ''), 'middle'); });
+  });
+  if (have) { s += `<rect class="cellon" x="${x0 + ai * w + 1}" y="${y0 + gi * h + 1}" width="${w - 2}" height="${h - 2}" rx="4"/>`; if (a13 !== ai) s += `<rect class="cellon" x="${x0 + a13 * w + 4}" y="${y0 + gi * h + 4}" width="${w - 8}" height="${h - 8}" rx="3" stroke-dasharray="5 3"/>`; }
+  s += T(10, 290, 'KDIGO 2024 Figure 13: label, checks per year; schematic copy of the printed grid', 's', 'start');
+  $('g-svg').innerHTML = s;
+  if (!have) { $('g-out').innerHTML = '<p>Enter an eGFR and an ACR.</p>'; return; }
+  const cell = GRID[gi][ai], gc = G_CAT[gi], ac = A_CAT[ai], u = GS.u === 'g' ? 'mg/g' : 'mg/mmol';
+  const marker = g < 60 || a >= (GS.u === 'g' ? 30 : 3);
+  let h2 = `<span class="big">${gc[0]} ${ac[0]}</span><p><b>${gc[0]}</b> ${gc[1].toLowerCase()} (${gc[2]}); <b>${ac[0]}</b> ${ac[1].toLowerCase()} (${ac[2]}). Risk (KDIGO 2024): <b>${RISK[Math.min(cell[2], 4)]}</b>. Monitoring guide: <b>${cell[1]} time(s) a year</b>${cell[0] === 'Screen' ? ' ("Screen")' : ''}.</p>`;
+  h2 += marker ? '<p>Meets a CKD criterion <b>if it persists for at least 3 months</b> (eGFR below 60 or ACR ≥' + (GS.u === 'g' ? '30 mg/g' : '3 mg/mmol') + ').</p>' : '<p>No CKD marker in these two numbers (a normal pattern): G1/G2 with A1 is "low risk, if no other markers of kidney disease, no CKD". Other markers (sediment, haematuria, imaging, histology, tubular disorders, transplant) would still make it CKD.</p>';
+  if (a === (GS.u === 'g' ? 300 : 30)) h2 += `<p><b>Exactly ${a} ${u}:</b> A2 in KDIGO Table 3 and the heat map ("${GS.u === 'g' ? '30–300' : '3–30'}"), A3 in the monitoring Figure 13 ("≥${a}"): the dashed outline shows the Figure 13 cell (${GRID[gi][2][1]} per year).</p>`;
+  if (g === 90 || g === 60 || g === 45 || g === 30 || g === 15) h2 += `<p><b>Exactly ${g}:</b> the printed categories are G1 "≥90", G2 "60–89", G3a "45–59", G3b "30–44", G4 "15–29", G5 "<15", so ${g} is in ${gc[0]}.</p>`;
+  $('g-out').className = 'ans prose' + (marker ? ' warn' : ''); $('g-out').innerHTML = h2;
+}
+function setGU(u) { GS.u = u; if (u === 'g') { $('g-acr').step = 1; } else { $('g-acr').step = 0.1; } }
+Med.toggles('g-u', [['g', 'ACR in mg/g'], ['mmol', 'ACR in mg/mmol']], k => { setGU(k); $('g-acr').value = k === 'g' ? 10 : 1; drawGrid(); }, 'g');
+$('g-gfr').value = 100; $('g-acr').value = 10;
+['g-gfr', 'g-acr'].forEach(i => $(i).addEventListener('input', drawGrid));
+Med.toggles('g-pre', G_PRE.map(p => [p[0], p[1]]), k => { const p = G_PRE.find(x => x[0] === k)[2]; $('g-u').querySelector('[data-k=' + p.u + ']').setAttribute('aria-pressed', 'true'); $('g-u').querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.k === p.u))); setGU(p.u); $('g-gfr').value = p.g; $('g-acr').value = p.a; drawGrid(); }, '');
+Med.key('g-key', [['--rk0', 'Low risk'], ['--rk1', 'Moderately increased'], ['--rk2', 'High'], ['--rk3', 'Very high'], ['--rk4', 'Very high, 4+ checks a year']]);
+Med.table('g-table', ['Category', 'Range', 'Term (KDIGO 2024)'], G_CAT.map(c => [c[0], c[2] + ' mL/min/1.73 m²', c[1]]).concat(A_CAT.map(c => [c[0], c[2], c[1]])));
+drawGrid();
+
+/* ---- eGFR ---- */
+function egfr() {
+  const sex = $('e-sex').value, age = num('e-age'), cr0 = num('e-cr'), cu = $('e-cu').value, wt = num('e-wt');
+  if (age === null || cr0 === null || age < 18 || cr0 <= 0) { $('e-out').className = 'ans prose'; $('e-out').innerHTML = '<p>Enter an adult age and a creatinine.</p>'; return; }
+  const cr = cu === 'umol' ? cr0 / 88.4 : cr0;
+  const k = sex === 'f' ? 0.7 : 0.9, al = sex === 'f' ? -0.241 : -0.302, c0 = sex === 'f' ? 142 * 1.012 : 142;
+  const e = cr <= k ? c0 * Math.pow(cr / k, al) * Math.pow(0.9938, age) : c0 * Math.pow(cr / k, -1.2) * Math.pow(0.9938, age);
+  const gi = gCat(e);
+  let h = `<span class="big">eGFR ${rd(e, 1)} mL/min/1.73 m²: ${G_CAT[gi][0]}</span><p>CKD-EPI 2021 creatinine equation as printed (creatinine ${rd(cr, 2)} mg/dL). GFR category ${G_CAT[gi][0]} (${G_CAT[gi][1].toLowerCase()}). ${gi < 2 ? 'This number alone is not CKD: G1 and G2 need another marker of kidney damage.' : 'Below 60: a CKD criterion if it persists for 3 months.'} Creatinine must be steady for an eGFR to be meaningful (not in AKI).</p>`;
+  if (wt !== null && wt > 0) { const cg = (140 - age) * wt * (sex === 'f' ? 0.85 : 1) / (72 * cr); h += `<p>Cockcroft-Gault creatinine clearance (StatPearls formula): <b>${rd(cg, 1)} mL/min</b> (not indexed to body surface area; the two numbers are not interchangeable).</p>`; }
+  $('e-out').className = 'ans prose' + (gi >= 2 ? ' warn' : ''); $('e-out').innerHTML = h;
+}
+$('e-age').value = 50; $('e-cr').value = 1.0; $('e-wt').value = 70;
+['e-sex', 'e-age', 'e-cr', 'e-cu', 'e-wt'].forEach(i => $(i).addEventListener('input', egfr)); $('e-cu').addEventListener('change', () => { const c = num('e-cr'); if (c !== null) $('e-cr').value = $('e-cu').value === 'umol' ? Math.round(c * 88.4) : rd(c / 88.4, 2); egfr(); });
+Med.table('e-table', ['Source', 'What it prints'], E_ROWS); egfr();
+
+/* ---- causes ---- */
+const CS = {k: 'sp'};
+function drawC() {
+  const d = C_SETS[CS.k], max = Math.max(...d[2].map(r => r[1])) * 1.05; let s = '';
+  d[2].forEach((r, i) => { const y = 14 + i * 40, w = Math.max(2, 230 * r[1] / max); s += T(10, y + 14, r[0], 's', 'start') + `<rect class="bar" x="10" y="${y + 20}" width="${w.toFixed(1)}" height="12" rx="3"/>` + T(10 + w + 6, y + 31, r[2], 'm', 'start'); });
+  $('c-svg').innerHTML = s;
+  $('c-out').className = 'ans prose'; $('c-out').innerHTML = `<span class="big">${d[0]}</span><p>${d[1]}.</p><p>${d[3]}</p>`;
+}
+Med.toggles('c-chips', Object.entries(C_SETS).map(([k, v]) => [k, v[0]]), k => { CS.k = k; drawC(); }, CS.k); drawC();
+
+/* ---- proteinuria ---- */
+const PS = {k: 'tr'};
+function drawP() { const t = P_TYPES[PS.k]; $('p-out').className = 'ans prose'; $('p-out').innerHTML = `<span class="big">${t[0]}</span><p>${t[1]}</p>`; }
+Med.toggles('p-chips', Object.entries(P_TYPES).map(([k, v]) => [k, v[0]]), k => { PS.k = k; drawP(); }, PS.k); drawP();
+Med.table('p-table', ['Category or source', 'Range or statement', 'Term'], P_ROWS);
+Med.table('r-table', ['Test', 'What is printed'], R_ROWS);
+
+/* ---- osmolality ---- */
+function osm() {
+  const na = num('o-na'), glu = num('o-glu'), bun = num('o-bun'), m = num('o-meas');
+  if (na === null || glu === null || bun === null) { $('o-out').innerHTML = '<p>Enter sodium, glucose and BUN.</p>'; return; }
+  const c1 = 2 * na + glu / 18 + bun / 2.8, c2 = 1.86 * na + glu / 18 + bun / 2.8 + 9;
+  let h = `<span class="big">Calculated: ${rd(c1, 1)} mOsm/kg (formula 1)</span><p>Formula 2 (Dorwart and Chalmers, StatPearls): ${rd(c2, 1)} mOsm/kg. The normal measured serum osmolality is 275 to 295 mOsm/kg (StatPearls): formula 1 is ${c1 < 275 ? 'below' : c1 > 295 ? 'above' : 'within'} that range.</p>`, warn = c1 < 275 || c1 > 295;
+  if (m !== null) { const g1 = m - c1, g2 = m - c2; h += `<p>Osmolal gap = measured − calculated: <b>${rd(g1, 1)}</b> (formula 1) or ${rd(g2, 1)} (formula 2). Wikipedia: normal is below 10 mOsm/kg; ${g1 < 10 ? 'formula 1 gives a normal gap' : 'formula 1 gives a raised gap (an unmeasured osmotically active substance such as a toxic alcohol is suspected, Wikipedia)'}${g1 === 10 ? '. Exactly 10: "<10" does not include 10, so not normal by that wording' : ''}.</p>`; if (g1 >= 10) warn = true; }
+  if (!warn) h += '<p>No pattern: the calculated osmolality is within the printed normal range.</p>';
+  $('o-out').className = 'ans prose' + (warn ? ' warn' : ''); $('o-out').innerHTML = h;
+}
+$('o-na').value = 140; $('o-glu').value = 90; $('o-bun').value = 14; ['o-na', 'o-glu', 'o-bun', 'o-meas'].forEach(i => $(i).addEventListener('input', osm)); osm();
+
+/* ---- anion gap ---- */
+function agap() {
+  const na = num('ag-na'), k = num('ag-k'), cl = num('ag-cl'), hc = num('ag-hc'), alb = num('ag-alb'), ref = parseFloat($('ag-ref').value);
+  if (na === null || cl === null || hc === null) { $('ag-out').innerHTML = '<p>Enter sodium, chloride and bicarbonate.</p>'; return; }
+  const a0 = na - (cl + hc), a1 = k !== null ? a0 + k : null;
+  const chk = (v, lo, hi) => v < lo ? 'below' : v > hi ? 'above' : 'within';
+  let h = `<span class="big">Anion gap ${rd(a0, 1)} (without K⁺)</span>`, warn = false;
+  h += `<ul><li>Range 3–11 (modern analysers, Wikipedia): ${chk(a0, 3, 11)}${a0 === 11 || a0 === 3 ? ' (exactly at the edge of the printed interval' + (a0 === 11 ? '; Wikipedia also writes the normal gap as "<11", which would exclude 11' : '') + ')' : ''}.</li><li>Range 8–16 (older methods without K⁺, Wikipedia): ${chk(a0, 8, 16)}${a0 === 8 || a0 === 16 ? ' (exactly at the edge)' : ''}.</li>`;
+  if (a1 !== null) h += `<li>With K⁺ (StatPearls formula): ${rd(a1, 1)}; StatPearls (Anion Gap and Non-Anion Gap Metabolic Acidosis) range 12–16 with K⁺: ${chk(a1, 12, 16)}${a1 === 12 || a1 === 16 ? ' (exactly at the edge)' : ''}.</li>`; else h += '<li>StatPearls\' formula includes potassium: add K⁺ above to see it.</li>';
+  h += '</ul>';
+  if (a0 > 11 || (a1 !== null && a1 > 16)) warn = true;
+  if (alb !== null) { const corr = a0 + 2.5 * (ref - alb); h += `<p>Albumin-corrected gap (measured + 2.5 × (${ref} − ${alb})): <b>${rd(corr, 1)}</b>. ${corr > 11 && a0 <= 11 ? 'The correction raises a gap that looked normal above the 3–11 interval: low albumin can mask a raised gap.' : ''}</p>`; if (corr > 11) warn = true; }
+  h += (warn ? '' : '<p>No pattern of a raised anion gap in the printed ranges (a normal result).</p>') + (hc < 22 ? `<p>Bicarbonate ${hc} mmol/L is below 22 (StatPearls blood gas chapter: normal 22–26 mEq/L); with a low pH this is a metabolic acidosis (check the blood gas: <a href="../respiratory/pneumonia-tests.html#h-abg">interpreter</a>). Normal-gap causes: diarrhoea, renal tubular acidosis (StatPearls).</p>` : '');
+  $('ag-out').className = 'ans prose' + (warn ? ' warn' : ''); $('ag-out').innerHTML = h;
+}
+Med.toggles('ag-pre', AG_PRE.map(p => [p[0], p[1]]), k => { const p = AG_PRE.find(x => x[0] === k)[2]; $('ag-na').value = p.na; $('ag-k').value = p.k; $('ag-cl').value = p.cl; $('ag-hc').value = p.hc; $('ag-alb').value = p.alb; agap(); }, '');
+$('ag-na').value = 140; $('ag-cl').value = 104; $('ag-hc').value = 24; ['ag-na', 'ag-k', 'ag-cl', 'ag-hc', 'ag-alb'].forEach(i => $(i).addEventListener('input', agap)); $('ag-ref').addEventListener('change', agap); agap();
+
+/* ---- FENa ---- */
+function fena() {
+  const una = num('f-una'), pna = num('f-pna'), ucr = num('f-ucr'), pcr = num('f-pcr'), uur = num('f-uur'), pur = num('f-pur'), diu = $('f-diu').checked;
+  let s = ''; const x = Med.scale(0, 4, 30, 490);
+  [['n0', 0, 1], ['n1', 1, 2], ['n2', 2, 4]].forEach(([c, a, b]) => { s += `<rect class="band" style="fill:${c === 'n0' ? 'var(--bg)' : c === 'n1' ? 'var(--line)' : 'var(--muted)'};fill-opacity:${c === 'n2' ? .45 : 1}" x="${x(a)}" y="30" width="${x(b) - x(a)}" height="26"/>`; });
+  s += T((x(0) + x(1)) / 2, 72, 'below 1: pre-renal', 's', 'middle') + T((x(1) + x(2)) / 2, 72, '1–2: not assigned', 's', 'middle') + T((x(2) + x(4)) / 2, 72, 'above 2: intrinsic', 's', 'middle');
+  [0, 1, 2, 3, 4].forEach(v => { s += T(x(v), 22, v + (v === 4 ? '%+' : ''), 's', v === 0 ? 'start' : v === 4 ? 'end' : 'middle'); });
+  if (una === null || pna === null || ucr === null || pcr === null || pna <= 0 || ucr <= 0) { $('f-svg').innerHTML = s + T(30, 108, 'Printed StatPearls cut-offs; schematic scale', 's', 'start'); $('f-out').innerHTML = '<p>Enter urine and plasma sodium and creatinine.</p>'; return; }
+  const fe = rd(100 * una * pcr / (pna * ucr), 6), xp = x(Math.min(fe, 4));
+  s += `<path class="cur" d="M${xp.toFixed(1)} 26 L${xp.toFixed(1)} 60"/>` + T(xp, 92, 'FENa ' + rd(fe, 2) + '%', 'm', fe > 3 ? 'end' : fe < 0.5 ? 'start' : 'middle') + T(30, 108, 'StatPearls cut-offs; schematic scale', 's', 'start');
+  $('f-svg').innerHTML = s;
+  let cls = fe < 1 ? 'below 1%: pre-renal cause (StatPearls)' : fe > 2 ? 'above 2%: intrinsic cause such as ATN (StatPearls)' : 'between 1% and 2% inclusive: StatPearls assigns neither';
+  let h = `<span class="big">FENa ${rd(fe, 2)}%</span><p>${cls}. Wikipedia: below 1% pre-renal; above 2% or 3% ATN; intermediate either${fe > 2 && fe <= 3 ? ' (between 2% and 3%: StatPearls says intrinsic, Wikipedia is not settled)' : ''}.${fe === 1 ? ' <b>Exactly 1%:</b> not "below 1%".' : ''}${fe === 2 ? ' <b>Exactly 2%:</b> not "above 2%".' : ''}</p>`;
+  let warn = fe > 2 || fe < 1;
+  if (diu) h += '<p>On a diuretic: FENa may be falsely raised; StatPearls says FEUrea is the better test in this situation.</p>';
+  if (uur !== null && pur !== null && pur > 0) {
+    const fu = rd(100 * uur * pcr / (pur * ucr), 6);
+    h += `<p><b>FEUrea ${rd(fu, 1)}%:</b> ${fu < 35 ? 'below 35%: suggests pre-renal injury (StatPearls)' : fu > 50 ? 'above 50%: intrinsic AKI (StatPearls, pre-renal chapter)' : 'from 35 to 50 inclusive: not assigned by the printed "<35%" and ">50%"'}.${fu === 35 ? ' <b>Exactly 35%:</b> not "less than 35".' : ''}${fu === 50 ? ' <b>Exactly 50%:</b> not "greater than 50".' : ''}</p>`; if (fu < 35 || fu > 50) warn = true;
+  }
+  if (!warn) h += '<p>No pre-renal or intrinsic pattern is assigned by the printed cut-offs.</p>';
+  $('f-out').className = 'ans prose' + (warn ? ' warn' : ''); $('f-out').innerHTML = h;
+}
+const FI = {una: 'f-una', pna: 'f-pna', ucr: 'f-ucr', pcr: 'f-pcr', uur: 'f-uur', pur: 'f-pur'};
+Med.toggles('f-pre', F_PRE.map(p => [p[0], p[1]]), k => { const p = F_PRE.find(x => x[0] === k)[2]; for (const q in FI) $(FI[q]).value = p[q]; $('f-diu').checked = p.diu; fena(); }, '');
+Object.values(FI).forEach(i => $(i).addEventListener('input', fena)); $('f-diu').addEventListener('change', fena);
+$('f-una').value = 10; $('f-pna').value = 140; $('f-ucr').value = 100; $('f-pcr').value = 2; fena();
+
+/* ---- casts and ultrasound ---- */
+const US = {k: 'hy'};
+function drawU() { const t = U_CASTS[US.k]; $('u-out').className = 'ans prose'; $('u-out').innerHTML = `<span class="big">${t[0]} casts</span><p>${t[1]}</p>`; }
+Med.toggles('u-chips', Object.entries(U_CASTS).map(([k, v]) => [k, v[0]]), k => { US.k = k; drawU(); }, US.k); drawU();
+Med.table('us-table', ['Finding', 'As printed'], US_ROWS);
+
+/* ---- Winter ---- */
+function winter() {
+  const hc = num('w-hc'), p = num('w-pco');
+  if (hc === null) { $('w-out').innerHTML = '<p>Enter bicarbonate.</p>'; return; }
+  const c = 1.5 * hc + 8, lo = c - 2, hi = c + 2;
+  let h = `<span class="big">Expected PaCO₂ ${rd(lo, 1)} to ${rd(hi, 1)} mmHg</span><p>Winter's formula (1.5 × ${hc} + 8 = ${rd(c, 1)}, ± 2), meaningful when there is a metabolic acidosis (bicarbonate low).${hc >= 22 ? ' Bicarbonate here is 22 or more (StatPearls blood gas chapter: normal 22–26 mEq/L): not a low bicarbonate, so check the blood gas before using the formula.' : ''}</p>`, warn = false;
+  if (p !== null) { warn = p < lo || p > hi; h += `<p>Measured PaCO₂ ${p}: ${p < lo ? 'below the expected range (an additional respiratory alkalosis)' : p > hi ? 'above the expected range (inadequate compensation: a respiratory acidosis in addition)' : 'within the expected range: appropriately compensated'}.${p === lo || p === hi ? ' Exactly at the edge of the printed ±2: counted as within.' : ''}</p>`; }
+  $('w-out').className = 'ans prose' + (warn ? ' warn' : ''); $('w-out').innerHTML = h;
+}
+$('w-hc').value = 12; ['w-hc', 'w-pco'].forEach(i => $(i).addEventListener('input', winter)); winter();
+Med.swipeHints();
+</script>
+</body>
+</html>
