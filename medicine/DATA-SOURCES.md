@@ -533,3 +533,47 @@ on the page. No doses unless an open guideline states them.
   a text label).
 - Independent review 2026-12-07, fixed, safety items re-checked (see `review-2026-12-07.md` beside the sheet). The sheet is
   558 quotes.
+
+## 11 Thyroid dysfunction — `endocrine/thyroid-axis-tests.html`, `endocrine/thyroid-disorders.html`, `endocrine/thyroid-treatment.html`
+
+- Fact sheet `sources-local/facts/fill-g11.md` (726 quotes after the 2026-12-07 review fixes and the safety re-check, check_quotes 0 bad; the review is `fill-g11-scripts/review-2026-12-07.md`), downloads `sources-local/modern/fill-g11/` (fetched 2026-12-07), scripts `fill-g11-scripts/` (ex.py, build.py, assemble.sh, bound.py boundary driver, ids.py, svgcheck.js). Skill items (GM12.4, GM12.6) skipped; GM12.5, 12.7, 12.8, 12.9 and 12.13 are partly covered (see SYLLABUS).
+- 11a thyroid axis and tests: StatPearls (Physiology, Thyroid Hormone; Physiology, Thyroid; Laboratory Assessment of Thyroid Function; Hypothyroidism; Hyperthyroidism; Thyrotoxicosis; Graves Disease; Hashimoto Thyroiditis; Subclinical Hypothyroidism; Euthyroid Sick Syndrome; Plummer Disease; De Quervain Thyroiditis; Iodine-131 Uptake Study; Thyroid Uptake and Scan (archived)); Wikipedia (HPT axis, Thyroid hormones, TFTs, Iodine deficiency, RAIU test); NICE NG145 (2019, updated 12 Oct 2023); ATA hypothyroidism guidelines 2014 (PMC4267409); ETA 2018 Graves (PMC6140607); ETA 2014 SCH in pregnancy (PMC4109520); Indian: IJEM 2011 review (PMC3169866), ICMR-SALT-T 1 (PMC13613528, Lancet Reg Health SE Asia 2026), Kashmir IDD survey (PMC11189290); MoHFW STG Endocrinology (undated). Reference limits printed by different sources are shown side by side (StatPearls 0.4-4.5, ATA 2014 0.4-4.0 and 0.5-4.5 in the same guideline, ICMR-SALT-T 1 children's assay 0.27-4.2 with FT4 and FT3 limits).
+- 11b disorders: StatPearls (Hypothyroidism, Hyperthyroidism, Thyrotoxicosis, Myxedema Coma, Thyroid Storm, Postpartum Thyroiditis, De Quervain, Hashimoto, Atrial Fibrillation, Sinus Bradycardia, Pericardial Effusion, Thyroid Disease and Pregnancy, Hyperthyroidism in Pregnancy); IJEM 2018 systematic review of Indian trimester-specific TSH (PMC5838915, CC BY-NC-SA 3.0; pooled 5th-95th centiles, unit printed "IU/mL", shown as printed); Wikipedia; BWPS table from the ETA/BTA/SfE joint consensus on thyroid storm (Eur Thyroid J 2026, PMC13506520, CC BY), checked against StatPearls, JCEM 2026 (PMC13099200), ETA 2018 and Wikipedia (">45" vs "≥45" shown); ICMR STW Hypothyroidism (July 2022; Billewicz score); iodisation: DGHS NIDDCP page (updated 17/04/2025), PIB note 20 Oct 2024, FSSAI Fortification regulations compendium (version 02.03.2021: manufacture 20-30 ppm, distribution incl. retail 15-30 ppm), FSSAI news 16 Jul 2019, PMC3026120 (Indian J Community Med 2010; PFA wording 30 ppm production / 15 ppm retail trader), PMC9051721 (J Fam Med Prim Care 2022; "consumer level"), ICMR-SALT-T 1.
+- 11c treatment: NICE NG145; ETA 2018; ATA 2014; ETA 2014; StatPearls (Levothyroxine, Methimazole, PTU, Graves, Hyperthyroidism, Plummer, Thyroidectomy, RAI therapy, Potassium Iodide, Agranulocytosis, Propranolol, Beta Blockers, Thyroid Storm, Thyroid Disease and Pregnancy); ETA/BTA/SfE 2026 thyroid storm consensus (PMC13506520) for the iodide timing and beta-blocker caution; FSSAI news 16 Jul 2019; Wikipedia (Levothyroxine, Methimazole, PTU); ICMR STW 2022; MoHFW STG. The ATD patient instructions, RAI/ATD timing, carbimazole MHRA note and myxoedema-coma hydrocortisone order were added after the independent review (fix round in the sheet). Doses only "as printed, not an order". Not obtained: ATA 2016 hyperthyroidism and ATA 2017 pregnancy guidelines (Liebert 403; no PMC copy).
+- Licences (fetched 2026-12-07):
+  - StatPearls via litarch tar stream (ftp.ncbi.nlm.nih.gov/pub/litarch/3d/12/statpearls_NBK430685.tar.gz): CC BY-NC-ND 4.0 (paraphrased on pages, quotes in the sheet only).
+  - NICE NG145 pages (nice.org.uk): NICE UK Open Content Licence terms; published 20 Nov 2019, updated 12 Oct 2023.
+  - Open-access papers, licence read from the saved XML in sources-local/modern/fill-g11/html/:
+
+| Source | Licence | Used on pages? |
+|---|---|---|
+| PMC13506520 (ETA/BTA/SfE thyroid storm consensus, Eur Thyroid J 2026) | CC BY 4.0 | yes |
+| PMC13099200 (JCEM 2026, Approach to thyroid storm) | CC BY 4.0 | yes |
+| PMC3169866 (IJEM 2011, Thyroid disorders in India) | CC BY-NC-SA 3.0 | yes |
+| PMC3026120 (Indian J Community Med 2010, IDD in India) | CC BY-NC-SA 3.0 | yes |
+| PMC5838915 (IJEM 2018, trimester-specific TSH in Indian women, systematic review) | CC BY-NC-SA 3.0 | yes (new, 11b pregnancy tool) |
+| PMC11189290 (IJEM 2024, Kashmir IDD survey) | CC BY-NC-SA 4.0 | yes |
+| PMC9051721 (J Family Med Prim Care 2022) | CC BY-NC-SA 4.0 | yes |
+| PMC13613528 (ICMR-SALT-T 1, Lancet Reg Health SE Asia 2026) | CC BY-NC-ND 4.0 | facts and short quotes only |
+| PMC4673817 (IJEM, Indices of thyroid epidemiology) | CC BY-NC-SA 3.0 | no (saved) |
+| PMC5105553 (IJEM, Rule of two-thirds) | CC BY-NC-SA 3.0 | no (saved) |
+| PMC8724628 (Int J Prev Med 2021) | CC BY-NC-SA 4.0 | no (saved; a few quotes in the sheet) |
+| PMC3857600 (Best Pract Res, Pitfalls in TFTs) | CC BY-NC-ND 3.0 | no (saved, not cited on the pages) |
+| PMC12545268 (J Endocr Soc 2025, MON-371 BWPS abstract) | CC BY-NC-ND 4.0 | no (saved, not cited on the pages) |
+| PMC13427002 (IJEM 2026, Chennai iodised salt) | CC BY-NC-ND 4.0 | no (saved, not cited on the pages) |
+
+  - ND sources (StatPearls, ICMR-SALT-T 1, the three "no" ND papers): facts and short attributed quotes only; nothing is copied as a table. The ETA 2018 adverse-effects table is no longer reproduced: 11c now has a compiled table (ETA categories regrouped, StatPearls figures merged).
+  - PMC6140607 (ETA 2018, "Copyright © 2018 by S. Karger AG, Basel"), PMC4267409 (ATA 2014, "Copyright 2014, American Thyroid Association"), PMC4109520 (ETA 2014, "Copyright © 2014 European Thyroid Association Published by S. Karger AG, Basel"): free full text on PMC under the publishers' copyright, not CC; read from the PMC page, short attributed quotes only, wording paraphrased on the pages (the examples quoted on the pages are a few words to a sentence). Checked in the review (2026-12-07): short and attributed.
+  - Indian government documents (no licence statement): DGHS NIDDCP page; PIB note; FSSAI compendium and news; ICMR STW Hypothyroidism and Endocrinology (July 2022 / 2022 edition); MoHFW STG Endocrinology (undated).
+  - Wikipedia (CC BY-SA): one source, API plain text + wikitext.
+- Searched for and not obtained:
+  - ATA 2016 hyperthyroidism, ATA 2017 pregnancy: Europe PMC title searches (no PMC copy); liebertpub.com 403; thyroid.org guideline page lists only Guideline Central shop links. Not read, not quoted.
+  - Karger ETA 2018 page 403: PMC page used.
+  - Indian Thyroid Society guidelines: Europe PMC title/author searches, web search: none open; ICMR STW and MoHFW STG used. No ICMR hyperthyroidism workflow found.
+  - MoHFW IDD and Nutrition Cell PDF: main.mohfw.gov.in did not resolve, mohfw.gov.in 404; FSSAI FAQ PDF 404; the FSSAI compendium worked.
+  - Burch-Wartofsky 1993 original: not open; the 2026 consensus prints the full table.
+  - Indian trimester-specific TSH ranges: found after the review. Europe PMC search (reviewer, 2026-12-07) returned PMC5838915 (IJEM 2018 systematic review, CC BY-NC-SA 3.0), fetched from https://www.ebi.ac.uk/europepmc/webservices/rest/PMC5838915/fullTextXML (fetch_epmc_xml.py) and used for the 11b pregnancy tool. Also open, not read in full: PMC13321602 (Thyroid Res 2026 systematic review, CC BY-NC-ND). The individual Marwaha et al. paper was not read. Europe PMC lists the ATA 2016 hyperthyroidism and ATA 2017 pregnancy guidelines as not open access; the "not obtained" above stands. Indian Thyroid Society guidance: Europe PMC searches found none open.
+  - Items searched in the saved sources for the fixes: iodide timing and beta-blocker caution (PMC13506520, thyroid storm, beta blockers chapters); ATD/RAI timing (ETA 2018 rec 19, StatPearls RAI chapter); children's monitoring (NICE 1.4.5-1.4.6); BWPS precipitant row (XML table).
+- Independence: all StatPearls chapters = one source; all Wikipedia articles = one source. One-source items are attributed on the pages.
+- Disagreements shown: TSH reference limits (StatPearls 0.4-4.5, ATA 2014 0.4-4.0 and 0.5-4.5 in the same guideline, ICMR-SALT-T 1 children's assay 0.27-4.2); Burch-Wartofsky temperature ">45" against "≥45" (consensus, StatPearls, Wikipedia); StatPearls "99-109" tachycardia typo as printed; iodisation policy year 1983 (PMC3026120) against 1984 (PIB 2024); FSSAI 20-30 ppm (manufacture) and 15-30 ppm (distribution) against the older PFA 30 ppm production and 15 ppm retail/consumer level (PMC3026120 against PMC9051721); ETA 2018 recommendation 40 strength against the legend's quality symbols; subclinical hypothyroidism upper limit 4.5 (StatPearls) against 4.0 (ATA 2014).
+- Independent review 2026-12-07, fixed, safety items re-checked; the 11c adverse-effects table gives StatPearls' pruritus and rash as 3% to 6%. The sheet is 726 quotes.
