@@ -577,3 +577,55 @@ on the page. No doses unless an open guideline states them.
 - Independence: all StatPearls chapters = one source; all Wikipedia articles = one source. One-source items are attributed on the pages.
 - Disagreements shown: TSH reference limits (StatPearls 0.4-4.5, ATA 2014 0.4-4.0 and 0.5-4.5 in the same guideline, ICMR-SALT-T 1 children's assay 0.27-4.2); Burch-Wartofsky temperature ">45" against "≥45" (consensus, StatPearls, Wikipedia); StatPearls "99-109" tachycardia typo as printed; iodisation policy year 1983 (PMC3026120) against 1984 (PIB 2024); FSSAI 20-30 ppm (manufacture) and 15-30 ppm (distribution) against the older PFA 30 ppm production and 15 ppm retail/consumer level (PMC3026120 against PMC9051721); ETA 2018 recommendation 40 strength against the legend's quality symbols; subclinical hypothyroidism upper limit 4.5 (StatPearls) against 4.0 (ATA 2014).
 - Independent review 2026-12-07, fixed, safety items re-checked; the 11c adverse-effects table gives StatPearls' pruritus and rash as 3% to 6%. The sheet is 726 quotes.
+
+## 12 Common malignancies and oncology — `oncology/cancer-epidemiology-causes.html`, `oncology/cancer-diagnosis-screening.html`, `oncology/cancer-treatment-palliative.html`
+
+- Fact sheet `sources-local/facts/fill-g12.md` (681 quotes after the 2026-12-08 fix round, check_quotes 0 bad), downloads `sources-local/modern/fill-g12/` (fetched 2026-12-07/08), scripts `fill-g12-scripts/` (draft-a/b/c.md, ex.py, build.py via assemble.sh, check.py browser checks, bound.py boundary driver, dl.sh, dlpdf.sh, iris.py, fetch_epmc_xml.py, sp_stream.py, sp_convert2.py). Skill items (GM13.7-13.10, GM13.16) skipped; GM13.4, 13.11-13.14 and 13.19 are partly covered (see SYLLABUS).
+- 12a epidemiology and causes: GLOBOCAN 2024 India fact sheet (IARC GCO; numbers only); ICMR-NCDIR NCRP report 2012-16 (2020); IARC Monographs "classifications by cancer site" (Vol 1-143a; agent names only); Lancet Oncol 2026 (cancers attributable to infections in 2024); ECAC5 infections (Mol Oncol 2026); IJMR 2026 (tobacco-attributable head and neck cancer in India); StatPearls (Tumor-Suppressor Genes, Retinoblastoma, BRCA1/2, Lynch, FAP, Li-Fraumeni, CML, HER2, HPV, hepatitis B and C, H. pylori, Kaposi sarcoma, ATL, schistosomiasis, liver flukes, lung, colon and breast cancer, aflatoxin, smokeless tobacco); Wikipedia (Cancer, Oncogene, Tumor suppressor, Philadelphia chromosome, HER2, Lynch, Retinoblastoma protein, Obesity-associated morbidity, Infectious causes of cancer).
+- 12b diagnosis and screening: MoHFW Operational Framework for Management of Common Cancers (26 Aug 2016) and NHM Training Modules NCDs (2025-26) for oral, VIA and clinical breast examination at ages 30-65 once in 5 years; WHO 2021 cervical guideline, WHO 2020 elimination strategy, WHO 2022 HPV position paper, AOGIN India statement and Int J Womens Health 2026 (February 2026 national HPV launch, girls aged 14, single dose); NICE CG151 (2012) and NG234 (2023); StatPearls (BI-RADS, TNM, SVC, MSCC, hypercalcaemia, TLS, febrile neutropenia, PSA, CEA, CA-125, AFP, hCG, tumour biomarkers, colorectal, prostate, mammography and lung screening, cachexia, paraneoplastic); Investig Clin Urol 2026 (Cochrane PSA update); USPSTF 2021 lung screening page; Wikipedia.
+- 12c treatment and palliative care: WHO 2018 cancer pain guideline (adults and adolescents); NICE CG140 (2012, updated 2016) and NG31 (2015); ECOG-ACRIN scale page; StatPearls (Radiation Therapy, Cancer Chemotherapy, Palliative Care, cancer chapters, Pain Assessment, WHO Analgesic Ladder, Morphine, Opioid Equivalency with its three worked examples recomputed, Opioid-Induced Constipation, Naloxone, End-of-Life Care, Palliative Sedation, Advance Directives, DNR); Wikipedia (Adjuvant/Neoadjuvant, Performance status, NDPS Act, Euthanasia in India, Palliative care); IAPSM statement 2024 and Palliat Care Soc Pract 2026 (NDPS access); Supreme Court order of 24 Jan 2023 in Common Cause (quoted from the court's order, with the 2018 paragraphs it tabulates); Vidhi EOLC reckoner 2025; SC Observer and SCC Online (11 March 2026 judgment, 2026 INSC 222, operative parts and CANH section read; news reports); Oxford Human Rights Hub post (31 Mar 2026); ICMR DNAR guidelines (IJMR 2020) and ICMR definitions (2018); ISCCM-IAPC consensus 2024; Central Bureau of Narcotics gazette S.O. 1181(E) of 5 May 2015 (six essential narcotic drugs); DGHS 2024 draft guidelines on withdrawal of life support.
+- Licences (fetched 2026-12-07/08):
+  - StatPearls via litarch tar stream (75 chapters): CC BY-NC-ND 4.0 (nxml licence tag); paraphrased on pages, quotes in the sheet only.
+  - Open-access papers and WHO documents, licence read from the saved XML or IRIS metadata in sources-local/modern/fill-g12/:
+
+| Source | Licence | Used on pages? |
+|---|---|---|
+| PMC13619544 (Lancet Oncol 2026, infections) | CC BY-NC-ND 3.0 | facts and short quotes, credited |
+| PMC12809466 (ECAC5 infections) | CC BY 4.0 | one sentence |
+| PMC13770442 (IJMR 2026, tobacco and head and neck cancer) | CC BY-NC-SA 4.0 | yes |
+| PMC13676175 (Int J Womens Health 2026) | CC BY-NC 4.0 | yes |
+| PMC13214388 (Arch Public Health 2026) | CC BY-NC-ND 4.0 | one fact |
+| PMC13650036 (AOGIN statement 2026) | CC BY-NC 4.0 | yes |
+| PMC13747901 (Investig Clin Urol 2026) | CC BY-NC 4.0 | yes |
+| PMC11927808 (IAPSM statement 2024) | CC BY-NC-SA 4.0 | yes |
+| PMC13775317 (Palliat Care Soc Pract 2026) | CC BY-NC 4.0 | yes |
+| PMC10926026 (ISCCM-IAPC consensus 2024) | XML licence link CC BY-NC 4.0 (the text says CC BY; treated as CC BY-NC 4.0) | yes |
+| PMC10236687 (Ind Psychiatry J 2023) | CC BY-NC-SA 4.0 | one sentence |
+| PMC13639361, PMC10453099, PMC13343830 | CC BY 4.0, CC BY 4.0, CC BY-NC-ND 4.0 | no (saved, not quoted) |
+| WHO IRIS: cervical guideline 2021, cancer pain 2018, elimination strategy 2020 | CC BY-NC-SA 3.0 IGO (IRIS metadata) | yes |
+| WHO IRIS 10665/337999 (2020 chronic pain in children) | CC BY-NC-SA 3.0 IGO (IRIS metadata) | one definition quoted |
+| WHO IRIS 10665/44540 (note of retraction of the 2012 children's guideline) | no rights field | one note quoted |
+| WHO WER 2022 vol 97 no 50 (HPV position paper) | IRIS metadata gives no rights statement | one short quote |
+| Vidhi EOLC ready reckoner 2025 | CC BY-SA 2.5 India (stated in the file) | yes |
+| ECOG-ACRIN ECOG scale page | the page says the scale "circulates in the public domain" | yes |
+| GLOBOCAN 2024 India fact sheet (IARC) | "All rights reserved" footer | numbers only, no table copied |
+| IARC by-site classifications PDF | "(c) IARC 2026, All Rights Reserved" | agent names only |
+| USPSTF 2021 lung screening page | copyright USPSTF | short quotes |
+
+  - ND sources (StatPearls, the Lancet Oncol and Arch Public Health papers, PMC13343830): facts and short attributed quotes only; nothing is copied as a table; never labelled CC BY.
+  - NICE CG140, CG151, NG234 and NG31 (nice.org.uk): the saved pages carry no licence text, so NICE's own reuse terms apply; short attributed quotes only, with the one NICE 20-30 mg starting line shown as printed.
+  - Indian government, court and news documents (no licence statement): ICMR-NCDIR NCRP 2020, MoHFW framework, NHM modules, ICMR DNAR guidelines and definitions, CBN gazette S.O. 1181(E), DGHS 2024 draft guidelines, the Supreme Court order of 24 January 2023 (cited to the Supreme Court; the saved copy was hosted by LiveLaw, which is not cited), the 11 March 2026 judgment (SC Observer copy), SCC Online, Oxford Human Rights Hub; short quotes.
+  - Wikipedia (CC BY-SA): one source in total.
+- Searched for and not obtained:
+  - NP-NCD Operational Guidelines 2023-2030 (mohfw.gov.in, main.mohfw.gov.in): 404; the NHM Training Modules NCDs 2025-26 and the MoHFW Operational Framework (aam.mohfw.gov.in) print the ages and intervals and were used.
+  - Supreme Court 2018 judgment: indiankanoon (Cloudflare challenge, not bypassed) and sci.gov.in (no response) not fetched; the 2023 order tabulates the 2018 paragraphs, with SC Observer and Vidhi.
+  - WHO IRIS PDFs: Bookshelf pages serve a captcha, so IRIS's public DSpace REST API was used (no bypass).
+  - GLOBOCAN: gco.iarc.fr main page did not load; the gco.iarc.who.int fact sheet PDF did. IARC list of classifications: the web page is script-built and the Vol 1-123 PDF columns were unreadable; the by-site PDF was used.
+  - ICMR advance directive guidance: none found. The ICMR DNAR consensus and the 2018 definitions were found and used.
+  - Karnofsky/ECOG: Europe PMC search returned no suitable open review; the ECOG-ACRIN page and Wikipedia were used (they agree).
+  - WHO pain guideline for children: the 2012 guideline was retracted (IRIS note quoted); the 2020 chronic pain in children guideline is saved but not summarised. NICE NG142: not read.
+  - The 286-page March 2026 judgment was read in its operative parts and CANH section, not in full.
+- Independence: all StatPearls chapters = one source; all Wikipedia articles = one source. One-source items are attributed on the pages.
+- Disagreements shown: GLOBOCAN 2024 against NCRP 2020 (totals, leading sites in men); NCRP prints two breast projections for 2025, 238,908 (Table 14.1 and the executive summary) and 232,832 (Table 14.2, broad site groups), unexplained, and only 238,908 is stated; StatPearls "probable human carcinogen" for S. haematobium against the Lancet Oncol 2026 Group 1 list; StatPearls Lynch risk 80%/60% in the summary against 50-80%/25-60% in the text; fever and neutropenia definitions (StatPearls 38.3, or 38.0 for 1 h, with ANC <1500; NICE >38 with ANC <=500); hypercalcaemia bands (10-12 and 12-14 overlap at exactly 12; Wikipedia normal 8.8-10.7; severe ">14" with Wikipedia also giving 15-16 as the emergency level); PSA fixed 4 ng/mL against age-specific limits; India VIA every 5 years against WHO 3-yearly VIA and 5-10-yearly HPV testing; Cochrane PSA 2013 against 2026; mammography annual (ACR/SBI) against biennial (USPSTF); HPV vaccination age 9-14 against 14; lung screening 2013 USPSTF shown as superseded by 2021; WHO analgesic ladder (an educational tool, not a strict protocol) against StatPearls' fourth step; NDPS essential narcotic drugs (Wikipedia names three, IAPSM six; the gazette lists six and the page follows it); 2018 judgment date 9 March 2018 (from the 2023 order).
+- Schematic drawings: the 12b natural-history stage drawing and the 12a allele drawing. The calcium tool applies StatPearls' mg/dL bands to the albumin-corrected value (the source does not say corrected or total), and the page says so.
+- Independent review 2026-12-08, fixed (105 new quotes in the sheet's fix round); the sheet is 681 quotes.
