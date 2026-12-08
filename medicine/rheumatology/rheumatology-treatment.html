@@ -1,0 +1,355 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<script>try{if(localStorage.getItem("neetpg-theme")==="dark")document.documentElement.dataset.theme="dark"}catch(e){}</script>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Rheumatology Treatment: RA Treat-to-Target and DMARDs, Gout Flares and Urate Lowering, SLE and Drug Monitoring</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="../assets/med.css">
+<style>
+/* tokens from med.css with their site meanings: --accent (selection), --clin (warning), neutrals. No new tokens. */
+svg.sch .st{fill:var(--bg);stroke:var(--line);stroke-width:1.2}
+svg.sch .st.on{stroke:var(--accent);stroke-width:2.6}
+svg.sch .bar{fill:var(--line);stroke:var(--muted);stroke-width:1}
+svg.sch .bar.on{fill:var(--bg);stroke:var(--accent);stroke-width:2}
+svg.sch .cur{stroke:var(--mark);stroke-width:2;stroke-dasharray:4 3;fill:none}
+table.t tr.hit td{background:var(--bg);font-weight:600;box-shadow:inset 3px 0 0 var(--accent)}
+.ans.warn{border-color:var(--clin)}
+.crit{display:flex;flex-direction:column;gap:6px;font-size:13.5px}
+.crit label{display:flex;gap:8px;align-items:flex-start;cursor:pointer}
+.crit input{margin-top:3px}
+</style>
+</head>
+<body>
+<div class="wrap">
+<nav class="back"><a href="../index.html">← General Medicine</a> <span class="muted">· Module 08: Rheumatology · <a href="joint-pain-approach.html">Joint pain approach</a> · <a href="rheumatology-tests.html">Tests and imaging</a> · <span aria-current="page">Treatment</span></span></nav>
+
+<header class="stack">
+  <h1>Rheumatology Treatment: RA Treat-to-Target and DMARDs, Gout Flares and Urate Lowering, SLE and Drug Monitoring</h1>
+  <p class="lede" id="lede"></p>
+  <nav class="jump" aria-label="On this page"><span class="muted">On this page:</span> <a href="#h-ra">RA strategy</a> <a href="#h-drug">DMARD classes</a> <a href="#h-pain">Pain relief</a> <a href="#h-gout">Gout flare</a> <a href="#h-ult">Urate lowering</a> <a href="#h-sle">SLE</a> <a href="#h-oth">Other diseases</a> <a href="#h-mon">Monitoring</a></nav>
+</header>
+
+<section class="block panel" aria-labelledby="h-ra">
+  <h2 id="h-ra">Rheumatoid arthritis: treat to target (GM7.15, 7.17)</h2>
+  <div class="prose" id="ra-intro"></div>
+  <div class="step" id="ra-step"></div>
+  <div class="two">
+    <div class="schbox"><svg class="fig sch" id="ra-svg" viewBox="0 0 520 280" role="img" aria-label="Schematic of the EULAR 2022 rheumatoid arthritis treatment steps from DMARD start to dose reduction"></svg></div>
+    <div class="prose find" id="ra-find" aria-live="polite"></div>
+  </div>
+  <h3>Is it time to change treatment?</h3>
+  <div class="sliders" id="tt-sl"></div>
+  <div class="chips" id="tt-chips" aria-label="Response"></div>
+  <div class="schbox"><svg class="fig sch" id="tt-svg" viewBox="0 0 520 110" role="img" aria-label="Time line of months 0 to 12 after starting treatment with the 3 and 6 month review points"></svg></div>
+  <div class="ans prose" id="tt-out" aria-live="polite"></div>
+  <p class="muted" id="ra-note"></p>
+</section>
+
+<section class="block panel" aria-labelledby="h-drug">
+  <h2 id="h-drug">Biologic and targeted drugs and what each blocks (GM7.18)</h2>
+  <div class="prose" id="dr-intro"></div>
+  <div class="scroll"><table id="dr-table"></table></div>
+  <p class="muted" id="dr-note"></p>
+</section>
+
+<section class="block panel" aria-labelledby="h-pain">
+  <h2 id="h-pain">Relieving joint pain: NSAIDs and glucocorticoids (GM7.16)</h2>
+  <div class="prose" id="pn-intro"></div>
+  <div class="chips" id="pn-chips" aria-label="Drug"></div>
+  <div class="ans prose" id="pn-out" aria-live="polite"></div>
+  <p class="muted" id="pn-note"></p>
+</section>
+
+<section class="block panel" aria-labelledby="h-gout">
+  <h2 id="h-gout">Acute gout flare (GM7.16)</h2>
+  <div class="prose" id="gf-intro"></div>
+  <div class="q"><div class="qt">The patient</div><div class="chips" id="gf-chips" aria-label="Patient situation"></div></div>
+  <div class="ans prose" id="gf-out" aria-live="polite"></div>
+  <p class="muted" id="gf-note"></p>
+</section>
+
+<section class="block panel" aria-labelledby="h-ult">
+  <h2 id="h-ult">Urate-lowering therapy: who, which drug, what target (GM7.16)</h2>
+  <div class="prose" id="ul-intro"></div>
+  <h3>Who needs it?</h3>
+  <div class="chips" id="ul-chips" aria-label="Scenario"></div>
+  <div class="ans prose" id="ul-out" aria-live="polite"></div>
+  <h3>Is the target reached?</h3>
+  <div class="sliders" id="ut-sl"></div>
+  <div class="chips" id="ut-chips" aria-label="Gout severity"></div>
+  <div class="schbox"><svg class="fig sch" id="ut-svg" viewBox="0 0 520 130" role="img" aria-label="Scale of serum urate from 2 to 10 milligrams per decilitre with the 3, 5 and 6 target marks"></svg></div>
+  <div class="ans prose" id="ut-out" aria-live="polite"></div>
+  <h3>Before allopurinol: HLA-B*5801</h3>
+  <div class="chips" id="hl-chips" aria-label="Ancestry"></div>
+  <div class="ans prose" id="hl-out" aria-live="polite"></div>
+  <p class="muted" id="ul-note"></p>
+</section>
+
+<section class="block panel" aria-labelledby="h-sle">
+  <h2 id="h-sle">Systemic lupus erythematosus: treatment principles (GM7.17)</h2>
+  <div class="prose" id="sl-intro"></div>
+  <div class="chips" id="sl-chips" aria-label="Problem"></div>
+  <div class="ans prose" id="sl-out" aria-live="polite"></div>
+  <h3>Hydroxychloroquine and body weight</h3>
+  <div class="sliders" id="hq-sl"></div>
+  <div class="ans prose" id="hq-out" aria-live="polite"></div>
+  <p class="muted" id="sl-note"></p>
+</section>
+
+<section class="block panel" aria-labelledby="h-oth">
+  <h2 id="h-oth">Beyond RA, gout and SLE: other systemic diseases (GM7.17)</h2>
+  <div class="prose" id="ot-intro"></div>
+  <div class="chips" id="ot-chips" aria-label="Disease"></div>
+  <div class="ans prose" id="ot-out" aria-live="polite"></div>
+  <p class="muted" id="ot-note"></p>
+</section>
+
+<section class="block panel" aria-labelledby="h-mon">
+  <h2 id="h-mon">Monitoring essentials (GM7.20 knowledge)</h2>
+  <div class="prose" id="mo-intro"></div>
+  <div class="scroll"><table id="mo-table"></table></div>
+  <h3>Hydroxychloroquine eye monitoring: is it due?</h3>
+  <div class="sliders" id="ey-sl"></div>
+  <div class="crit" id="ey-ch"></div>
+  <div class="ans prose" id="ey-out" aria-live="polite"></div>
+  <p class="muted" id="mo-note"></p>
+</section>
+
+<footer>
+  <p id="based"></p>
+  <p id="models"></p>
+</footer>
+<!-- feedback -->
+<p class="feedback" style="margin:18px 0 0;padding:12px 14px;border:1px solid var(--line,#ccd);border-radius:10px;font-size:14px;line-height:1.5;color:var(--muted,#556)">Spotted a mistake, or something unclear? <a href="https://github.com/madyarc/neet-pg/issues/new?template=feedback.yml&amp;title=%5BRheumatology%20Treatment%3A%20RA%20Treat-to-Target%20and%20DMARDs%2C%20Gout%20Flares%20and%20Urate%20Lowering%2C%20SLE%20and%20Drug%20Monitoring%5D%20&amp;page=https%3A%2F%2Fmadyarc.github.io%2Fneet-pg%2Fmedicine%2Frheumatology%2Frheumatology-treatment.html" target="_blank" rel="noopener"><b>Report it</b></a>: a short form on GitHub, with this page already filled in. No GitHub account? Sign up in a few seconds with your Google account. Signing in keeps out spam, and every report is checked against our sources, so your fix helps everyone. Reports are public: please don't include personal details.</p>
+<!-- /feedback -->
+</div>
+
+<script src="../assets/med.js"></script>
+<script>
+"use strict";
+/* ===================== DATA (sources-local/facts/fill-g08.md, Part C) ===================== */
+const LEDE = 'The EULAR 2022 strategy for rheumatoid arthritis with a review-point tool, what each DMARD class blocks, the cautions with NSAIDs and glucocorticoids, gout flare treatment and urate lowering with the ACR 2020 and EULAR 2016 targets side by side (and HLA-B*5801 before allopurinol), the EULAR 2023 principles for lupus, and the monitoring essentials from dated guidelines. Doses appear only as a named, dated guideline prints them, "as printed, not an order". Where guidelines differ, both are shown.';
+
+const RA_INTRO = '<p>EULAR 2022 (Smolen et al., Ann Rheum Dis 2023) has 5 overarching principles and 11 recommendations. Its glossary: low-dose glucocorticoid means under 7.5 mg/day prednisone equivalent; short-term means up to 3 months; remission is the ACR-EULAR definition. Step through the strategy.</p>';
+const RA = [
+  ['Start and aim', ['DMARD at diagnosis;', 'aim: remission', 'or low activity'],
+   '<p><b>EULAR 2022 recommendations 1 to 3.</b> (1) Therapy with DMARDs should be started as soon as the diagnosis of RA is made. (2) Treatment should aim at a target of sustained remission or low disease activity in every patient. (3) Monitoring should be frequent in active disease, every 1 to 3 months; if there is no improvement by at most 3 months, or the target has not been reached by 6 months, therapy should be adjusted. The principles add that rheumatologists should primarily care for patients with RA, and treatment is a shared decision.</p>'],
+  ['Methotrexate first', ['MTX in first strategy;', 'else leflunomide', 'or sulfasalazine'],
+   '<p><b>EULAR 2022 recommendations 4 and 5.</b> MTX should be part of the first treatment strategy. In patients with a contraindication to MTX (or early intolerance), leflunomide or sulfasalazine should be considered as part of the first treatment strategy. <b>ACR 2021</b> agrees: methotrexate is strongly recommended over hydroxychloroquine or sulfasalazine, and over bDMARD or tsDMARD monotherapy, for DMARD-naive patients with moderate-to-high disease activity, and conditionally over leflunomide and over dual or triple csDMARD therapy.</p>'],
+  ['Short-term steroid', ['Glucocorticoids when', 'starting or changing', 'csDMARDs; taper fast'],
+   '<p><b>EULAR 2022 recommendation 6.</b> Short-term glucocorticoids should be considered when initiating or changing csDMARDs, in different dose regimens and routes of administration, but tapered and discontinued as rapidly as clinically feasible. <b>ACR 2021 differs:</b> initiating a csDMARD without short-term (under 3 months) glucocorticoids is conditionally recommended over initiating it with them, and initiating without longer-term (3 months or more) glucocorticoids is strongly recommended; the guideline cites the frequent difficulty of tapering and the long-term risks of infection, osteoporosis and cardiovascular disease. <b>APLAR 2024 (Asia-Pacific; a regional third view):</b> oral glucocorticoids may be considered as bridging therapy together with csDMARDs at under 7.5 mg/day prednisolone or equivalent, tapered and stopped as soon as possible.</p>'],
+  ['Target missed', ['No poor factors:', 'another csDMARD;', 'poor factors: add bDMARD'],
+   '<p><b>EULAR 2022 recommendations 7 and 8.</b> If the target is not achieved with the first csDMARD strategy: without poor prognostic factors, other csDMARDs should be considered; with poor prognostic factors, a bDMARD should be added, and JAK inhibitors may be considered but pertinent risk factors must be taken into account. Poor prognostic factors (glossary): persistently moderate or high disease activity despite csDMARD therapy, high acute phase reactants, high swollen joint count, RF and/or ACPA especially at high levels, early erosions, failure of 2 or more csDMARDs.</p>'],
+  ['Combine with csDMARD', ['bDMARD or tsDMARD', 'together with a csDMARD;', 'IL-6 route if none'],
+   '<p><b>EULAR 2022 recommendation 9.</b> bDMARDs and tsDMARDs should be combined with a csDMARD; in patients who cannot use csDMARDs as comedication, IL-6 pathway inhibitors and tsDMARDs may have some advantages compared with other bDMARDs.</p>'],
+  ['If it fails', ['Another bDMARD or', 'tsDMARD; a second TNF or', 'IL-6 inhibitor is allowed'],
+   '<p><b>EULAR 2022 recommendation 10.</b> If a bDMARD or tsDMARD has failed, treatment with another bDMARD or tsDMARD should be considered; if one TNF or IL-6 receptor inhibitor therapy has failed, patients may receive an agent with another mode of action or a second TNF or IL-6R inhibitor.</p>'],
+  ['Taper', ['Steroid stopped and', 'sustained remission:', 'DMARD dose reduction'],
+   '<p><b>EULAR 2022 recommendation 11.</b> After glucocorticoids have been discontinued and a patient is in sustained remission (ACR-EULAR remission for 6 months or more), dose reduction of DMARDs may be considered.</p>']
+];
+const RA_NOTE = 'EULAR 2022 recommendations 1 to 5, 7 and 9 are unchanged from 2019. The JAK-inhibitor risk factors EULAR lists are age over 65, current or past smoking, other cardiovascular risk factors, other malignancy risk factors and thromboembolic risk factors. No doses are given on this page for RA drugs.';
+const TT_CHIPS = [['t', 'Target reached (remission or low activity)'], ['i', 'Improving, target not yet reached'], ['n', 'No improvement']];
+
+const DR_INTRO = '<p>Drug classes as EULAR 2022 names them (glossary), with the target each acts on from the second source shown. "cs" is conventional synthetic, "b" biologic, "ts" targeted synthetic.</p>';
+const DR_ROWS = [
+  ['csDMARD', 'Methotrexate, leflunomide, sulfasalazine, hydroxychloroquine', 'Methotrexate blocks the body\'s use of folic acid (Wikipedia)'],
+  ['bDMARD: TNF inhibitor', 'Adalimumab, certolizumab, etanercept, golimumab, infliximab', 'Tumour necrosis factor: adalimumab binds and inhibits TNF; etanercept acts as a TNF inhibitor (Wikipedia)'],
+  ['bDMARD: IL-6 receptor inhibitor', 'Sarilumab, tocilizumab', 'Tocilizumab is an antibody against the IL-6 receptor, binding soluble and membrane-bound receptor so IL-6 cannot act (Wikipedia)'],
+  ['bDMARD: co-stimulation inhibitor', 'Abatacept', 'A fusion protein of IgG1 Fc with the extracellular domain of CTLA-4; binds CD80 and CD86 and prevents the second signal (Wikipedia)'],
+  ['bDMARD: anti-B-cell (CD20)', 'Rituximab', 'A chimeric antibody against CD20 on B cells; binding triggers cell death (Wikipedia)'],
+  ['tsDMARD: JAK inhibitor', 'Baricitinib, filgotinib, tofacitinib, upadacitinib', 'Janus kinase: tofacitinib inhibits JAK1 and JAK3, baricitinib JAK1 and JAK2, interfering with JAK-STAT signalling (Wikipedia)']
+];
+const DR_NOTE = 'EULAR 2022 adds biosimilar DMARDs (currently for adalimumab, etanercept, infliximab and rituximab) and advises that if two drugs are equally appropriate for a patient the less costly be used. Safety: Wikipedia records a boxed warning for serious infections and malignancies with adalimumab; ACR 2021 cites safety concerns about JAK inhibitors released in early 2021 as a reason for methotrexate over tsDMARDs first line. NICE NG100 (2018, updated 2020) names oral methotrexate, leflunomide or sulfasalazine as first-line cDMARD monotherapy, ideally within 3 months of onset of persistent symptoms, and hydroxychloroquine as an alternative for mild or palindromic disease. Before a biologic: StatPearls (TNF inhibitors) advises testing for active or latent tuberculosis and hepatitis B and C before starting anti-TNF agents; StatPearls (Biologic Response Modifiers) lists past TB history, tuberculin skin test, chest X-ray and a TB interferon test. APLAR 2024 (Asia-Pacific RA recommendations, statement 12): screening and management of tuberculosis, hepatitis B and hepatitis C are recommended before starting any DMARD, following national guidelines; APLAR also notes that infection risk is of particular relevance to rheumatologists in the Asia-Pacific region, given the high prevalence of tuberculosis and hepatitis in some countries.';
+
+const PN_INTRO = '<p>Pick a drug. Joint pain relief is symptomatic; the disease-modifying drugs above and the urate-lowering drugs below change the course.</p>';
+const PN = {
+  nsaid: ['NSAIDs', '<p><b>How they work and their cautions.</b> StatPearls: NSAIDs inhibit prostaglandin synthesis; COX-1 maintains the gastric lining, kidney function and platelet aggregation. They have well-known adverse effects on the gastric mucosa, kidney, cardiovascular, hepatic and haematological systems. Inhibition of renal prostaglandins lowers glomerular filtration, which matters most when renal function is already reduced. COX-2 selective NSAIDs are a lower gastrointestinal-risk alternative (StatPearls). NICE NG219 (2022): consider adding a proton pump inhibitor for people with gout taking an NSAID for a flare. EULAR 2016: colchicine and NSAIDs should be avoided in severe renal impairment.</p>'],
+  gc: ['Glucocorticoids', '<p><b>Use and cautions.</b> StatPearls: adverse effects are common with high doses or long courses and include immunosuppression, osteoporosis and glucose intolerance. In RA, EULAR 2022 limits them to short-term use when starting or changing csDMARDs (low dose is under 7.5 mg/day prednisone equivalent; short-term up to 3 months) while ACR 2021 conditionally prefers starting a csDMARD without short-term glucocorticoids and strongly prefers it without courses of 3 months or more. For gout flares they are a first-line option (below). In SLE, EULAR 2023 reduces them to 5 mg/day or less prednisone equivalent and withdraws them when possible.</p>'],
+  intra: ['Joint injection', '<p><b>Cautions.</b> Wikipedia (Arthrocentesis): corticosteroid may be injected into the joint for pain and inflammation, but sepsis must be ruled out first because injecting may worsen a joint infection. EULAR 2016 lists articular aspiration and injection of corticosteroids among first-line options for a gout flare.</p>']
+};
+const PN_NOTE = 'StatPearls chapters are paraphrased (CC BY-NC-ND). No analgesic or steroid doses are given here except the printed gout and SLE ones in their sections.';
+
+const GF_INTRO = '<p>EULAR 2016 and ACR 2020 both treat a gout flare as early as possible with colchicine, an NSAID or a glucocorticoid; NICE NG219 (2022) agrees. Pick the situation. Doses are as printed, not an order.</p>';
+const GF = [['ok', 'No contraindication to the first-line drugs'], ['ren', 'Severe renal impairment'], ['inh', 'On cyclosporin or clarithromycin (strong P-gp or CYP3A4 inhibitor)'], ['po', 'Cannot take tablets by mouth'], ['fail', 'First-line drugs contraindicated, not tolerated or ineffective']];
+const GF_TXT = {
+  ok: '<p><b>First line, any of:</b> colchicine, an NSAID (with a proton pump inhibitor if appropriate), or a glucocorticoid. <b>EULAR 2016:</b> colchicine within 12 hours of flare onset, loading 1 mg then 0.5 mg 1 hour later on day 1; or oral prednisolone-equivalent 30 to 35 mg/day for 3 to 5 days; or articular aspiration and corticosteroid injection. <b>ACR 2020:</b> colchicine, NSAIDs or glucocorticoids (oral, intra-articular or intramuscular) strongly recommended over IL-1 inhibitors or ACTH; for colchicine, low dose over high dose, citing the FDA-approved 1.2 mg followed by 0.6 mg an hour later. <b>NICE NG219:</b> an NSAID, colchicine or a short course of oral corticosteroid, by comorbidities, co-prescriptions and preferences. Choice depends on contraindications, past experience, time since onset and the joints involved (EULAR).</p>',
+  ren: '<p><b>Avoid colchicine and NSAIDs.</b> EULAR 2016: colchicine and NSAIDs should be avoided in patients with severe renal impairment (GFR under 30 mL/min for colchicine, as its text states). That leaves a glucocorticoid by mouth or by joint injection among the first-line options.</p>',
+  inh: '<p><b>Do not give colchicine.</b> EULAR 2016: colchicine should not be given to patients receiving strong P-glycoprotein and/or CYP3A4 inhibitors such as cyclosporin or clarithromycin (ketoconazole and ritonavir are also named in its figure), because they raise colchicine plasma levels and the risk of serious side effects.</p>',
+  po: '<p><b>Parenteral or intra-articular steroid.</b> ACR 2020: glucocorticoids by intramuscular, intravenous or intra-articular route are strongly recommended over IL-1 inhibitors or ACTH for patients unable to take oral medication.</p>',
+  fail: '<p><b>IL-1 blockade.</b> EULAR 2016: in patients with frequent flares and contraindications to colchicine, NSAIDs and corticosteroids, IL-1 blockers should be considered; current infection is a contraindication. ACR 2020: an IL-1 inhibitor is conditionally recommended when the other drugs are ineffective, poorly tolerated or contraindicated. NICE NG219: do not offer an IL-1 inhibitor unless NSAIDs, colchicine and corticosteroids are contraindicated, not tolerated or ineffective, and refer to rheumatology first.</p>'
+};
+const GF_NOTE = 'EULAR gout recommendations 2016 (Richette et al., Ann Rheum Dis 2017), ACR gout guideline 2020 (FitzGerald et al., Arthritis Care Res 2020, PMC10563586), NICE NG219 (2022). The two colchicine regimens differ (1 mg then 0.5 mg; 1.2 mg then 0.6 mg). StatPearls (Monoarticular Arthritis) says NSAIDs, colchicine and corticosteroids are equally effective in gout and pseudogout flares.';
+
+const UL_INTRO = '<p>ACR 2020 and EULAR 2016 differ on when to start. Pick the scenario to see each. Then test a urate value against the targets. All units: mg/dL, with the printed µmol/L where a guideline gives one.</p>';
+const UL = [['rec', 'Two or more flares a year'], ['tophi', 'Tophi or radiographic damage from gout'], ['first_c', 'First flare, with CKD stage 3 or worse, urate over 9 mg/dL, or urolithiasis'], ['first', 'First flare, none of those'], ['few', 'More than one flare but fewer than 2 a year'], ['young', 'First presentation under 40, or urate over 8 mg/dL']];
+const UL_TXT = {
+  rec: ['<b>ACR 2020:</b> for frequent gout flares (2 or more a year) initiating ULT over no ULT is strongly recommended.', '<b>EULAR 2016:</b> ULT is indicated in all patients with recurrent flares, tophi, urate arthropathy and/or renal stones.'],
+  tophi: ['<b>ACR 2020:</b> ULT is strongly recommended for all patients with tophaceous gout or radiographic damage due to gout.', '<b>EULAR 2016:</b> indicated in patients with tophi or urate arthropathy.'],
+  first_c: ['<b>ACR 2020:</b> for a first flare with CKD stage 3 or worse, urate over 9 mg/dL or urolithiasis, initiating ULT is conditionally recommended.', '<b>EULAR 2016:</b> initiation is recommended close to the time of first diagnosis in patients with renal impairment or a very high urate (over 8 mg/dL).'],
+  first: ['<b>ACR 2020:</b> initiating ULT is conditionally recommended against after a first flare.', '<b>EULAR 2016:</b> ULT should be considered and discussed with every patient with a definite diagnosis from the first presentation.'],
+  few: ['<b>ACR 2020:</b> initiating ULT is conditionally recommended for patients who have had more than one flare but fewer than 2 a year.', '<b>EULAR 2016:</b> recurrent flares are an indication for ULT (the saved EULAR text does not put a number on it; ACR defines frequent as 2 or more a year).'],
+  young: ['<b>ACR 2020:</b> no age rule was found in the saved ACR statements; its first-flare condition is urate over 9 mg/dL (with CKD stage 3 or worse or urolithiasis as alternatives).', '<b>EULAR 2016:</b> initiation is recommended close to the time of first diagnosis if the patient presents young (under 40) or with a very high urate (over 8 mg/dL) and/or comorbidities.']
+};
+const UT_CH = [['n', 'Gout without tophi, chronic arthropathy or frequent attacks'], ['s', 'Severe gout (tophi, chronic arthropathy, frequent attacks)']];
+const HL = {
+  sea: ['Southeast Asian descent, or African American', '<p><b>ACR 2020:</b> testing for HLA-B*5801 before starting allopurinol is conditionally recommended for patients of Southeast Asian descent (for example Han Chinese, Korean, Thai) and for African American patients. StatPearls: allopurinol hypersensitivity syndrome occurs in about 1 in 1,000 users overall, with 20% to 25% mortality (Stevens-Johnson syndrome, toxic epidermal necrolysis, vasculitis, hepatocellular and acute kidney injury, fever, eosinophilia); patients of Korean, Han Chinese and Thai descent who carry HLA-B*5801 are at very high risk. Hong Kong Society of Rheumatology 2023 consensus: allopurinol should be avoided in patients who test positive for HLA-B*5801.</p>'],
+  oth: ['Other ancestry', '<p><b>ACR 2020:</b> universal testing before starting allopurinol is conditionally recommended against in patients of other ethnic or racial background. <b>EULAR 2016</b> did not mention systematic HLA-B*5801 screening, and its research agenda lists the cost-utility of testing in patients not of Asian descent.</p><p><b>Indian data:</b> Sahana et al. (Clin Transl Sci 2022, IndiGen whole genomes) report HLA-B*58:01 in the Indian population (printed as "3.7% ... (IndiGen: 0.37)"), higher in South Indian states; ACR 2020 does not name South Asians among the groups to test, and there is no Indian guideline on testing.</p>'],
+  both: ['Starting dose either way', '<p>ACR 2020: allopurinol is the preferred first-line ULT, started at 100 mg/day or less (lower in CKD) and titrated to target, which also lowers risk. EULAR 2016: start at 100 mg/day and increase by 100 mg every 2 to 4 weeks if required. As printed, not an order. EULAR 2016: in renal impairment the allopurinol maximum dose should be adjusted to creatinine clearance. Febuxostat: ACR 2020 conditionally recommends switching to another urate-lowering drug for patients on febuxostat with a history of cardiovascular disease or a new cardiovascular event, and cites the FDA boxed warning; NICE NG219 offers allopurinol first line to people with major cardiovascular disease (previous myocardial infarction or stroke, or unstable angina). ACR 2020 also starts febuxostat low (40 mg/day or less). ACR 2020 conditionally recommends starting ULT during a flare, when it is indicated, rather than waiting.</p>']
+};
+const UL_NOTE = 'ACR 2020 and EULAR 2016 both advise a treat-to-target approach; ACR 2020 strongly recommends anti-inflammatory prophylaxis (colchicine, an NSAID or prednisone/prednisolone) when starting ULT, continued for 3 to 6 months rather than less, and longer if flares continue; EULAR 2016 prophylaxis for the first 6 months (colchicine 0.5 to 1 mg/day, reduced in renal impairment, as printed). ACR 2020 prefers allopurinol or febuxostat over probenecid and strongly recommends a xanthine oxidase inhibitor over probenecid in CKD stage 3 or worse; EULAR 2016 advises switching to febuxostat or a uricosuric, or combining, if the target is not reached on allopurinol. NICE NG219: allopurinol or febuxostat first line. EULAR prints the units as "360 mmol/L" and "300 mmol/L"; the figures are µmol/L (NICE: 360 micromol/litre = 6 mg/dl).';
+
+const SL_INTRO = '<p>EULAR 2023 (Fanouriakis et al., Ann Rheum Dis 2024) has 5 overarching principles and recommendations by problem. Hydroxychloroquine is recommended for all patients unless contraindicated.</p>';
+const SL = {
+  all: ['Everyone', '<p><b>Recommendation 1.</b> Hydroxychloroquine is recommended for all patients, unless contraindicated, at a target dose of 5 mg/kg real body weight/day, individualised on the risk of flare and retinal toxicity. <b>Principles:</b> multidisciplinary, individualised management with shared decision-making; disease activity assessed at each visit and organ damage at least annually; non-drug measures (sun protection, smoking cessation, healthy diet, exercise, bone health); early diagnosis, regular screening for organ involvement (especially nephritis) and treatment aiming at remission or low activity.</p>'],
+  gc: ['Glucocorticoids', '<p><b>Recommendation 2.</b> Glucocorticoids, if needed, are dosed by the type and severity of organ involvement and reduced to a maintenance dose of 5 mg/day or less prednisone equivalent and, when possible, withdrawn; in moderate-to-severe disease, intravenous methylprednisolone pulses (125 to 1000 mg/day for 1 to 3 days) can be considered. As printed, not an order.</p>'],
+  add: ['Not responding', '<p><b>Recommendation 3.</b> If HCQ (alone or with glucocorticoids) does not control disease, or the glucocorticoid cannot be reduced to a dose acceptable for chronic use, consider adding immunomodulating or immunosuppressive agents (methotrexate, azathioprine or mycophenolate) and/or biological agents (belimumab or anifrolumab).</p>'],
+  org: ['Organ- or life-threatening', '<p><b>Recommendation 4.</b> Intravenous cyclophosphamide should be considered; in refractory cases rituximab may be considered.</p>'],
+  skin: ['Skin disease', '<p><b>Recommendation 5.</b> Topical agents (glucocorticoids, calcineurin inhibitors), antimalarials (hydroxychloroquine, chloroquine) and/or systemic glucocorticoids as needed; methotrexate, mycophenolate, anifrolumab or belimumab as second line.</p>']
+};
+const SL_NOTE = 'EULAR recommendations for the management of SLE 2023 update (Ann Rheum Dis 2024;83:15-29). The BSR 2026 SLE guideline (Rheumatology 2026) also exists; it was saved but not used for statements here. Weight-based figures follow the guideline text; confirm doses in the current formulary. EULAR 2023: kidney disease, pre-existing macular or retinal disease and tamoxifen use call for closer ophthalmological follow-up.';
+
+const OT_INTRO = '<p>RA, gout and lupus are not the only systemic rheumatic diseases an examiner may ask about. Pick a disease to see what a named, dated guideline recommends. Each is labelled US or UK where it is; none is Indian. Recommendations are as printed, not an order, and no doses are given.</p>';
+const OT = {
+  psa: ['Psoriatic arthritis', '<p><b>EULAR 2023 (Gossec et al., Ann Rheum Dis 2024; European).</b> NSAIDs alone only for mild disease and in the short term; oral glucocorticoids are not recommended. In polyarthritis, or mono- or oligoarthritis with poor prognostic factors, start a csDMARD rapidly, with methotrexate preferred when skin involvement is relevant; if the target is not reached, a bDMARD should be started. For clinically relevant axial disease with an insufficient response to NSAIDs, an IL-17A inhibitor, a TNF inhibitor, an IL-17A/F inhibitor or a JAK inhibitor should be considered.</p>'],
+  axspa: ['Axial spondyloarthritis (ankylosing spondylitis)', '<p><b>ACR/SAA/SPARTAN 2019 (Ward et al.; US).</b> In active ankylosing spondylitis, NSAIDs are strongly recommended over none, and continuous NSAID use is conditionally recommended over on-demand use. If the disease stays active despite NSAIDs, a TNF inhibitor is strongly recommended over none, and systemic glucocorticoids are strongly recommended against. Recommendations for non-radiographic axial SpA are similar.</p>'],
+  aav: ['ANCA-associated vasculitis (GPA, MPA)', '<p><b>ACR/Vasculitis Foundation 2021 (Chung et al.; US).</b> For active severe granulomatosis with polyangiitis (GPA) or microscopic polyangiitis (MPA), rituximab is conditionally recommended over cyclophosphamide for remission induction, with a reduced-dose rather than a standard-dose glucocorticoid regimen. For active non-severe GPA, methotrexate is conditionally recommended over cyclophosphamide or rituximab. All the recommendations are conditional.</p>'],
+  gca: ['Giant cell arteritis and Takayasu arteritis', '<p><b>ACR/Vasculitis Foundation 2021 (Maz et al.; US).</b> Giant cell arteritis: in newly diagnosed disease without cranial ischaemic manifestations, high-dose oral glucocorticoids are conditionally recommended over pulse intravenous glucocorticoids; in newly diagnosed disease, oral glucocorticoids with tocilizumab are conditionally recommended over oral glucocorticoids alone. Takayasu arteritis: for newly active severe disease, high-dose rather than low-dose glucocorticoids.</p>'],
+  myo: ['Idiopathic inflammatory myositis', '<p><b>BSR 2022 (Oldroyd et al.; UK).</b> High-dose glucocorticoids for active muscle inflammation at induction, tapered by clinical response; DMARDs to reduce muscle inflammation, achieve remission and reduce the steroid burden; intravenous immunoglobulin should be considered for severe or refractory muscle inflammation.</p>'],
+  ssc: ['Systemic sclerosis', '<p><b>EULAR/EUSTAR recommendations, as summarised by Pavlov-Dolijanovic et al. (J Clin Med 2025).</b> The EULAR 2023 update itself was not open, so these are the older versions that paper describes: dihydropyridine calcium-channel blockers as first-line therapy for Raynaud phenomenon, ACE inhibitors for scleroderma renal crisis, methotrexate may be considered for the skin disease of early diffuse SSc, and glucocorticoids are not recommended for SSc.</p>'],
+  sjo: ['Sjögren disease', '<p><b>StatPearls (one source; paraphrased).</b> Systemic treatment is generally unnecessary for isolated dry eye or dry mouth. For moderate to severe extraglandular manifestations, glucocorticoids, hydroxychloroquine and steroid-sparing immunosuppressants (methotrexate, azathioprine, mycophenolate mofetil or leflunomide) may be used, and rituximab or cyclophosphamide occasionally. No clear consensus exists on the superior approach.</p>']
+};
+const OT_NOTE = 'EULAR 2023 PsA (CC BY-NC); ACR 2019 axial SpA and ACR/VF 2021 vasculitis guidelines (US, author manuscripts); BSR 2022 myositis (UK). Systemic sclerosis is reported through a secondary source because EULAR 2023 is not open. Sjögren disease rests on one StatPearls chapter. No Indian guideline for these diseases is openly available.';
+
+const MO_ROWS = [
+  ['Any new csDMARD, at start', 'Weight and laboratory evaluation: full blood count, renal function, ALT/AST, albumin; others if relevant to the drug (BSR 2025, rec 5). Test for latent tuberculosis in those at increased risk; screen adults for hepatitis B, C and HIV (except HCQ/mepacrine) (BSR 2025).'],
+  ['Methotrexate: dosing', 'Make sure the patient can comply with once-weekly dosing; an agreed day of the week; folic acid at a minimum of 5 mg once weekly, not on the day of methotrexate (BSR 2025). Contraindicated in pregnancy (teratogenic; contraception needed) and breastfeeding, and in RA with chronic liver disease, cirrhosis, alcoholic hepatitis or active alcohol use disorder (StatPearls). BSR 2025 renal table footnote: for eGFR 10 to 30 the Renal Drug Database suggests a reduced dose, but the SmPC lists methotrexate as contraindicated, so prescribing should usually be avoided in that group. Starting dose: APLAR 2024, 7.5 to 15 mg once a week, escalated quickly to the maximum tolerated effective dose; StatPearls, 7.5 mg once weekly for RA. As printed, not an order.'],
+  ['Methotrexate: blood tests', 'Induction, no risk factors: FBC, electrolytes, renal function, ALT and/or AST and albumin at week 2, then monthly for the first 3 to 6 months. Maintenance, no risk factors: every 3 months (interval may be extended); more often with risk factors (BSR 2025). BSR 2017 (superseded; schedule as reproduced in a 2017 open review): every 2 weeks until a stable dose for 6 weeks, monthly for 3 months, then at least every 12 weeks.'],
+  ['Hydroxychloroquine: blood tests', 'No routine blood monitoring is required for HCQ (BSR 2025, as in 2017).'],
+  ['Hydroxychloroquine: eyes', 'BSR 2025: annual retinopathy monitoring for those who have taken HCQ the equivalent of 5 years or more; annual from 1 year in high-risk patients (tamoxifen, dose over 5 mg/kg actual body weight, eGFR under 60, prior chloroquine). RCOphth 2020: annual after 5 years; start at 1 year with risk factors; baseline testing no longer recommended. AAO 2016 (as described by BSR 2025 and open reviews): baseline examination within the first year, then annual screening from 5 years (from 1 year if high risk); the 2020 ACR/AAD/RDS/AAO joint statement likewise advises a baseline test and annual OCT and automated fields beginning no more than 5 years later, dose not above 5 mg/kg actual body weight (as summarised by Yusuf et al., Front Pharmacol 2023).']
+];
+const MO_NOTE = 'BSR csDMARD guideline 2025 (Rheumatology 2026), Royal College of Ophthalmologists 2020 revision (Eye 2021), AAO 2016 as described by BSR 2025 and by open reviews (Kalaw et al., Sci Rep 2023; Yusuf et al., Front Pharmacol 2023); the AAO text itself was not saved because the publisher blocked automated access. The UK guidance is British; India has no equivalent we could save. Exactly 5 years: BSR says "5 years or more"; the RCOphth table says "greater than 5 years" while its executive summary says "after five years of therapy".';
+
+const BASED = '<b>Based on:</b> EULAR recommendations for RA, 2022 update (Smolen et al., Ann Rheum Dis 2023); ACR guideline for RA 2021 (Fraenkel et al., Arthritis Care Res 2021, PMC9273041); EULAR gout recommendations 2016 (Richette et al., Ann Rheum Dis 2017); ACR gout guideline 2020 (FitzGerald et al., Arthritis Care Res 2020, PMC10563586); NICE NG219 (2022) and NG100 (2018, updated 2020); EULAR SLE recommendations 2023 (Fanouriakis et al., Ann Rheum Dis 2024); BSR csDMARD guideline 2025; Royal College of Ophthalmologists 2020; StatPearls (NSAIDs, Prednisone, Allopurinol; paraphrased); Wikipedia (Methotrexate, Adalimumab, Etanercept, Tocilizumab, Abatacept, Rituximab, Tofacitinib, Baricitinib, Arthrocentesis); APLAR RA recommendations 2024 (PMC13309519); Hong Kong Society of Rheumatology gout consensus 2023 (Clin Rheumatol 2023, PMC10345000); Sahana et al., Clin Transl Sci 2022 (PMC9010271); EULAR PsA 2023 (Gossec et al., PMC11103320); ACR/SAA/SPARTAN axial SpA 2019 (Ward et al., PMC6764882); ACR/Vasculitis Foundation 2021 guidelines for ANCA-associated vasculitis (Chung et al., PMC12327957) and for giant cell and Takayasu arteritis (Maz et al., PMC12344528); BSR myositis 2022 (Oldroyd et al., PMC9398208); Pavlov-Dolijanovic et al., J Clin Med 2025 (PMC12295422); Kalaw et al., Sci Rep 2023 (PMC10511627); Yusuf et al., Front Pharmacol 2023 (PMC10267834); King et al., 2017 (PMC5694500).';
+const MODELS = '<b>Models used:</b> the strategy and timeline drawings are schematic. The tools reproduce printed recommendations and are teaching aids, not prescribing tools. Doses are shown only as a named guideline prints them. Facts are checked against saved sources listed in sources-local/facts/fill-g08.md.';
+
+/* ===================== CODE ===================== */
+const {$, T} = Med;
+$('lede').innerHTML = LEDE; $('based').innerHTML = BASED; $('models').innerHTML = MODELS;
+$('ra-intro').innerHTML = RA_INTRO; $('ra-note').textContent = RA_NOTE; $('dr-intro').innerHTML = DR_INTRO; $('dr-note').textContent = DR_NOTE;
+$('pn-intro').innerHTML = PN_INTRO; $('pn-note').textContent = PN_NOTE; $('gf-intro').innerHTML = GF_INTRO; $('gf-note').textContent = GF_NOTE;
+$('ul-intro').innerHTML = UL_INTRO; $('ul-note').textContent = UL_NOTE; $('sl-intro').innerHTML = SL_INTRO; $('sl-note').textContent = SL_NOTE; $('mo-note').textContent = MO_NOTE; $('ot-intro').innerHTML = OT_INTRO; $('ot-note').textContent = OT_NOTE;
+$('mo-intro').innerHTML = '<p>What the dated guidelines say to check, and when. These are the saved guidelines\' schedules, not a substitute for local protocol.</p>';
+Med.table('dr-table', ['Class', 'Examples (EULAR 2022 glossary)', 'Target and basis'], DR_ROWS);
+Med.table('mo-table', ['Drug or moment', 'What the guideline says'], MO_ROWS);
+const sh = (cid, oid, D, start) => { const f = k => { $(oid).innerHTML = `<span class="big">${D[k][0]}</span>${D[k][1]}`; }; Med.toggles(cid, Object.entries(D).map(([k, v]) => [k, v[0]]), f, start); f(start); };
+sh('ot-chips', 'ot-out', OT, 'psa'); sh('pn-chips', 'pn-out', PN, 'nsaid'); sh('hl-chips', 'hl-out', HL, 'sea'); sh('sl-chips', 'sl-out', SL, 'all');
+
+/* ---- RA stepper ---- */
+const RS = {s: 0};
+const RPOS = [[10, 20], [185, 20], [360, 20], [10, 135], [185, 135], [360, 135]];
+function drawRa() {
+  let s = Med.DEFS;
+  const idx = RS.s;
+  RA.forEach((b, i) => {
+    const pos = i < 6 ? RPOS[i] : [185, 230]; if (i === 6) return;
+    const [x, y] = pos;
+    s += `<rect x="${x}" y="${y}" width="150" height="90" rx="8" class="st${i === idx ? ' on' : ''}"/>` + T(x + 75, y + 20, (i + 1) + '. ' + (i === 4 ? 'Combine + csDMARD' : b[0]), 'b', 'middle');
+    b[1].forEach((l, j) => { s += T(x + 75, y + 42 + j * 14, l, 's', 'middle'); });
+  });
+  s += `<rect x="185" y="232" width="150" height="20" rx="8" class="st${idx === 6 ? ' on' : ''}"/>` + T(260, 246, '7. Taper', 'b', 'middle') + T(260, 268, 'after sustained remission, at any step', 's', 'middle');
+  s += '<path class="flow" d="M162 65 L183 65"/><path class="flow" d="M337 65 L358 65"/><path class="flow" d="M435 112 L435 125 L85 125 L85 133"/><path class="flow" d="M162 180 L183 180"/><path class="flow" d="M337 180 L358 180"/><path class="flow" d="M260 225 L260 231"/>';
+  s += T(10, 12, 'Schematic: EULAR 2022 strategy in order', 'h', 'start');
+  $('ra-svg').innerHTML = s;
+  $('ra-find').innerHTML = RA[idx][2];
+}
+Med.stepper('ra-step', RA.map((b, i) => (i + 1) + ' ' + b[0]), drawRa, RS);
+
+/* ---- review point tool ---- */
+const TT = {m: 2, r: 'i'};
+function drawTt() {
+  const {m, r} = TT, xs = Med.scale(0, 12, 20, 500);
+  let s = '';
+  for (let t = 0; t <= 12; t += 2) s += `<path class="grid" d="M${xs(t).toFixed(1)} 20 L${xs(t).toFixed(1)} 60" />` + T(xs(t), 76, t, 's', 'middle');
+  s += T(500, 96, 'months after starting treatment', 's', 'end');
+  s += `<rect class="bar${m >= 3 ? ' on' : ''}" x="${xs(0).toFixed(1)}" y="28" width="${(xs(3) - xs(0)).toFixed(1)}" height="12" rx="3"/><rect class="bar${m >= 6 ? ' on' : ''}" x="${xs(3).toFixed(1)}" y="44" width="${(xs(6) - xs(3)).toFixed(1)}" height="12" rx="3"/>`;
+  s += `<path class="cur" d="M${xs(m).toFixed(1)} 18 L${xs(m).toFixed(1)} 62"/>`;
+  s += T(xs(3) + 6, 38, 'improvement by 3 months', 's', 'start') + T(xs(6) + 6, 54, 'target by 6 months', 's', 'start');
+  $('tt-svg').innerHTML = s;
+  let h, cls = '';
+  if (r === 'n' && m >= 3) { h = '<span class="big">Adjust therapy</span><p>EULAR 2022 recommendation 3: if there is no improvement by at most 3 months after the start of treatment, therapy should be adjusted. EULAR also says to aim for at least 50% improvement in disease activity within 3 months.</p>'; cls = ' warn'; }
+  else if (r !== 't' && m >= 6) { h = '<span class="big">Adjust therapy</span><p>EULAR 2022 recommendation 3: the target (remission in early disease, low activity in long-standing disease) should be reached by about 6 months; if not, therapy should be adjusted.</p>'; cls = ' warn'; }
+  else if (r === 't') h = '<span class="big">Target reached</span><p>Continue monitoring; recommendation 11 allows DMARD dose reduction only after glucocorticoids are stopped and remission is sustained (6 months or more).</p>';
+  else h = '<span class="big">Keep going and review</span><p>Before the 3-month and 6-month points EULAR does not call for a change; monitoring is frequent in active disease (every 1 to 3 months). EULAR warns against cycling drugs before these benchmarks or for incidental, transient flares unless safety demands a change.</p>';
+  if (m === 3) h += '<p>Exactly 3 months: "by at most 3 months" is met at 3, so no improvement at 3 months means adjust.</p>';
+  if (m === 6) h += '<p>Exactly 6 months: "by 6 months" is met at 6, so a missed target at 6 months means adjust.</p>';
+  $('tt-out').className = 'ans prose' + cls; $('tt-out').innerHTML = h;
+}
+Med.slider('tt-sl', {id: 'ttm', label: 'Months since starting', min: 0, max: 12, step: 1, value: 2, fmt: v => v + ' months'}, v => { TT.m = v; drawTt(); }).init();
+Med.toggles('tt-chips', TT_CHIPS, k => { TT.r = k; drawTt(); }, 'i'); drawTt();
+
+/* ---- gout flare ---- */
+Med.toggles('gf-chips', GF, k => { $('gf-out').innerHTML = GF_TXT[k]; }, 'ok'); $('gf-out').innerHTML = GF_TXT.ok;
+
+/* ---- ULT ---- */
+function showUl(k) { $('ul-out').innerHTML = '<p>' + UL_TXT[k][0] + '</p><p>' + UL_TXT[k][1] + '</p>'; }
+Med.toggles('ul-chips', UL, showUl, 'rec'); showUl('rec');
+const UT = {u: 7.0, sev: 'n'};
+function drawUt() {
+  const {u, sev} = UT, xs = Med.scale(2, 10, 20, 500);
+  let s = '';
+  for (let t = 2; t <= 10; t++) s += `<path class="grid" d="M${xs(t).toFixed(1)} 58 L${xs(t).toFixed(1)} 84" />` + T(xs(t), 100, t, 's', 'middle');
+  s += `<rect class="bar${u < 6 ? ' on' : ''}" x="${xs(2).toFixed(1)}" y="62" width="${(xs(6) - xs(2)).toFixed(1)}" height="14" rx="3"/>`;
+  [[3, 14, '&lt;3 not long term (EULAR)'], [5, 30, '&lt;5 severe (EULAR; NICE consider)'], [6, 46, '&lt;6 target']].forEach(([v, y, l]) => {
+    s += `<path class="flow" d="M${xs(v).toFixed(1)} ${y + 4} L${xs(v).toFixed(1)} 84" style="marker-end:none"/>` + T(xs(v) + 5, y + 2, l, 's', 'start');
+  });
+  s += `<path class="cur" d="M${xs(u).toFixed(1)} 56 L${xs(u).toFixed(1)} 86"/>`;
+  s += T(500, 122, 'serum urate, mg/dL (schematic scale)', 's', 'end');
+  $('ut-svg').innerHTML = s;
+  const lt6 = u < 6, lt5 = u < 5;
+  let h = `<span class="big">${u.toFixed(1)} mg/dL</span><ul>`;
+  h += `<li><b>ACR 2020:</b> target below 6 mg/dL: ${lt6 ? 'met' : 'not met'}.</li>`;
+  h += `<li><b>EULAR 2016:</b> below 6 mg/dL (360 µmol/L): ${lt6 ? 'met' : 'not met'}` + (sev === 's' ? `; severe gout, below 5 mg/dL (300 µmol/L) until crystals dissolve: ${lt5 ? 'met' : 'not met'}` : '') + '.</li>';
+  h += `<li><b>NICE NG219:</b> aim for below 360 µmol/L (6 mg/dL): ${lt6 ? 'met' : 'not met'}.</li>`;
+  if (sev === 's') h += `<li><b>NICE NG219:</b> consider below 300 µmol/L (5 mg/dL) with tophi, chronic gouty arthritis or continuing frequent flares: ${lt5 ? 'met' : 'not met'}.</li>`;
+  h += `<li><b>EULAR 2016:</b> a urate below 3 mg/dL is not recommended in the long term: ${u < 3 ? 'this value is below 3' : 'not below 3'}.</li></ul>`;
+  if (u === 6) h += '<p><b>Exactly 6.0:</b> every guideline prints "below 6", so 6.0 is not at target. NICE NG219 uses 360 µmol/L (6 mg/dl) <i>or more</i> as the diagnostic confirmation, so 6.0 meets that.</p>';
+  if (u === 5 && sev === 's') h += '<p><b>Exactly 5.0:</b> EULAR prints "below 5 mg/dL" for severe gout, so 5.0 is not at the lower target.</p>';
+  if (u === 3) h += '<p><b>Exactly 3.0:</b> EULAR prints "below 3 mg/dL", so 3.0 is not below the limit.</p>';
+  $('ut-out').className = 'ans prose' + (!lt6 ? ' warn' : ''); $('ut-out').innerHTML = h;
+}
+Med.slider('ut-sl', {id: 'ut', label: 'Serum urate (mg/dL)', min: 2, max: 10, step: 0.1, value: 7, fmt: v => v.toFixed(1)}, v => { UT.u = Math.round(v * 10) / 10; drawUt(); }).init();
+Med.toggles('ut-chips', UT_CH, k => { UT.sev = k; drawUt(); }, 'n'); drawUt();
+
+/* ---- SLE HCQ ---- */
+const HQ = {w: 60};
+function drawHq() {
+  const w = HQ.w, d = 5 * w;
+  let h = `<span class="big">${w} kg: 5 mg/kg ${w > 80 ? 'would be' : '='} ${d} mg/day</span><p>EULAR 2023 target: 5 mg/kg real body weight per day, individualised for flare and retinal toxicity risk (as printed, not an order; tablet strengths and rounding are for the prescriber).</p>`;
+  if (w < 80) h += `<p>At ${w} kg, 400 mg/day would be ${(400 / w).toFixed(1)} mg/kg, above 5 mg/kg. RCOphth 2020 notes that many patients take 400 mg/day, which is higher than recommended for any patient who weighs less than 80 kg; BSR 2025 and RCOphth 2020 name more than 5 mg/kg/day as a retinopathy risk.</p>`;
+  else if (w === 80) h += '<p><b>Exactly 80 kg:</b> 5 mg/kg is 400 mg/day, so 400 mg is 5 mg/kg, not above it; the RCOphth statement is about patients under 80 kg.</p>';
+  else h += `<p>At ${w} kg, 5 mg/kg is ${d} mg/day, so a 400 mg/day dose is ${(400 / w).toFixed(1)} mg/kg, not above 5 mg/kg.</p><p>EULAR 2023 allows a higher initial dose in selected patients "but not exceeding 400 mg/day"; no guideline used here prints a daily dose above 400 mg. As printed, not an order.</p>`;
+  $('hq-out').innerHTML = h;
+}
+Med.slider('hq-sl', {id: 'hq', label: 'Real body weight (kg)', min: 30, max: 120, step: 1, value: 60, fmt: v => v + ' kg'}, v => { HQ.w = v; drawHq(); }).init(); drawHq();
+
+/* ---- eye monitoring ---- */
+const EY = {y: 2, hi: false};
+function drawEy() {
+  const {y, hi} = EY;
+  let h;
+  const bsr = y >= 5 || (hi && y >= 1), rco = y > 5 || (hi && y >= 1);
+  h = `<span class="big">${y} years of use${hi ? ', high-risk factor present' : ''}</span><ul><li><b>BSR 2025:</b> annual retinopathy monitoring ${bsr ? 'is due' : 'is not yet due'} (5 years or more, or 1 year or more with a high-risk factor).</li><li><b>RCOphth 2020:</b> annual monitoring ${rco ? 'is due' : 'is not yet due'} (after 5 years of therapy; from 1 year with risk factors); no baseline test.</li><li><b>AAO 2016 (as described by BSR 2025 and open reviews):</b> a baseline ophthalmic evaluation within the first year; annual screening from year 5, or from year 1 for high-risk patients.</li></ul>`;
+  if (y === 5 && !hi) h += '<p><b>Exactly 5 years:</b> BSR "5 years or more" is met; the RCOphth table says "greater than 5 years" (its summary says "after five years"), so the two differ at exactly 5.</p>';
+  if (y === 1 && hi) h += '<p>Exactly 1 year with a risk factor: both start annual monitoring.</p>';
+  $('ey-out').className = 'ans prose' + (bsr ? ' warn' : ''); $('ey-out').innerHTML = h;
+}
+Med.slider('ey-sl', {id: 'ey', label: 'Years on hydroxychloroquine', min: 0, max: 10, step: 1, value: 2, fmt: v => v + ' years'}, v => { EY.y = v; drawEy(); }).init();
+$('ey-ch').innerHTML = '<label><input type="checkbox" id="ey-hi"> High-risk factor: tamoxifen, dose over 5 mg/kg actual body weight, eGFR under 60 mL/min/1.73 m², or prior chloroquine</label>';
+$('ey-hi').addEventListener('change', e => { EY.hi = e.target.checked; drawEy(); }); drawEy();
+Med.swipeHints();
+</script>
+</body>
+</html>

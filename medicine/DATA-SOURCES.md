@@ -360,3 +360,76 @@ on the page. No doses unless an open guideline states them.
   sections; CDC stage unknown and stage-0 exception; NACO Figure 2.9.1 labels (read from the PDF image, page marks it
   approximate). Gaps filled: skin and oral lesion descriptions (GM6.6), WHO 2007 staging saved, Indian hospital OI series,
   imaging indications (GM6.11), blood count in HIV, non-occupational PEP risk per exposure with three guidelines.
+
+## 08 Rheumatologic problems — `rheumatology/joint-pain-approach.html`, `rheumatology/rheumatology-tests.html`, `rheumatology/rheumatology-treatment.html`
+
+- Fact sheet `sources-local/facts/fill-g08.md` (501 quotes, script-checked against `sources-local/modern/fill-g08/`,
+  downloads 2026-12-07; the last block = review fixes). Skill items (GM7.8, 7.9, 7.14, 7.19, 7.20, 7.21) skipped;
+  GM7.4 is partly covered (no source defines "subacute"; the page says so).
+- 08a joint pain approach: StatPearls (Biochemistry, Autoimmunity; Arthritis; Mono-, Poly- and Inflammatory Arthritis;
+  Osteoarthritis; Rheumatoid Arthritis; Reactive Arthritis; Septic Arthritis; Viral Arthritis; Spondyloarthritis;
+  Inflammatory Back Pain; SLE; Sjögren; ANA; RF; PMR; bursitis chapters: subacromial, olecranon, greater trochanteric, pes
+  anserine, prepatellar; paraphrased); Wikipedia (Autoimmunity, Immune complex, Molecular mimicry, Arthralgia, ANA,
+  HLA-B27); NICE NG100 (2018/2020), NG65 (2017) and NG219 (2022) recommendation pages; EULAR/ACR 2019 SLE classification
+  (PMC6827566, author manuscript); ARA 1987 criteria (abstract); COPCORD India 2025 (abstract only, PubMed 40051139) and
+  Bhigwan 2002 (abstract, PubMed 11908580); Lim et al., Singapore Med J 2025 (PMC12680288; paraphrased); Eur J Rheumatol
+  2019;6:167; APLAR 2024 (PMC13309519).
+- 08b tests: ACR/EULAR 2010 RA classification criteria (Table 3 from the open repository copy of the Ann Rheum Dis PDF,
+  checked against PLoS One 2013 PMC3577909 and RMD Open 2024 PMC11033656; the PDF's "abnormal CRP or normal ESR" is a
+  misprint, shown; the journal correction, Ann Rheum Dis 2010;69:1892, was applied); Nishimura 2007 (abstract); ICAP 2015
+  (PMC4542633, antigens, diseases and the nucleolar pattern from its Table 1); StatPearls (Synovial Fluid Analysis,
+  Arthrocentesis, Gout, CPPD, Septic Arthritis, RA, OA, Inflammatory Back Pain, PsA, ESR, CRP, RF, ANA, HLA-B27); NICE
+  NG219, NG100, NG65; Microorganisms 2026 (PMC13707436); Wikipedia (Arthrocentesis, ACPA, Ankylosing spondylitis, HLA-B27,
+  ANA).
+- 08c treatment: EULAR RA 2022 (Smolen, ARD 2023; Florence repository PDF); ACR RA 2021 (PMC9273041, author manuscript);
+  EULAR gout 2016 (Richette, ARD 2017; Zenodo PDF); ACR gout 2020 (PMC10563586, author manuscript); NICE NG219; EULAR SLE
+  2023 (Fanouriakis, ARD 2024; Leiden repository PDF); BSR csDMARD 2025 (Oxford ORA PDF); RCOphth hydroxychloroquine 2020
+  (PMC8169737); AAO 2016 as described by BSR 2025, Kalaw 2023 (PMC10511627) and Yusuf 2023 (PMC10267834); APLAR 2024
+  (PMC13309519); Hong Kong Society of Rheumatology gout consensus 2023 (PMC10345000); Sahana 2022 (PMC9010271, HLA-B*58:01
+  in India); BSR/BHPR 2017 methotrexate schedule via King 2017 (PMC5694500); "other systemic diseases" chooser from EULAR
+  PsA 2023 (PMC11103320), ACR/SAA/SPARTAN axSpA 2019 (PMC6764882), ACR/VF vasculitis 2021 (PMC12327957, PMC12344528), BSR
+  myositis 2022 (PMC9398208), Pavlov-Dolijanovic 2025 (PMC12295422, systemic sclerosis via a secondary source) and
+  StatPearls Sjögren; StatPearls (NSAIDs, Prednisone, Allopurinol, Monoarticular Arthritis); Wikipedia drug articles. Doses
+  only as printed in the guidelines. No images, no new colour tokens.
+- Open repository PDFs: ard.bmj.com and academic.oup.com refused automated access (Cloudflare challenge, not bypassed) and
+  these guidelines are not in PMC, so EULAR RA 2022, EULAR gout 2016, EULAR SLE 2023, ACR/EULAR 2010 and BSR 2025 came from
+  open repository PDFs found through the Unpaywall API (Florence, Zenodo, Leiden, HAL Brest, Oxford ORA); the title was
+  checked on page 1 of each PDF. NICE pages were read as html.
+- Independence: all StatPearls chapters = one source; all Wikipedia articles = one source; guidelines from different bodies
+  (EULAR, ACR, NICE, BSR, APLAR, RCOphth) are counted separately; EULAR 2022 and ACR 2021 are independent; AAO 2016 is known
+  only through BSR 2025 and two reviews, so it is not an independent source for the monitoring schedule.
+- One-source or thin items are attributed on the pages: acute/chronic cut-offs ("subacute" has no definition); synovial band
+  labels (StatPearls ties them to an untraced rheumatology guideline; "normal below 200" from the Arthrocentesis chapter
+  only); the pattern tool's combinations (an arrangement of StatPearls sentences, not a source algorithm); Sjögren
+  treatment (one StatPearls chapter); systemic sclerosis (secondary source only); the HLA-B*58:01 Indian figure (one
+  study); the COPCORD 2025 figures (abstract only); RF and anti-CCP sensitivity and specificity (Nishimura 2007, known or
+  suspected RA, not patients classified by the 2010 criteria); the 2010 calculator takes the higher of RF and ACPA and does
+  not enforce the mixed joint-category rule (described in text).
+- Disagreements shown: morning-stiffness cut-offs (below 30, above 30, 30 or more, above 45, 60 or more, above 60, 1 to 3
+  hours) and the age limit for inflammatory back pain (40 vs 45); StatPearls chapters at 200, 2,000 and 50,000 white cells
+  per microlitre, the neutrophil limit (75 % vs 90 %) and the 50,000 threshold questioned by a 2026 review; glucocorticoids
+  at csDMARD start (EULAR 2022 vs ACR 2021); colchicine flare regimens; urate-lowering after a first flare and length of
+  prophylaxis (ACR 2020 vs EULAR 2016); urate target (ACR, EULAR, NICE); hydroxychloroquine eye monitoring at exactly 5
+  years and at baseline (BSR 2025, RCOphth 2020, AAO). EULAR 2016 prints "mmol/L" for micromol/L (shown). Edge values
+  (200, 2,000 and 50,000 cells; 5 and 6 RA points; urate 6.0) are placed as the sources print them and tested in the
+  browser.
+- Not obtained: COPCORD India 2025 full text (abstract only); AAO 2016 and the 2020 ACR/AAD/RDS/AAO hydroxychloroquine
+  statements (originals; described through BSR 2025, Kalaw 2023, Yusuf 2023); BSR/BHPR 2017 original (schedule via King
+  2017); any Indian Rheumatology Association guideline (Europe PMC title search found only vasculitis guidelines and
+  cost/access papers; no ICMR or MoHFW rheumatology document found); EULAR systemic sclerosis 2023, Sjögren 2019, AAV 2022,
+  LVV 2018 and ASAS-EULAR 2022 originals (Cloudflare or subscription, not bypassed); a source defining "subacute" joint
+  pain. Wikipedia Osteoarthritis excluded (it cites cnx.org / OpenStax). No OpenStax, CNX, Boundless or Lumen in any saved
+  file.
+- Licences: PMC articles are not all CC BY. CC BY-NC-ND (paraphrased on the pages, quoted only in the sheet): Singapore Med
+  J 2025 PMC12680288, RA referral review PMC12825195, Oman 2026 PMC13043112, StatPearls. CC BY-NC: RMD Open 2024
+  PMC11033656, EULAR PsA 2023 PMC11103320, Eur J Rheumatol 2019, EULAR SLE 2023 (Leiden publisher's version). CC BY: PMC3577909,
+  PMC4542633, PMC13707436, PMC13309519, PMC10345000, PMC9398208, PMC12295422, PMC10511627, PMC10267834, PMC9010271,
+  PMC5694500. Author manuscripts, brief quotes only: PMC10563586 (ACR gout 2020), PMC9273041 (ACR RA 2021), PMC6827566 (SLE
+  2019), PMC6764882, PMC12327957, PMC12344528. The other guideline PDFs (EULAR RA 2022, EULAR gout 2016, ACR/EULAR 2010,
+  BSR 2025) are publisher or repository copies: brief attributed quotes only. NICE guidance is quoted briefly with
+  attribution.
+- Independent review 2026-12-07, fixed (see `review-2026-12-07.md` beside the sheet). Gaps filled: bursitis and tendinitis
+  examples (GM7.6), Indian data (COPCORD 2025 abstract, HLA-B*58:01 from IndiGen, Bhigwan 2002), APLAR 2024 and Hong Kong
+  gout consensus, AAO 2016 hydroxychloroquine monitoring through three open descriptions plus RCOphth 2020, ICAP table taken
+  for the ANA antigens, the journal correction to the 2010 criteria, and a "Beyond RA, gout and SLE" chooser for GM7.17
+  (psoriatic arthritis, axial spondyloarthritis, vasculitis, myositis, systemic sclerosis, Sjögren). The sheet is 501 quotes.

@@ -1,0 +1,270 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<script>try{if(localStorage.getItem("neetpg-theme")==="dark")document.documentElement.dataset.theme="dark"}catch(e){}</script>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Rheumatology Tests: Blood and Autoantibody Tests, Synovial Fluid, Joint X-rays and the ACR/EULAR 2010 RA Criteria</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="../assets/med.css">
+<style>
+/* tokens from med.css with their site meanings: --accent (selection), --clin (warning), --fluid (a body fluid: synovial), neutrals. No new tokens. */
+svg.sch .st{fill:var(--bg);stroke:var(--line);stroke-width:1.2}
+svg.sch .st.on{stroke:var(--accent);stroke-width:2.6}
+svg.sch .bar{fill:var(--line);stroke:var(--muted);stroke-width:1}
+svg.sch .bar.on{fill:var(--fluid);stroke:var(--accent);stroke-width:2}
+svg.sch .cur{stroke:var(--mark);stroke-width:2;stroke-dasharray:4 3;fill:none}
+table.t tr.hit td{background:var(--bg);font-weight:600;box-shadow:inset 3px 0 0 var(--accent)}
+.ans.warn{border-color:var(--clin)}
+.crit{display:flex;flex-direction:column;gap:6px;font-size:13.5px}
+.crit label{display:flex;gap:8px;align-items:flex-start;cursor:pointer}
+.crit input{margin-top:3px}
+.sel{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;font-size:13.5px}
+.sel label{display:flex;gap:6px;align-items:center;max-width:100%;min-width:0}
+.sel select{font:500 13px var(--f-body);background:var(--surface);color:var(--ink);border:1px solid var(--line);border-radius:6px;padding:4px 6px;max-width:100%;min-width:0;flex:1}
+.sel select:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+</style>
+</head>
+<body>
+<div class="wrap">
+<nav class="back"><a href="../index.html">← General Medicine</a> <span class="muted">· Module 08: Rheumatology · <a href="joint-pain-approach.html">Joint pain approach</a> · <span aria-current="page">Tests and imaging</span> · <a href="rheumatology-treatment.html">Treatment</a></span></nav>
+
+<header class="stack">
+  <h1>Rheumatology Tests: Blood and Autoantibody Tests, Synovial Fluid, Joint X-rays and the ACR/EULAR 2010 RA Criteria</h1>
+  <p class="lede" id="lede"></p>
+  <nav class="jump" aria-label="On this page"><span class="muted">On this page:</span> <a href="#h-lab">Blood tests</a> <a href="#h-rf">RF and anti-CCP</a> <a href="#h-ana">ANA</a> <a href="#h-syn">Synovial fluid</a> <a href="#h-xr">X-rays</a> <a href="#h-cri">RA criteria calculator</a></nav>
+</header>
+
+<section class="block panel" aria-labelledby="h-lab">
+  <h2 id="h-lab">Which test, and what it tells you (GM7.11)</h2>
+  <div class="prose" id="lab-intro"></div>
+  <div class="chips" id="lab-chips" aria-label="Test"></div>
+  <div class="ans prose" id="lab-out" aria-live="polite"></div>
+  <p class="muted" id="lab-note"></p>
+</section>
+
+<section class="block panel" aria-labelledby="h-rf">
+  <h2 id="h-rf">Rheumatoid factor and anti-CCP: how good are they? (GM7.11)</h2>
+  <div class="prose" id="rf-intro"></div>
+  <div class="scroll"><table id="rf-table"></table></div>
+  <p class="muted" id="rf-note"></p>
+</section>
+
+<section class="block panel" aria-labelledby="h-ana">
+  <h2 id="h-ana">Antinuclear antibodies: patterns and the antibody behind them (GM7.11)</h2>
+  <div class="prose" id="ana-intro"></div>
+  <div class="chips" id="ana-chips" aria-label="ANA pattern"></div>
+  <div class="ans prose" id="ana-out" aria-live="polite"></div>
+  <p class="muted" id="ana-note"></p>
+</section>
+
+<section class="block panel" aria-labelledby="h-syn">
+  <h2 id="h-syn">Synovial fluid: when to tap and how to read it (GM7.12)</h2>
+  <div class="prose" id="sy-intro"></div>
+  <h3>Indications and contraindications</h3>
+  <div class="scroll"><table id="ar-table"></table></div>
+  <h3>Read the fluid</h3>
+  <div class="sliders" id="sy-sl"></div>
+  <div class="q"><div class="qt">Crystals on polarised light microscopy</div><div class="chips" id="sy-cr" aria-label="Crystals"></div></div>
+  <div class="schbox"><svg class="fig sch" id="sy-svg" viewBox="0 0 520 150" role="img" aria-label="Scale of synovial fluid white cell count from 0 to 100,000 per cubic millimetre with the bands non-inflammatory, inflammatory and infectious"></svg></div>
+  <div class="ans prose" id="sy-out" aria-live="polite"></div>
+  <div class="scroll"><table id="sy-table"></table></div>
+  <p class="muted" id="sy-note"></p>
+</section>
+
+<section class="block panel" aria-labelledby="h-xr">
+  <h2 id="h-xr">Plain X-rays of joints: when to take them and what each disease shows (GM7.13)</h2>
+  <div class="prose" id="xr-intro"></div>
+  <div class="chips" id="xr-chips" aria-label="Disease"></div>
+  <div class="ans prose" id="xr-out" aria-live="polite"></div>
+  <p class="muted" id="xr-note"></p>
+</section>
+
+<section class="block panel" aria-labelledby="h-cri">
+  <h2 id="h-cri">ACR/EULAR 2010 classification criteria for rheumatoid arthritis: calculator</h2>
+  <div class="prose" id="cr-intro"></div>
+  <div class="crit"><label><input type="checkbox" id="cr-syn"> At least 1 joint with definite clinical synovitis (swelling), not better explained by another disease</label></div>
+  <div class="sel">
+    <label>A. Joints <select id="cr-j" aria-label="Joint involvement"></select></label>
+    <label>B. RF <select id="cr-rf" aria-label="Rheumatoid factor"></select></label>
+    <label>B. Anti-CCP (ACPA) <select id="cr-cc" aria-label="Anti-CCP"></select></label>
+  </div>
+  <div class="crit">
+    <label><input type="checkbox" id="cr-crp"> C. Abnormal CRP</label>
+    <label><input type="checkbox" id="cr-esr"> C. Abnormal ESR</label>
+    <label><input type="checkbox" id="cr-dur"> D. Symptoms of 6 weeks or more</label>
+  </div>
+  <div class="chips" id="cr-pre" aria-label="Presets"></div>
+  <div class="ans prose" id="cr-out" aria-live="polite"></div>
+  <div class="scroll"><table id="cr-table"></table></div>
+  <p class="muted" id="cr-note"></p>
+</section>
+
+<footer>
+  <p id="based"></p>
+  <p id="models"></p>
+</footer>
+<!-- feedback -->
+<p class="feedback" style="margin:18px 0 0;padding:12px 14px;border:1px solid var(--line,#ccd);border-radius:10px;font-size:14px;line-height:1.5;color:var(--muted,#556)">Spotted a mistake, or something unclear? <a href="https://github.com/madyarc/neet-pg/issues/new?template=feedback.yml&amp;title=%5BRheumatology%20Tests%3A%20Blood%20and%20Autoantibody%20Tests%2C%20Synovial%20Fluid%2C%20Joint%20X-rays%20and%20the%20ACR%2FEULAR%202010%20RA%20Criteria%5D%20&amp;page=https%3A%2F%2Fmadyarc.github.io%2Fneet-pg%2Fmedicine%2Frheumatology%2Frheumatology-tests.html" target="_blank" rel="noopener"><b>Report it</b></a>: a short form on GitHub, with this page already filled in. No GitHub account? Sign up in a few seconds with your Google account. Signing in keeps out spam, and every report is checked against our sources, so your fix helps everyone. Reports are public: please don't include personal details.</p>
+<!-- /feedback -->
+</div>
+
+<script src="../assets/med.js"></script>
+<script>
+"use strict";
+/* ===================== DATA (sources-local/facts/fill-g08.md, Part B) ===================== */
+const LEDE = 'The tests a rheumatologist orders and what each can and cannot say, the sensitivity and specificity of rheumatoid factor and anti-CCP from a pooled analysis, how to read a synovial fluid count and its crystals, the X-ray sign each joint disease leaves, and a calculator for the 2010 ACR/EULAR rheumatoid arthritis criteria with every edge of its points table. Each source is named; where two sources draw a boundary differently, both are shown.';
+const LAB_INTRO = '<p>Pick a test. No test makes the diagnosis alone: StatPearls (Autoimmunity) says many laboratory tests are not specific to one disease, and starts the work-up with a complete blood count and a metabolic panel.</p>';
+const LAB = {
+  cbc: ['Blood count', '<p><b>What it adds.</b> Anaemia of chronic disease is a documented complication of seropositive rheumatoid arthritis, and neutropenia may be present in Felty syndrome (StatPearls, Rheumatoid Arthritis). The 2019 EULAR/ACR lupus classification includes a haematologic domain. A blood count is also the first part of the autoimmune work-up (StatPearls).</p>'],
+  acute: ['ESR and CRP', '<p><b>Acute-phase reactants.</b> The liver makes acute-phase proteins in response to tissue damage and inflammation (StatPearls, ESR). ESR is generally higher in women and rises with age (StatPearls). CRP is requested when acute or chronic inflammation such as SLE or rheumatoid arthritis is suspected, and moderate elevation goes with systemic inflammation such as RA and SLE (StatPearls, CRP). In the 2010 ACR/EULAR criteria an abnormal CRP or an abnormal ESR scores 1 point.</p>'],
+  rf: ['Rheumatoid factor', '<p><b>What it is.</b> An autoantibody against the Fc region of IgG (StatPearls). Seropositive RA may run a more aggressive, erosive course with extra-articular features such as nodules and vasculitis. <b>Caution:</b> rheumatoid factors are also raised in some non-rheumatic diseases, especially chronic infections such as hepatitis C, tuberculosis and subacute infective endocarditis (StatPearls). Numbers: see the next section.</p>'],
+  ccp: ['Anti-CCP', '<p><b>What it adds.</b> Anti-CCP is the more specific autoantibody for rheumatoid arthritis (StatPearls, Autoimmunity), and a pooled analysis found it more specific than RF (see the next section). NICE NG100 (2018, updated 2020): anti-CCP antibodies are usually measured as part of the diagnosis, and urgent referral applies even with a negative anti-CCP or rheumatoid factor.</p>'],
+  ana: ['ANA', '<p><b>Screening, not diagnosis.</b> StatPearls: 20% to 30% of the general population has detectable ANA titres, higher titres are characteristic of connective tissue disorders, and ANA testing is often the first step in diagnosing systemic autoimmune connective tissue disease. For SLE, a positive ANA remains the hallmark and the initial screening test; the 2019 EULAR/ACR criteria make a positive ANA an obligatory entry criterion.</p>'],
+  ena: ['Specific antibodies', '<p><b>After a positive ANA.</b> Commercial panels exist for SSA/Ro, SSB/La, Sm, Scl-70, Jo-1 and centromere antibodies (StatPearls). Anti-dsDNA and anti-Sm are the SLE-specific antibodies in the 2019 EULAR/ACR criteria. Anti-Sm is very specific but insensitive (about 20% of people with SLE have it, Wikipedia). Scl-70 is highly correlated with scleroderma and anti-centromere moderately (StatPearls). The table in the ANA section lists them.</p>'],
+  comp: ['Complement (C3, C4)', '<p><b>Why it falls.</b> In SLE, immune complex formation consumes complement (StatPearls). Diminished C3 and/or C4 forms the complement domain of the 2019 EULAR/ACR SLE criteria. In RA, synovial fluid shows low C3 and C4 despite elevated serum levels (StatPearls). Inherited deficiency of early complement components (C1q, C1r, C1s, C4, C2) is a high-risk genetic setting for SLE.</p>'],
+  b27: ['HLA-B27', '<p><b>Helps, does not decide.</b> The association with ankylosing spondylitis has been known since the early 1970s, and acute anterior uveitis correlates with it too (StatPearls). About 90% of people with AS are HLA-B27 positive, but only a small fraction of HLA-B27 carriers develop AS (Wikipedia). Prevalence of the allele is 6% to 8% in the United States and varies by region. NICE NG65 (2017): axial spondyloarthritis can occur in HLA-B27-negative people, and an HLA-B27 test is used when exactly 3 of its referral criteria are present.</p>'],
+  urate: ['Serum uric acid', '<p><b>Supports, does not prove.</b> StatPearls: hyperuricaemia is a serum urate above 6.8 mg/dL (about 400 µmol/L), the solubility threshold in blood. NICE NG219 (2022): measure serum urate to confirm the clinical diagnosis of gout (360 µmol/L, 6 mg/dL, or more); if it is below 360 during a flare and gout is strongly suspected, repeat at least 2 weeks after the flare has settled. Crystals in the fluid confirm the diagnosis.</p>']
+};
+const LAB_NOTE = 'StatPearls chapters are paraphrased (CC BY-NC-ND). NICE NG219 uses 360 µmol/L = 6 mg/dL; the EULAR 2016 gout recommendation prints the same figure as "360 mmol/L", which is a unit slip in the print (the figure is micromoles per litre).';
+
+const RF_INTRO = '<p>Sensitivity is the share of people with RA whose test is positive; specificity is the share of people without RA whose test is negative. The figures are pooled across studies of known or suspected RA.</p>';
+const RF_ROWS = [
+  ['Anti-CCP antibody', '67% (95% CI 62 to 72)', '95% (94 to 97)', '12.46', '0.36'],
+  ['IgM rheumatoid factor', '69% (65 to 73)', '85% (82 to 88)', '4.86', '0.38']
+];
+const RF_NOTE = 'Nishimura et al., Ann Intern Med 2007 (abstract; 37 studies of anti-CCP and 50 of RF): anti-CCP antibodies are more specific than RF for rheumatoid arthritis; many studies had methodological limitations. Wikipedia (anti-citrullinated protein antibody) reports that in a 2007 comparison various anti-CCP kits had sensitivity between 69.6% and 77.5% and specificity between 87.8% and 96.4%, and that this sensitivity is comparable to RF. LR+ and LR- are positive and negative likelihood ratios. The 2010 ACR/EULAR criteria score a low-positive result (above the upper limit of normal but up to 3 times it) as 2 points and a high-positive result (more than 3 times) as 3.';
+
+const ANA_INTRO = '<p>The ICAP consensus (International Consensus on ANA Patterns, 2014 to 2015) names the immunofluorescence patterns on HEp-2 cells with codes AC-1 to AC-28. ICAP names homogeneous, speckled, centromere and nucleolar as the major nuclear pattern groups that all laboratories doing ANA immunofluorescence should report ("competent level"), along with the major cytoplasmic groups; finer subtypes are for expert laboratories. StatPearls links the pattern to the antibody below.</p>';
+const ANA = {
+  hom: ['Homogeneous (AC-1)', '<p>StatPearls: a homogeneous pattern typically suggests antibodies directed at dsDNA, histones or nucleosomes. Anti-dsDNA is the SLE antibody (StatPearls, Autoimmunity); anti-histone antibodies are the drug-induced-lupus antibody (StatPearls, drug-induced lupus). ICAP table: antigens dsDNA, nucleosomes, histones; diseases SLE, drug-induced lupus, juvenile idiopathic arthritis.</p>'],
+  fine: ['Fine speckled', '<p>StatPearls: anti-SSA/Ro and anti-SSB/La form a fine-speckled pattern; they are tested when Sjögren syndrome is suspected. The ICAP names "dense fine speckled" as AC-2, a separate pattern. ICAP table, fine speckled (AC-4): antigens SS-A/Ro (Ro60) and SS-B/La among others; diseases Sjögren syndrome and SLE among others.</p>'],
+  coarse: ['Coarse speckled', '<p>StatPearls: anti-Smith antibodies fluoresce in a coarse-speckled pattern. Wikipedia: anti-Sm is a very specific marker for SLE (about 99% of people without SLE lack it) but only about 20% of people with SLE have it. ICAP table, large/coarse speckled (AC-5): antigens U1RNP and Sm among others; diseases MCTD, SLE, SSc.</p>'],
+  cen: ['Centromere (AC-3)', '<p>StatPearls: discrete speckles represent antibodies targeting centromeres in cells in interphase; anti-centromere antibodies are moderately correlated with scleroderma. ICAP table, centromere (AC-3): antigen CENP-A/B; diseases limited cutaneous SSc, PBC.</p>'],
+  nuc: ['Nucleolar', '<p>ICAP: nucleolar patterns (AC-8, 9, 10) go with antibodies to PM/Scl, Th/To, fibrillarin (U3-snoRNP) and RNA polymerase I, mainly in systemic sclerosis and its overlap with myositis. StatPearls links nucleolar speckles to Scl-70 (topoisomerase I); ICAP notes that anti-topoisomerase I/Scl-70 often gives a composite pattern that its first classification tree did not include. Both agree the pattern points to scleroderma.</p>'],
+  cyto: ['Cytoplasmic speckled', '<p>StatPearls: a speckled cytoplasmic pattern suggests antibodies to aminoacyl-tRNA synthetase (Jo-1). ICAP table: Jo-1; polymyositis/dermatomyositis and anti-synthetase syndrome.</p>']
+};
+const ANA_NOTE = 'Sources: ICAP report (Front Immunol 2015, PMC4542633); StatPearls (Antinuclear Antibodies; Biochemistry, Autoimmunity); Wikipedia (Antinuclear antibody). StatPearls and ICAP describe the patterns in different words; only what each says is shown. Titre cut-offs are not given because the saved sources give none we could attribute.';
+
+const SY_INTRO = '<p>Arthrocentesis is done to diagnose or to relieve (StatPearls). Move the slider to a white cell count and pick the crystal finding; the bands are those StatPearls prints, and the two StatPearls chapters differ at the edges, which the tool shows.</p>';
+const AR_ROWS = [
+  ['Diagnostic', 'An acutely painful joint with warmth and erythema; suspected septic arthritis; suspected periprosthetic infection; acute exacerbation of chronic knee pain; acute trauma with a painful effusion (StatPearls, Synovial Fluid Analysis). Gout: arthrocentesis is essential to confirm the diagnosis and tell it from septic arthritis, Lyme disease or pseudogout (StatPearls, Gout). NICE NG219: consider aspiration and microscopy if gout is uncertain.'],
+  ['Therapeutic', 'Aspiration of an effusion or haemarthrosis relieves pressure and pain; corticosteroid may be injected, but sepsis must be ruled out first (Wikipedia, Arthrocentesis).'],
+  ['Contraindication', 'The only absolute one is peri-articular infection such as cellulitis; relative ones are bacteraemia and (debated) coagulopathy (StatPearls, Arthrocentesis).'],
+  ['Timing', 'Septic arthritis is a medical emergency: take the joint aspirate (and blood cultures) before antibiotics (StatPearls, Monoarticular Arthritis; Wikipedia), then start empiric intravenous antibiotics promptly once aspiration is done and cultures taken (StatPearls, Septic Arthritis). NICE NG219: if septic arthritis is suspected, refer immediately.']
+];
+const SY_BANDS = [
+  [0, 200, 'Normal', 'Under 200 per µL, clear or straw-coloured (StatPearls, Arthrocentesis); "Normal <200" is from the Arthrocentesis chapter only'],
+  [200, 2000, 'Non-inflammatory', 'StatPearls (Synovial Fluid Analysis): "<200 to 2000" per mm³; osteoarthritis'],
+  [2000, 50000, 'Inflammatory', 'StatPearls (Synovial Fluid Analysis): ">2000 to 50,000" per mm³; gout, pseudogout, infection, spondyloarthritis'],
+  [50000, 1e9, 'Infectious range', 'StatPearls: "> 50,000"; a count above 50,000 with neutrophil predominance suggests a bacterial source']
+];
+const SY_ROWS = [
+  ['Non-inflammatory', 'Under 2,000 per mm³ (StatPearls, Synovial Fluid Analysis)', 'Osteoarthritis, meniscal tear'],
+  ['Inflammatory', 'Over 2,000 to 50,000 (Synovial Fluid Analysis); "2,000 to 50,000" (Arthrocentesis)', 'Gout, pseudogout, infection, spondyloarthritis'],
+  ['Septic', 'Over 50,000 (both chapters); neutrophils over 75% (Synovial Fluid Analysis) or over 90% (Arthrocentesis, Septic Arthritis)', 'Bacterial infection; Gram stain positive in 30% to 80% (Arthrocentesis)'],
+  ['Haemorrhagic', 'Opaque, under 2,000 leukocytes, under 25% neutrophils (Arthrocentesis)', 'Trauma, tendon, meniscal or ligament injury, haemophilia']
+];
+const CRY = [['none', 'No crystals'], ['msu', 'Needle-shaped, negatively birefringent'], ['cpp', 'Rhomboid, positively birefringent']];
+const SY_NOTE = 'The neutrophil threshold for bacterial infection is over 75% in one StatPearls chapter and over 90% in two others: both are shown, and the tool does not choose. A 2026 narrative review (Microorganisms, PMC13707436) says the 50,000 threshold has long been widely adopted, but that microbiologically confirmed septic arthritis showed wide white cell variability above and below 50,000, limiting its reliability. StatPearls (Synovial Fluid Analysis): the presence of gout does not rule out concomitant infection, and cell count thresholds differ in joints with prior hardware. Arthrocentesis counts are given per mm³ or per µL (the same unit).';
+
+const XR = {
+  ra: ['Rheumatoid arthritis', '<p><b>Signs.</b> With advanced disease: periarticular osteopenia, joint space narrowing and marginal bony erosions; erosions are considered pathognomonic although not absolutely specific (StatPearls). <b>When.</b> NICE NG100: X-ray the hands and feet in adults with suspected RA and persistent synovitis; the ARA 1987 criteria include erosions or periarticular osteopenia in hand or wrist.</p>'],
+  oa: ['Osteoarthritis', '<p><b>Signs.</b> Marginal osteophytes, joint space narrowing, subchondral sclerosis and cysts; findings do not correlate with severity and may be absent early (StatPearls). Radiographic change does not prove that osteoarthritis causes the pain: only about 15% of people with radiographic knee OA were symptomatic in one study quoted by StatPearls.</p>'],
+  gout: ['Gout', '<p><b>Signs.</b> Gouty erosions, often described as "rat bite" or punched-out erosions with thin overhanging edges (StatPearls).</p>'],
+  as: ['Ankylosing spondylitis', '<p><b>Signs.</b> Sacroiliac changes from subtle joint space narrowing and sclerosis to erosions (StatPearls, Inflammatory Back Pain); inflammation leads to new bone formation, syndesmophytes; Wikipedia: spine X-ray can show squaring of vertebrae and syndesmophytes, and "bamboo spine" develops when the outer annulus fibres ossify. NICE NG65 (2017): axial spondyloarthritis may be present with no sacroiliitis on a plain film; request MRI with an inflammatory back pain protocol when needed.</p>'],
+  psa: ['Psoriatic arthritis', '<p><b>Signs.</b> Pencil-in-cup deformity of the metacarpophalangeal joints, osteolysis, digital telescoping and involvement of the distal interphalangeal joints (StatPearls). Enthesitis (inflammation where ligaments and tendons attach to bone) is the predominant lesion, compared with synovitis in RA; axial disease can show asymmetric sacroiliitis and bulky non-marginal syndesmophytes.</p>'],
+  cppd: ['Pseudogout (CPPD)', '<p><b>Signs.</b> Chondrocalcinosis: calcification of hyaline or fibrocartilage on plain X-ray (StatPearls).</p>'],
+  sept: ['Septic arthritis', '<p><b>Signs.</b> Plain films may show widened joint spaces, soft-tissue bulging or subchondral changes (a late finding); a normal radiograph does not rule out septic arthritis (StatPearls).</p>']
+};
+const XR_INTRO = '<p>Pick a disease. Plain radiographs show structural damage and chronic change; most are late findings, and a normal film never excludes disease.</p>';
+const XR_NOTE = 'StatPearls chapters are paraphrased. "Indications" here are the ones the saved sources state; no general list of indications for joint radiographs was found beyond them.';
+
+const CR_INTRO = '<p>The 2010 ACR/EULAR criteria <b>classify</b> newly presenting patients for research and early treatment; they are not a diagnostic test. They apply to a person with at least one joint with definite clinical synovitis not better explained by another disease. Score the four categories; <b>6 or more of 10</b> classifies definite RA. Joints involved means any swollen or tender joint; DIP joints, first carpometacarpal joints and first MTP joints are excluded. Large joints: shoulders, elbows, hips, knees, ankles. Small joints: MCP, PIP, second to fifth MTP, thumb IP and wrists. Joints are placed in the highest category their pattern allows; in the more-than-10 category other joints (temporomandibular, sternoclavicular, acromioclavicular) may count. At least one serology and one acute-phase result are needed; the calculator treats an unticked result as normal or negative.</p>';
+const CR_J = [['0', 'One large joint', 0], ['1', '2 to 10 large joints', 1], ['2', '1 to 3 small joints (with or without large)', 2], ['3', '4 to 10 small joints (with or without large)', 3], ['4', 'More than 10 joints (at least 1 small)', 5]];
+const CR_S = [['n', 'Negative', 0], ['l', 'Low-positive (above ULN, up to 3 times ULN)', 2], ['h', 'High-positive (more than 3 times ULN)', 3]];
+const CR_PRE = [
+  ['p1', 'Edge: 6 points', {j: '3', rf: 'l', cc: 'n', crp: false, esr: true, dur: false}],
+  ['p2', 'Edge: 5 points', {j: '3', rf: 'n', cc: 'l', crp: false, esr: false, dur: false}],
+  ['p3', 'More than 10 joints, seronegative', {j: '4', rf: 'n', cc: 'n', crp: false, esr: false, dur: false}],
+  ['p4', 'Same, plus 6 weeks', {j: '4', rf: 'n', cc: 'n', crp: false, esr: false, dur: true}],
+  ['p5', 'Maximum 10', {j: '4', rf: 'h', cc: 'h', crp: true, esr: true, dur: true}]
+];
+const CR_TAB = [['A. Joint involvement', '1 large joint 0; 2 to 10 large joints 1; 1 to 3 small joints 2; 4 to 10 small joints 3; more than 10 joints (at least 1 small) 5'], ['B. Serology (at least 1 test result needed)', 'Negative RF and negative ACPA 0; low-positive RF or ACPA 2; high-positive RF or ACPA 3'], ['C. Acute-phase reactants (at least 1 result needed)', 'Normal CRP and normal ESR 0; abnormal CRP or abnormal ESR 1'], ['D. Duration of symptoms', 'Under 6 weeks 0; 6 weeks or more 1']];
+const CR_NOTE = 'Source: Aletaha et al., Ann Rheum Dis 2010 (Table 3); a PLoS One 2013 meta-analysis reproduces the same table. Serology uses the higher of RF and ACPA. The printed Table 3 in the Ann Rheum Dis paper reads "Abnormal CRP or normal ESR" for 1 point, a misprint: the journal\'s correction (Ann Rheum Dis 2010;69:1892, doi:10.1136/ard.2010.138461corr1) says it should read "Abnormal CRP or abnormal ESR"; the paper\'s own text and the other copies say the same. Patients with a score under 6 are not classifiable as RA at that time but can be reassessed, and the criteria may be fulfilled cumulatively; patients with erosive disease typical of RA with a compatible history are classified as RA whatever the score. In a 2013 meta-analysis (PLoS One) of early arthritis the criteria had sensitivity 0.80 and specificity 0.61 with methotrexate as the reference standard, a classification not a diagnostic function; a 2024 RMD Open paper notes that the laboratory items (acute-phase reactants and RF/ACPA) can account for up to two thirds of the score needed.';
+
+const BASED = '<b>Based on:</b> Aletaha D et al., <i>2010 Rheumatoid arthritis classification criteria</i> (Ann Rheum Dis 2010); meta-analysis of the 2010 criteria (PLoS One 2013, PMC3577909); Nishimura K et al. (Ann Intern Med 2007, abstract); ICAP consensus on ANA patterns (Front Immunol 2015, PMC4542633); Aringer M et al., 2019 EULAR/ACR SLE classification criteria (Arthritis Rheumatol 2019, PMC6827566); NICE NG100 (2018, updated 2020), NG65 (2017) and NG219 (2022); EULAR gout recommendations 2016 (Ann Rheum Dis 2017); RMD Open 2024 (PMC11033656); Microorganisms 2026 (PMC13707436); StatPearls (Synovial Fluid Analysis, Arthrocentesis, Gout, CPPD, Septic Arthritis, Rheumatoid Arthritis, Osteoarthritis, Inflammatory Back Pain, Psoriatic Arthritis, ESR, CRP, Rheumatoid Factor, Antinuclear Antibodies, HLA-B27; paraphrased); Wikipedia (Arthrocentesis, Anti-citrullinated protein antibody, HLA-B27, Antinuclear antibody, Ankylosing spondylitis).';
+const MODELS = '<b>Models used:</b> the synovial scale is schematic. The calculator reproduces a printed points table and is a classification teaching tool, not a diagnostic one. No patient images. Facts are checked against saved sources listed in sources-local/facts/fill-g08.md.';
+
+/* ===================== CODE ===================== */
+const {$, T} = Med;
+$('lede').innerHTML = LEDE; $('based').innerHTML = BASED; $('models').innerHTML = MODELS;
+$('lab-intro').innerHTML = LAB_INTRO; $('lab-note').textContent = LAB_NOTE; $('rf-intro').innerHTML = RF_INTRO; $('rf-note').textContent = RF_NOTE;
+$('ana-intro').innerHTML = ANA_INTRO; $('ana-note').textContent = ANA_NOTE; $('sy-intro').innerHTML = SY_INTRO; $('sy-note').textContent = SY_NOTE;
+$('xr-intro').innerHTML = XR_INTRO; $('xr-note').textContent = XR_NOTE; $('cr-intro').innerHTML = CR_INTRO; $('cr-note').textContent = CR_NOTE;
+
+function show(id, D) { return k => { const r = D[k]; $(id).innerHTML = `<span class="big">${r[0]}</span>${r[1]}`; }; }
+const sh = (cid, oid, D, start) => { const f = show(oid, D); Med.toggles(cid, Object.entries(D).map(([k, v]) => [k, v[0]]), f, start); f(start); };
+sh('lab-chips', 'lab-out', LAB, 'cbc'); sh('ana-chips', 'ana-out', ANA, 'hom'); sh('xr-chips', 'xr-out', XR, 'ra');
+Med.table('rf-table', ['Test', 'Sensitivity', 'Specificity', 'LR+', 'LR−'], RF_ROWS);
+Med.table('ar-table', ['Use', 'Detail'], AR_ROWS);
+Med.table('sy-table', ['Fluid type', 'White cells and neutrophils', 'Typical causes'], SY_ROWS);
+Med.table('cr-table', ['Category', 'Points'], CR_TAB);
+
+/* ---- synovial fluid ---- */
+const SS = {w: 1000, c: 'none'};
+function bandOf(w) { return w < 200 ? 0 : w <= 2000 ? 1 : w <= 50000 ? 2 : 3; }
+function drawSy() {
+  const {w, c} = SS, b = bandOf(w);
+  const SEG = [[0, 200, 20, 80], [200, 2000, 80, 180], [2000, 50000, 180, 400], [50000, 100000, 400, 500]];
+  const px = v => { const g = SEG[bandOf(Math.min(v, 100000))]; return g[2] + (Math.min(v, 100000) - g[0]) * (g[3] - g[2]) / (g[1] - g[0]); };
+  let s = '';
+  SEG.forEach(([a, z, x0, x1], i) => { s += `<rect class="bar${i === b ? ' on' : ''}" x="${x0}" y="50" width="${x1 - x0}" height="26" rx="3"/>`; });
+  s += T(20, 40, '0', 's', 'start') + T(80, 40, '200', 's', 'middle') + T(180, 40, '2,000', 's', 'middle') + T(400, 40, '50,000', 's', 'middle') + T(500, 40, '100,000', 's', 'end');
+  s += T(50, 96, 'Normal', 'b', 'middle') + T(130, 114, 'Non-inflammatory', 'b', 'middle') + T(290, 96, 'Inflammatory', 'b', 'middle') + T(450, 114, 'Infectious range', 'b', 'middle');
+  s += `<path class="cur" d="M${px(w).toFixed(1)} 46 L${px(w).toFixed(1)} 82"/>`;
+  s += T(20, 142, 'Schematic, not to scale: white cells per mm³ (StatPearls bands)', 's', 'start');
+  $('sy-svg').innerHTML = s;
+  let h = `<span class="big">${w.toLocaleString('en-US')} cells per mm³: ${SY_BANDS[b][2]}</span><p>${SY_BANDS[b][3]}.</p>`;
+  if (w === 2000) h += '<p><b>Exactly 2,000:</b> the Synovial Fluid Analysis chapter prints "non-inflammatory < 200 to 2000" and "inflammatory > 2000", so 2,000 is non-inflammatory there; the Arthrocentesis chapter prints "2,000 to 50,000" for inflammatory fluid, so 2,000 is inflammatory there. Both are StatPearls.</p>';
+  if (w === 200) h += '<p><b>Exactly 200:</b> the Arthrocentesis chapter calls "less than 200" normal; the Synovial Fluid Analysis chapter starts non-inflammatory at "&lt; 200".</p>';
+  if (w === 50000) h += '<p><b>Exactly 50,000:</b> not above 50,000, so inflammatory in both chapters; septic fluid is printed as "&gt; 50,000". A 2026 review notes that confirmed septic arthritis can have counts below or above 50,000, so a count at this edge never rules infection in or out.</p>';
+  if (c === 'msu') h += '<p><b>Needle-shaped, negatively birefringent crystals</b> are monosodium urate: gout (StatPearls). Their presence does not rule out coexisting infection.</p>';
+  if (c === 'cpp') h += '<p><b>Rhomboid, positively birefringent crystals</b> are calcium pyrophosphate: pseudogout (StatPearls).</p>';
+  if (c === 'none' && w > 50000) h += '<p>No crystals does not exclude infection; send Gram stain and aerobic and anaerobic culture (StatPearls).</p>';
+  $('sy-out').className = 'ans prose' + (b === 3 ? ' warn' : ''); $('sy-out').innerHTML = h;
+}
+Med.slider('sy-sl', {id: 'wbc', label: 'White cells (per mm³)', min: 0, max: 100000, step: 50, value: 1000, fmt: v => v.toLocaleString('en-US')}, v => { SS.w = v; drawSy(); }).init();
+Med.toggles('sy-cr', CRY, k => { SS.c = k; drawSy(); }, 'none'); drawSy();
+
+/* ---- RA criteria ---- */
+function opts(id, a) { $(id).innerHTML = a.map(([k, l, p]) => `<option value="${k}">${l} (${p})</option>`).join(''); }
+opts('cr-j', CR_J); opts('cr-rf', CR_S); opts('cr-cc', CR_S);
+function crScore() {
+  const j = CR_J.find(x => x[0] === $('cr-j').value)[2];
+  const sr = Math.max(CR_S.find(x => x[0] === $('cr-rf').value)[2], CR_S.find(x => x[0] === $('cr-cc').value)[2]);
+  const ap = ($('cr-crp').checked || $('cr-esr').checked) ? 1 : 0, d = $('cr-dur').checked ? 1 : 0;
+  return {j, sr, ap, d, t: j + sr + ap + d};
+}
+function drawCr() {
+  const r = crScore(), ok = $('cr-syn').checked;
+  let h;
+  if (!ok) h = `<span class="big">Criteria not applicable yet</span><p>The 2010 criteria are for patients with at least 1 joint with definite clinical synovitis, not better explained by another disease. Tick it to score. (Score so far: ${r.t} of 10.)</p>`;
+  else {
+    const cls = r.t >= 6;
+    h = `<span class="big">${r.t} of 10: ${cls ? 'classified as definite RA' : 'not classifiable as RA yet'}</span><p>Joints ${r.j} + serology ${r.sr} + acute-phase ${r.ap} + duration ${r.d} = ${r.t}. The threshold is 6 or more.` + (cls ? '' : ' A score under 6 can be reassessed later; the criteria may be fulfilled cumulatively over time.') + '</p>';
+    if (r.t === 6) h += '<p>Exactly 6 meets the threshold ("a score of ≥6/10 is needed").</p>';
+    if (r.t === 5) h += '<p>One point short: 5 does not classify.</p>';
+  }
+  $('cr-out').className = 'ans prose' + (ok && r.t >= 6 ? ' warn' : ''); $('cr-out').innerHTML = h;
+}
+['cr-syn', 'cr-j', 'cr-rf', 'cr-cc', 'cr-crp', 'cr-esr', 'cr-dur'].forEach(i => $(i).addEventListener('change', drawCr));
+Med.toggles('cr-pre', CR_PRE.map(p => [p[0], p[1]]), k => {
+  const p = CR_PRE.find(x => x[0] === k)[2]; $('cr-syn').checked = true; $('cr-j').value = p.j; $('cr-rf').value = p.rf; $('cr-cc').value = p.cc; $('cr-crp').checked = p.crp; $('cr-esr').checked = p.esr; $('cr-dur').checked = p.dur; drawCr();
+}, '');
+$('cr-j').value = '3'; drawCr();
+Med.swipeHints();
+</script>
+</body>
+</html>
